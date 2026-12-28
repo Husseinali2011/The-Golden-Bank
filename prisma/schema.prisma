@@ -1,0 +1,189 @@
+// Production PostgreSQL / Prisma schema blueprint for Orbis Bank
+// Deploy with: npx prisma migrate dev --name init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String          @id @default(cuid())
+  discordId       String          @unique
+  discordUsername String
+  displayName     String
+  roleName        String          @default("member")
+  accountStatus   String          @default("active")
+  nationLink      NationLink?
+  notifications   Notification[]
+  createdAt       DateTime        @default(now())
+}
+
+model Alliance {
+  id              String   @id @default(cuid())
+  gameAllianceId  Int      @unique
+  name            String
+  abbreviation    String
+  flagUrl         String?
+  nations         Nation[]
+  lastSyncedAt    DateTime @default(now())
+}
+
+model Nation {
+  id               String        @id @default(cuid())
+  gameNationId     Int           @unique
+  name             String
+  leaderName       String
+  allianceId       String?
+  alliance         Alliance?     @relation(fields: [allianceId], references: [id])
+  membershipStatus String        @default("active")
+  taxBracketId     Int?
+  nationLink       NationLink?
+  taxRecords       GameTaxRecord[]
+  lastSyncedAt     DateTime      @default(now())
+}
+
+model NationLink {
+  id             String    @id @default(cuid())
+  userId         String    @unique
+  user           User      @relation(fields: [userId], references: [id])
+  nationId       String    @unique
+  nation         Nation    @relation(fields: [nationId], references: [id])
+  status         String    @default("verification_pending")
+  verifiedAt     DateTime?
+  reviewRef      String?
+}
+
+model BankAccount {
+  id            String        @id @default(cuid())
+  accountCode   String        @unique
+  ownerType     String
+  ownerId       String
+  category      String
+  status        String        @default("active")
+  ledgerEntries LedgerEntry[]
+  createdAt     DateTime      @default(now())
+}
+
+model LedgerEntry {
+  id             String      @id @default(cuid())
+  transactionRef String
+  accountId      String
+  account        BankAccount @relation(fields: [accountId], references: [id])
+  resource       String
+  amount         Decimal     @db.Decimal(20, 2)
+  entryType      String
+  note           String
+  createdBy      String
+  createdAt      DateTime    @default(now())
+
+  @@index([accountId, resource])
+  @@index([transactionRef])
+}
+
+model GameBankRecord {
+  id           String   @id @default(cuid())
+  gameRecordId String   @unique
+  senderId     Int
+  senderType   String
+  receiverId   Int
+  receiverType String
+  originalNote String
+  gameTime     DateTime
+  importedAt   DateTime @default(now())
+}
+
+model GameTaxRecord {
+  id            String   @id @default(cuid())
+  gameRecordRef String   @unique
+  nationId      String
+  nation        Nation   @relation(fields: [nationId], references: [id])
+  allianceId    Int
+  taxBracketId  Int?
+  policyVersion Int
+  taxTime       DateTime
+  importedAt    DateTime @default(now())
+}
+
+model TaxPolicy {
+  id                    String   @id @default(cuid())
+  version               Int      @unique
+  name                  String
+  memberCreditEnabled   Boolean  @default(false)
+  cashCreditPercent     Decimal  @db.Decimal(5, 2)
+  resourceCreditPercent Decimal  @db.Decimal(5, 2)
+  effectiveAt           DateTime @default(now())
+  updatedBy             String
+}
+
+model TransferRequest {
+  id             String             @id @default(cuid())
+  requestRef     String             @unique
+  idempotencyKey String             @unique
+  transferType   String
+  requesterId    String
+  recipientType  String
+  recipientId    Int
+  fundingAccount String
+  reason         String
+  status         String             @default("pending_approval")
+  gameRecordRef  String?            @unique
+  sourceChannel  String             @default("website")
+  approvals      TransferApproval[]
+  createdAt      DateTime           @default(now())
+  completedAt    DateTime?
+}
+
+model TransferApproval {
+  id         String          @id @default(cuid())
+  requestId  String
+  request    TransferRequest @relation(fields: [requestId], references: [id])
+  reviewerId String
+  decision   String
+  reason     String
+  createdAt  DateTime        @default(now())
+}
+
+model Tag {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  label       String
+  color       String
+  description String
+  enabled     Boolean  @default(true)
+  kind        String   @default("custom")
+}
+
+model ReconciliationItem {
+  id              String    @id @default(cuid())
+  resource        String
+  difference      Decimal   @db.Decimal(20, 2)
+  sourceReference String
+  status          String    @default("unresolved")
+  resolutionNote  String?
+  resolvedAt      DateTime?
+}
+
+model ActivityEvent {
+  id         String   @id @default(cuid())
+  actorId    String
+  action     String
+  entityType String
+  entityId   String
+  reason     String
+  createdAt  DateTime @default(now())
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  type      String
+  title     String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}

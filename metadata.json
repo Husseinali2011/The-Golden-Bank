@@ -1,0 +1,6 @@
+{
+  "name": "Orbis Bank",
+  "description": "Politics & War alliance banking platform with ledger accounting, automatic transaction hashtags, tax tracking, transfer approvals, reconciliation, and Discord bot integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

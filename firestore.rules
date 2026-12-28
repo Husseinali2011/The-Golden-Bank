@@ -1,0 +1,473 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Global Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'letskeeptrying101@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOwner(ownerId) {
+      return isVerifiedUser() && request.auth.uid == ownerId;
+    }
+
+    function parentAllianceExists(allianceId) {
+      return exists(/databases/$(database)/documents/alliances/$(allianceId));
+    }
+
+    function isParentAllianceOwnerOrAdmin(allianceId) {
+      return isAdmin() || (
+        isVerifiedUser() &&
+        parentAllianceExists(allianceId) &&
+        get(/databases/$(database)/documents/alliances/$(allianceId)).data.ownerId == request.auth.uid
+      );
+    }
+
+    function isOptionalNumber(data, key) {
+      return !(key in data) || data[key] is number;
+    }
+
+    function isOptionalStringMax(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isOptionalInt(data, key) {
+      return !(key in data) || data[key] is int;
+    }
+
+    function isValidTagList(data) {
+      return !('tags' in data) || (
+        data.tags is list &&
+        data.tags.size() <= 10 &&
+        (data.tags.size() == 0 || (data.tags[0] is string && data.tags[0].size() <= 40))
+      );
+    }
+
+    // --- Validation Blueprints ---
+    function isValidAlliance(data) {
+      return data.keys().hasAll([
+        'ownerId', 'side', 'gameAllianceId', 'name',
+        'memberCount', 'bankAccessMode', 'cash', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'ownerId', 'side', 'gameAllianceId', 'name', 'abbreviation',
+        'holderNationId', 'holderNationName', 'memberCount', 'bankAccessMode',
+        'cash', 'coal', 'oil', 'uranium', 'iron', 'bauxite', 'lead',
+        'gasoline', 'munitions', 'steel', 'aluminum', 'food',
+        'lastSyncAt', 'createdAt', 'updatedAt'
+      ]) &&
+      data.ownerId is string && isValidId(data.ownerId) &&
+      data.side in ['main_alliance', 'offshore'] &&
+      data.gameAllianceId is int && data.gameAllianceId >= 0 &&
+      data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+      isOptionalStringMax(data, 'abbreviation', 20) &&
+      isOptionalInt(data, 'holderNationId') &&
+      isOptionalStringMax(data, 'holderNationName', 100) &&
+      data.memberCount is int && data.memberCount >= 0 &&
+      data.bankAccessMode in ['unconfigured', 'alliance_bank', 'connected', 'nation_only', 'error'] &&
+      data.cash is number &&
+      isOptionalNumber(data, 'coal') &&
+      isOptionalNumber(data, 'oil') &&
+      isOptionalNumber(data, 'uranium') &&
+      isOptionalNumber(data, 'iron') &&
+      isOptionalNumber(data, 'bauxite') &&
+      isOptionalNumber(data, 'lead') &&
+      isOptionalNumber(data, 'gasoline') &&
+      isOptionalNumber(data, 'munitions') &&
+      isOptionalNumber(data, 'steel') &&
+      isOptionalNumber(data, 'aluminum') &&
+      isOptionalNumber(data, 'food') &&
+      isOptionalStringMax(data, 'lastSyncAt', 64) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidMember(data) {
+      return data.keys().hasAll([
+        'ownerId', 'allianceId', 'gameNationId', 'name',
+        'availableMoney', 'reservedMoney', 'totalMoney', 'taxesPaidMoney',
+        'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'ownerId', 'allianceId', 'gameNationId', 'name', 'leaderName',
+        'availableMoney', 'reservedMoney', 'totalMoney', 'taxesPaidMoney',
+        'bracketName', 'createdAt', 'updatedAt'
+      ]) &&
+      data.ownerId is string && isValidId(data.ownerId) &&
+      data.allianceId is string && isValidId(data.allianceId) &&
+      data.gameNationId is int && data.gameNationId > 0 &&
+      data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+      isOptionalStringMax(data, 'leaderName', 120) &&
+      data.availableMoney is number &&
+      data.reservedMoney is number &&
+      data.totalMoney is number &&
+      data.taxesPaidMoney is number &&
+      isOptionalStringMax(data, 'bracketName', 80) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidTransaction(data) {
+      return data.keys().hasAll([
+        'ownerId', 'allianceId', 'transactionRef', 'category',
+        'status', 'senderName', 'receiverName', 'money', 'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'ownerId', 'allianceId', 'transactionRef', 'category',
+        'status', 'senderName', 'receiverName', 'money',
+        'gameRecordId', 'gameTimestamp', 'tags', 'createdAt'
+      ]) &&
+      data.ownerId is string && isValidId(data.ownerId) &&
+      data.allianceId is string && isValidId(data.allianceId) &&
+      data.transactionRef is string && data.transactionRef.size() >= 1 && data.transactionRef.size() <= 64 &&
+      data.category in [
+        'deposit', 'withdrawal', 'tax', 'transfer', 'grant', 'loan',
+        'repayment', 'adjustment', 'refund', 'unclassified', 'alliance_transfer'
+      ] &&
+      data.status in [
+        'completed', 'pending_approval', 'awaiting_confirmation', 'needs_review',
+        'rejected', 'cancelled', 'failed', 'draft', 'approved', 'submitted_to_game', 'queued'
+      ] &&
+      data.senderName is string && data.senderName.size() <= 120 &&
+      data.receiverName is string && data.receiverName.size() <= 120 &&
+      data.money is number &&
+      isOptionalStringMax(data, 'gameRecordId', 64) &&
+      isOptionalStringMax(data, 'gameTimestamp', 64) &&
+      isValidTagList(data) &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidTransferRequest(data) {
+      return data.keys().hasAll([
+        'ownerId', 'allianceId', 'requestRef', 'recipientName',
+        'recipientGameId', 'money', 'status', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'ownerId', 'allianceId', 'requestRef', 'recipientName',
+        'recipientGameId', 'money', 'status', 'routeStage', 'reason',
+        'createdAt', 'updatedAt'
+      ]) &&
+      data.ownerId is string && isValidId(data.ownerId) &&
+      data.allianceId is string && isValidId(data.allianceId) &&
+      data.requestRef is string && data.requestRef.size() >= 1 && data.requestRef.size() <= 64 &&
+      data.recipientName is string && data.recipientName.size() >= 1 && data.recipientName.size() <= 120 &&
+      data.recipientGameId is int && data.recipientGameId >= 0 &&
+      data.money is number &&
+      data.status in [
+        'pending_approval', 'approved', 'awaiting_confirmation', 'submitted_to_game',
+        'needs_review', 'completed', 'rejected', 'cancelled', 'failed'
+      ] &&
+      (!('routeStage' in data) || data.routeStage in ['awaiting_leader', 'awaiting_offshore', 'completed', 'rejected', 'cancelled']) &&
+      isOptionalStringMax(data, 'reason', 400) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidSupportTicket(data) {
+      return data.keys().hasAll([
+        'ownerId', 'allianceId', 'ticketRef', 'nationName',
+        'category', 'subject', 'status', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'ownerId', 'allianceId', 'ticketRef', 'nationName',
+        'category', 'subject', 'status', 'createdAt', 'updatedAt'
+      ]) &&
+      data.ownerId is string && isValidId(data.ownerId) &&
+      data.allianceId is string && isValidId(data.allianceId) &&
+      data.ticketRef is string && data.ticketRef.size() >= 1 && data.ticketRef.size() <= 64 &&
+      data.nationName is string && data.nationName.size() <= 120 &&
+      data.category in ['withdrawal', 'taxes', 'verification', 'offshore', 'general'] &&
+      data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 160 &&
+      data.status in ['open', 'in_review', 'resolved'] &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidSyncLog(data) {
+      return data.keys().hasAll([
+        'ownerId', 'allianceId', 'jobType', 'status',
+        'importedCount', 'skippedDuplicates', 'note', 'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'ownerId', 'allianceId', 'jobType', 'status',
+        'importedCount', 'skippedDuplicates', 'note', 'createdAt'
+      ]) &&
+      data.ownerId is string && isValidId(data.ownerId) &&
+      data.allianceId is string && isValidId(data.allianceId) &&
+      data.jobType is string && data.jobType.size() >= 1 && data.jobType.size() <= 48 &&
+      data.status in ['completed', 'failed', 'partial'] &&
+      data.importedCount is int && data.importedCount >= 0 &&
+      data.skippedDuplicates is int && data.skippedDuplicates >= 0 &&
+      data.note is string && data.note.size() <= 400 &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidUserPublic(data) {
+      return data.keys().hasAll(['ownerId', 'displayLabel', 'role', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerId', 'displayLabel', 'role', 'createdAt', 'updatedAt']) &&
+        data.ownerId is string && isValidId(data.ownerId) &&
+        data.displayLabel is string && data.displayLabel.size() >= 1 && data.displayLabel.size() <= 80 &&
+        data.role in ['member', 'banker', 'admin'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivate(data) {
+      return data.keys().hasAll(['ownerId', 'email', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerId', 'email', 'displayName', 'createdAt', 'updatedAt']) &&
+        data.ownerId is string && isValidId(data.ownerId) &&
+        data.email is string && data.email.size() <= 200 &&
+        isOptionalStringMax(data, 'displayName', 120) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // --- Admin Markers (read-only by self or admin; managed in Console) ---
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // --- Split User Profiles & Isolated PII ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isValidUserPublic(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        userId == request.auth.uid &&
+        incoming().role == 'member' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isValidUserPublic(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (isOwner(userId) && incoming().role == existing().role &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['displayLabel', 'updatedAt'])) ||
+          isAdmin()
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+
+      match /private/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
+        allow list: if false;
+        allow create: if isVerifiedUser() &&
+          isValidId(userId) && isValidId(docId) &&
+          docId == 'info' &&
+          isValidUserPrivate(incoming()) &&
+          incoming().ownerId == request.auth.uid &&
+          userId == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time;
+        allow update: if isVerifiedUser() &&
+          isValidId(userId) && isValidId(docId) &&
+          isValidUserPrivate(incoming()) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (
+            (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName', 'updatedAt'])) ||
+            isAdmin()
+          );
+        allow delete: if isValidId(userId) && isValidId(docId) && isAdmin();
+      }
+    }
+
+    // --- Main Alliance & Offshore Holder Root Collection ---
+    match /alliances/{allianceId} {
+      allow get: if isValidId(allianceId) && (isOwner(existing().ownerId) || isAdmin());
+      allow list: if isVerifiedUser() && (isAdmin() || existing().ownerId == request.auth.uid);
+      allow create: if isVerifiedUser() &&
+        isValidId(allianceId) &&
+        isValidAlliance(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(allianceId) &&
+        isValidAlliance(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (isOwner(existing().ownerId) && incoming().diff(existing()).affectedKeys().hasOnly([
+            'gameAllianceId', 'name', 'abbreviation', 'holderNationId', 'holderNationName',
+            'memberCount', 'bankAccessMode', 'cash', 'coal', 'oil', 'uranium', 'iron',
+            'bauxite', 'lead', 'gasoline', 'munitions', 'steel', 'aluminum', 'food',
+            'lastSyncAt', 'updatedAt'
+          ])) ||
+          isAdmin()
+        );
+      allow delete: if isValidId(allianceId) && (isOwner(existing().ownerId) || isAdmin());
+
+      // Member accounts subcollection (Master Gate)
+      match /members/{memberId} {
+        allow get: if isValidId(allianceId) && isValidId(memberId) &&
+          (isOwner(existing().ownerId) || isParentAllianceOwnerOrAdmin(allianceId));
+        allow list: if isVerifiedUser() &&
+          (isAdmin() || existing().ownerId == request.auth.uid);
+        allow create: if isVerifiedUser() &&
+          isValidId(allianceId) && isValidId(memberId) &&
+          isValidMember(incoming()) &&
+          incoming().ownerId == request.auth.uid &&
+          incoming().allianceId == allianceId &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          isParentAllianceOwnerOrAdmin(allianceId);
+        allow update: if isVerifiedUser() &&
+          isValidId(allianceId) && isValidId(memberId) &&
+          isValidMember(incoming()) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().allianceId == existing().allianceId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (
+            (isOwner(existing().ownerId) && isParentAllianceOwnerOrAdmin(allianceId) &&
+              incoming().diff(existing()).affectedKeys().hasOnly([
+                'name', 'leaderName', 'availableMoney', 'reservedMoney',
+                'totalMoney', 'taxesPaidMoney', 'bracketName', 'updatedAt'
+              ])) ||
+            isAdmin()
+          );
+        allow delete: if isValidId(allianceId) && isValidId(memberId) &&
+          (isOwner(existing().ownerId) || isAdmin());
+      }
+
+      // Bank & Tax Transactions subcollection (Master Gate, append-only for non-admins)
+      match /transactions/{transactionId} {
+        allow get: if isValidId(allianceId) && isValidId(transactionId) &&
+          (isOwner(existing().ownerId) || isParentAllianceOwnerOrAdmin(allianceId));
+        allow list: if isVerifiedUser() &&
+          (isAdmin() || existing().ownerId == request.auth.uid);
+        allow create: if isVerifiedUser() &&
+          isValidId(allianceId) && isValidId(transactionId) &&
+          isValidTransaction(incoming()) &&
+          incoming().ownerId == request.auth.uid &&
+          incoming().allianceId == allianceId &&
+          incoming().createdAt == request.time &&
+          isParentAllianceOwnerOrAdmin(allianceId);
+        allow update: if isVerifiedUser() &&
+          isValidId(allianceId) && isValidId(transactionId) &&
+          isValidTransaction(incoming()) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().allianceId == existing().allianceId &&
+          incoming().createdAt == existing().createdAt &&
+          isAdmin();
+        allow delete: if isValidId(allianceId) && isValidId(transactionId) && isAdmin();
+      }
+
+      // Transfer / Withdrawal Requests subcollection (Master Gate + Terminal State Lock)
+      match /transferRequests/{requestId} {
+        allow get: if isValidId(allianceId) && isValidId(requestId) &&
+          (isOwner(existing().ownerId) || isParentAllianceOwnerOrAdmin(allianceId));
+        allow list: if isVerifiedUser() &&
+          (isAdmin() || existing().ownerId == request.auth.uid);
+        allow create: if isVerifiedUser() &&
+          isValidId(allianceId) && isValidId(requestId) &&
+          isValidTransferRequest(incoming()) &&
+          incoming().ownerId == request.auth.uid &&
+          incoming().allianceId == allianceId &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          isParentAllianceOwnerOrAdmin(allianceId);
+        allow update: if isVerifiedUser() &&
+          isValidId(allianceId) && isValidId(requestId) &&
+          isValidTransferRequest(incoming()) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().allianceId == existing().allianceId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (
+            (isOwner(existing().ownerId) &&
+              !(existing().status in ['completed', 'rejected', 'cancelled']) &&
+              isParentAllianceOwnerOrAdmin(allianceId) &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['status', 'routeStage', 'reason', 'updatedAt'])) ||
+            isAdmin()
+          );
+        allow delete: if isValidId(allianceId) && isValidId(requestId) && isAdmin();
+      }
+
+      // Support Tickets subcollection (Master Gate + Terminal State Lock)
+      match /supportTickets/{ticketId} {
+        allow get: if isValidId(allianceId) && isValidId(ticketId) &&
+          (isOwner(existing().ownerId) || isParentAllianceOwnerOrAdmin(allianceId));
+        allow list: if isVerifiedUser() &&
+          (isAdmin() || existing().ownerId == request.auth.uid);
+        allow create: if isVerifiedUser() &&
+          isValidId(allianceId) && isValidId(ticketId) &&
+          isValidSupportTicket(incoming()) &&
+          incoming().ownerId == request.auth.uid &&
+          incoming().allianceId == allianceId &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          isParentAllianceOwnerOrAdmin(allianceId);
+        allow update: if isVerifiedUser() &&
+          isValidId(allianceId) && isValidId(ticketId) &&
+          isValidSupportTicket(incoming()) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().allianceId == existing().allianceId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (
+            (isOwner(existing().ownerId) &&
+              existing().status != 'resolved' &&
+              isParentAllianceOwnerOrAdmin(allianceId) &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['status', 'subject', 'updatedAt'])) ||
+            isAdmin()
+          );
+        allow delete: if isValidId(allianceId) && isValidId(ticketId) && isAdmin();
+      }
+
+      // Sync Job Logs subcollection (Master Gate, immutable)
+      match /syncLogs/{logId} {
+        allow get: if isValidId(allianceId) && isValidId(logId) &&
+          (isOwner(existing().ownerId) || isParentAllianceOwnerOrAdmin(allianceId));
+        allow list: if isVerifiedUser() &&
+          (isAdmin() || existing().ownerId == request.auth.uid);
+        allow create: if isVerifiedUser() &&
+          isValidId(allianceId) && isValidId(logId) &&
+          isValidSyncLog(incoming()) &&
+          incoming().ownerId == request.auth.uid &&
+          incoming().allianceId == allianceId &&
+          incoming().createdAt == request.time &&
+          isParentAllianceOwnerOrAdmin(allianceId);
+        allow update: if false;
+        allow delete: if isValidId(allianceId) && isValidId(logId) && isAdmin();
+      }
+    }
+  }
+}

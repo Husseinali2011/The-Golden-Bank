@@ -1,0 +1,527 @@
+{
+  "entities": {
+    "Alliance": {
+      "title": "Alliance",
+      "description": "Main alliance (deposit intake and member tracking) or offshore bank (treasury holder). Never stores API or bot keys.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "side": {
+          "type": "string",
+          "enum": ["main_alliance", "offshore"]
+        },
+        "gameAllianceId": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "abbreviation": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "holderNationId": {
+          "type": "integer"
+        },
+        "holderNationName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "memberCount": {
+          "type": "integer"
+        },
+        "bankAccessMode": {
+          "type": "string",
+          "enum": ["unconfigured", "alliance_bank", "connected", "nation_only", "error"]
+        },
+        "cash": {
+          "type": "number"
+        },
+        "coal": { "type": "number" },
+        "oil": { "type": "number" },
+        "uranium": { "type": "number" },
+        "iron": { "type": "number" },
+        "bauxite": { "type": "number" },
+        "lead": { "type": "number" },
+        "gasoline": { "type": "number" },
+        "munitions": { "type": "number" },
+        "steel": { "type": "number" },
+        "aluminum": { "type": "number" },
+        "food": { "type": "number" },
+        "lastSyncAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "side",
+        "gameAllianceId",
+        "name",
+        "memberCount",
+        "bankAccessMode",
+        "cash",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MemberAccount": {
+      "title": "MemberAccount",
+      "description": "Synced main alliance member account summary with balances and taxes paid.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "allianceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "gameNationId": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "leaderName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "availableMoney": {
+          "type": "number"
+        },
+        "reservedMoney": {
+          "type": "number"
+        },
+        "totalMoney": {
+          "type": "number"
+        },
+        "taxesPaidMoney": {
+          "type": "number"
+        },
+        "bracketName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "allianceId",
+        "gameNationId",
+        "name",
+        "availableMoney",
+        "reservedMoney",
+        "totalMoney",
+        "taxesPaidMoney",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LedgerTransaction": {
+      "title": "LedgerTransaction",
+      "description": "Compact bank or tax record synced from Politics & War.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "allianceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "transactionRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "deposit",
+            "withdrawal",
+            "tax",
+            "transfer",
+            "grant",
+            "loan",
+            "repayment",
+            "adjustment",
+            "refund",
+            "unclassified",
+            "alliance_transfer"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "pending_approval", "awaiting_confirmation", "needs_review", "rejected", "cancelled", "failed", "draft", "approved", "submitted_to_game", "queued"]
+        },
+        "senderName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "receiverName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "money": {
+          "type": "number"
+        },
+        "gameRecordId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "gameTimestamp": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "tags": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "allianceId",
+        "transactionRef",
+        "category",
+        "status",
+        "senderName",
+        "receiverName",
+        "money",
+        "createdAt"
+      ]
+    },
+    "TransferRequestRecord": {
+      "title": "TransferRequestRecord",
+      "description": "Withdrawal or payout request tracked from submission through offshore fulfillment.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "allianceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "requestRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "recipientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "recipientGameId": {
+          "type": "integer"
+        },
+        "money": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending_approval", "approved", "awaiting_confirmation", "submitted_to_game", "needs_review", "completed", "rejected", "cancelled", "failed"]
+        },
+        "routeStage": {
+          "type": "string",
+          "enum": ["awaiting_leader", "awaiting_offshore", "completed", "rejected", "cancelled"]
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "allianceId",
+        "requestRef",
+        "recipientName",
+        "recipientGameId",
+        "money",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SupportTicketRecord": {
+      "title": "SupportTicketRecord",
+      "description": "Support ticket linking members to alliance government and bank staff.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "allianceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ticketRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "nationName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["withdrawal", "taxes", "verification", "offshore", "general"]
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "in_review", "resolved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "allianceId",
+        "ticketRef",
+        "nationName",
+        "category",
+        "subject",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SyncLogRecord": {
+      "title": "SyncLogRecord",
+      "description": "Immutable record of a sync job between Politics & War and Firebase.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "allianceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "jobType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "failed", "partial"]
+        },
+        "importedCount": {
+          "type": "integer"
+        },
+        "skippedDuplicates": {
+          "type": "integer"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "allianceId",
+        "jobType",
+        "status",
+        "importedCount",
+        "skippedDuplicates",
+        "note",
+        "createdAt"
+      ]
+    },
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Non-PII Firebase user profile.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["member", "banker", "admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "displayLabel", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document strictly readable only by its owner or admin.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "email", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted administrator marker document.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/alliances/{allianceId}": {
+      "schema": { "$ref": "#/entities/Alliance" },
+      "description": "Main Alliance (deposit intake) and Offshore Holder (money vault) records."
+    },
+    "/alliances/{allianceId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/MemberAccount" },
+      "description": "Member accounts under an alliance with balances and taxes paid."
+    },
+    "/alliances/{allianceId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/LedgerTransaction" },
+      "description": "Immutable bank and tax transaction records synced from P&W."
+    },
+    "/alliances/{allianceId}/transferRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/TransferRequestRecord" },
+      "description": "Member withdrawal and offshore payout requests."
+    },
+    "/alliances/{allianceId}/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicketRecord" },
+      "description": "Support tickets for member inquiries and withdrawal help."
+    },
+    "/alliances/{allianceId}/syncLogs/{logId}": {
+      "schema": { "$ref": "#/entities/SyncLogRecord" },
+      "description": "Immutable audit trail of Politics & War sync jobs."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Non-PII public user profile metadata."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated private user PII (email, displayName)."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Trusted administrator membership markers."
+    }
+  }
+}

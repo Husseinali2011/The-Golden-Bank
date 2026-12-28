@@ -1,0 +1,282 @@
+import React from 'react';
+import {
+  Activity,
+  ArrowDownLeft,
+  ArrowLeftRight,
+  ArrowRightLeft,
+  BarChart3,
+  BookOpen,
+  Building2,
+  ClipboardList,
+  Coins,
+  Compass,
+  Database,
+  FileText,
+  Hash,
+  Home,
+  LayoutDashboard,
+  LifeBuoy,
+  MessageSquare,
+  Palette,
+  Receipt,
+  Scale,
+  Server,
+  Settings,
+  ShieldCheck,
+  Users,
+  Wallet,
+  X,
+} from 'lucide-react';
+import { hasCapability } from '../../shared/banking';
+import type { BankStore, User } from '../../shared/types';
+import type { PageKey } from '../types/app';
+import { BrandLogo } from './ui/Primitives';
+
+interface NavEntry {
+  key: PageKey;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+  visible: boolean;
+  badge?: number;
+}
+
+export function Sidebar({
+  store,
+  user,
+  activePage,
+  onNavigate,
+  onOpenGuide,
+  mobileOpen,
+  onCloseMobile,
+}: {
+  store: BankStore;
+  user: User;
+  activePage: PageKey;
+  onNavigate: (page: PageKey) => void;
+  onOpenGuide?: () => void;
+  mobileOpen: boolean;
+  onCloseMobile: () => void;
+}) {
+  const canViewAlliance = hasCapability(store, user.role, 'view_alliance_bank');
+  const canApprove = hasCapability(store, user.role, 'approve_transfer_standard');
+  const canReconcile = hasCapability(store, user.role, 'reconcile_records');
+  const canReports = hasCapability(store, user.role, 'view_reports');
+  const canSupportStaff = hasCapability(store, user.role, 'manage_support');
+  const canAdmin =
+    hasCapability(store, user.role, 'manage_settings') ||
+    hasCapability(store, user.role, 'manage_members') ||
+    hasCapability(store, user.role, 'manage_integrations');
+
+  const pendingQueueCount = store.transferRequests.filter(
+    (r) => r.status === 'pending_approval' || r.status === 'approved' || r.status === 'needs_review'
+  ).length;
+  const unresolvedReconCount = store.reconciliationItems.filter((i) => i.status === 'unresolved').length;
+  const openSupportCount = (store.supportTickets ?? []).filter((t) => t.status !== 'resolved').length;
+
+  const isOwner = user.gameNationId === 640402 || user.id === 'usr-operator';
+  const sideLabel = isOwner
+    ? 'Owner · #640402'
+    : user.role === 'administrator'
+    ? 'Admin'
+    : user.role === 'offshore_holder'
+    ? 'Bank Holder'
+    : ['leader', 'econ', 'senior_banker', 'banker', 'auditor'].includes(user.role)
+    ? 'Alliance Gov'
+    : 'Member Portal';
+
+  const mainItems: NavEntry[] = [
+    { key: 'overview', label: 'Overview', icon: Home, visible: true },
+    { key: 'my_accounts', label: 'My Accounts', icon: Wallet, visible: true },
+    { key: 'transactions', label: 'Transactions', icon: ArrowLeftRight, visible: true },
+    { key: 'deposits', label: 'Deposits', icon: ArrowDownLeft, visible: true },
+    { key: 'taxes', label: 'Taxes', icon: Receipt, visible: true },
+    { key: 'transfers', label: 'Transfers', icon: ArrowRightLeft, visible: true },
+    { key: 'resources', label: 'Resources', icon: Coins, visible: true },
+    { key: 'requests', label: 'Requests', icon: ClipboardList, visible: true },
+    {
+      key: 'support',
+      label: canSupportStaff ? 'Support Inbox' : 'Support',
+      icon: LifeBuoy,
+      visible: true,
+      badge: canSupportStaff && openSupportCount > 0 ? openSupportCount : undefined,
+    },
+    {
+      key: 'grants_loans',
+      label: 'Grants & Loans',
+      icon: BookOpen,
+      visible: store.policies.grantsEnabled || store.policies.loansEnabled,
+    },
+  ];
+
+  const allianceItems: NavEntry[] = (
+    [
+      { key: 'alliance_bank', label: 'Alliance Bank', icon: Building2, visible: canViewAlliance },
+      { key: 'member_accounts', label: 'Member Accounts', icon: Users, visible: hasCapability(store, user.role, 'view_member_accounts') },
+      {
+        key: 'transfer_queue',
+        label: 'Transfer Queue',
+        icon: ClipboardList,
+        visible: canApprove,
+        badge: pendingQueueCount > 0 ? pendingQueueCount : undefined,
+      },
+      {
+        key: 'reconciliation',
+        label: 'Reconciliation',
+        icon: Scale,
+        visible: canReconcile,
+        badge: unresolvedReconCount > 0 ? unresolvedReconCount : undefined,
+      },
+      { key: 'reports', label: 'Reports', icon: BarChart3, visible: canReports },
+    ] satisfies NavEntry[]
+  ).filter((i) => i.visible);
+
+  const adminItems: NavEntry[] = (
+    [
+      { key: 'admin_dashboard', label: 'Admin Dashboard', icon: LayoutDashboard, visible: canAdmin },
+      { key: 'members', label: 'Members', icon: Users, visible: hasCapability(store, user.role, 'manage_members') },
+      { key: 'roles', label: 'Roles & Permissions', icon: ShieldCheck, visible: hasCapability(store, user.role, 'manage_roles') },
+      { key: 'banking_settings', label: 'Banking Settings', icon: Settings, visible: hasCapability(store, user.role, 'manage_settings') },
+      { key: 'tax_settings', label: 'Tax Settings', icon: Receipt, visible: hasCapability(store, user.role, 'manage_settings') },
+      { key: 'hashtag_settings', label: 'Hashtag Settings', icon: Hash, visible: hasCapability(store, user.role, 'manage_tags') },
+      { key: 'discord_integration', label: 'Discord Integration', icon: MessageSquare, visible: canAdmin },
+      { key: 'game_integration', label: 'Game Integration', icon: Database, visible: canAdmin || canReconcile },
+      { key: 'activity_log', label: 'Activity Log', icon: Activity, visible: canAdmin || canReports },
+      { key: 'branding', label: 'Branding', icon: Palette, visible: hasCapability(store, user.role, 'manage_settings') },
+      { key: 'system_status', label: 'System Status', icon: Server, visible: canAdmin },
+    ] satisfies NavEntry[]
+  ).filter((i) => i.visible);
+
+  const renderGroup = (title: string, items: NavEntry[]) => {
+    if (items.length === 0) return null;
+    return (
+      <div className="mb-5">
+        <p className="px-3 mb-1.5 text-[11px] font-semibold tracking-wide text-[#66788A] dark:text-[#9AABBE]">
+          {title}
+        </p>
+        <div className="space-y-0.5">
+          {items.map((item) => {
+            const Icon = item.icon;
+            const active = activePage === item.key;
+            return (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => {
+                  onNavigate(item.key);
+                  onCloseMobile();
+                }}
+                className={`w-full flex items-center justify-between gap-2 px-3 py-2 text-[13px] font-medium rounded-lg transition-all duration-150 whitespace-nowrap cursor-pointer active:scale-[0.99] ${
+                  active
+                    ? 'bg-[#10243A] text-white dark:bg-[#087F5B] dark:text-white shadow-sm'
+                    : 'text-[#172B40]/80 dark:text-[#E8EFF7]/80 hover:bg-[#F5F7FB] dark:hover:bg-[#1A2C41] hover:text-[#10243A] dark:hover:text-white'
+                }`}
+              >
+                <span className="flex items-center gap-2.5 min-w-0">
+                  <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-[#66788A] dark:text-[#9AABBE]'}`} />
+                  <span className="truncate">{item.label}</span>
+                </span>
+                {item.badge !== undefined && (
+                  <span
+                    className={`text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-full ${
+                      active
+                        ? 'bg-white/20 text-white'
+                        : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+                    }`}
+                  >
+                    {item.badge}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  };
+
+  const sidebarContent = (
+    <div className="h-full flex flex-col bg-white dark:bg-[#132235] border-r border-[#E2E8F0] dark:border-[#293C51]">
+      <div className="h-16 px-4 flex items-center justify-between gap-2 border-b border-[#E2E8F0] dark:border-[#293C51] shrink-0">
+        <button
+          type="button"
+          onClick={() => {
+            onNavigate('overview');
+            onCloseMobile();
+          }}
+          className="flex items-center gap-2.5 min-w-0 cursor-pointer"
+        >
+          <BrandLogo
+            abbreviation={store.branding.logoText}
+            primaryColor={store.branding.primaryColor}
+            secondaryColor={store.branding.secondaryColor}
+            size="sm"
+          />
+          <div className="text-left min-w-0">
+            <p className="text-sm font-display font-bold text-[#10243A] dark:text-white truncate">
+              {store.branding.bankName}
+            </p>
+            <p className="text-[11px] text-[#66788A] dark:text-[#9AABBE] truncate">
+              {store.branding.allianceName}
+            </p>
+          </div>
+        </button>
+        <button
+          type="button"
+          onClick={onCloseMobile}
+          aria-label="Close navigation"
+          className="lg:hidden p-1.5 rounded-lg text-[#66788A] hover:bg-slate-100 dark:hover:bg-[#1A2C41]"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
+
+      <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Primary navigation">
+        {renderGroup('Member Banking', mainItems)}
+        {renderGroup('Alliance & Offshore', allianceItems)}
+        {renderGroup('Admin & Cloud DB', adminItems)}
+      </nav>
+
+      <div className="p-3 border-t border-[#E2E8F0] dark:border-[#293C51] space-y-2 text-[11px] text-[#66788A] dark:text-[#9AABBE]">
+        {onOpenGuide && (
+          <button
+            type="button"
+            onClick={() => {
+              onOpenGuide();
+              onCloseMobile();
+            }}
+            className="w-full min-h-[40px] sm:min-h-[34px] flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#293C51] text-[#172B40] dark:text-white hover:bg-[#F5F7FB] dark:hover:bg-[#1A2C41] text-xs font-medium cursor-pointer"
+          >
+            <Compass className="w-3.5 h-3.5 text-[#087F5B]" />
+            <span>Setup &amp; Banking Guide</span>
+          </button>
+        )}
+        <div className="flex items-center justify-between px-2 py-1.5 rounded-lg bg-[#F5F7FB] dark:bg-[#1A2C41]">
+          <span className="inline-flex items-center gap-1.5 truncate">
+            <FileText className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate font-medium text-[#172B40] dark:text-white">{sideLabel}</span>
+          </span>
+          {!isOwner && (
+            <span className="font-mono shrink-0 ml-2">
+              {user.gameNationId ? `#${user.gameNationId}` : '—'}
+            </span>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <>
+      <aside className="hidden lg:block w-64 shrink-0 h-screen sticky top-0 no-print">
+        {sidebarContent}
+      </aside>
+
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden flex">
+          <div className="modal-backdrop-enter fixed inset-0 bg-slate-950/65 backdrop-blur-[1px]" onClick={onCloseMobile} />
+          <div className="modal-panel-enter relative w-72 max-w-[85vw] h-full z-10">{sidebarContent}</div>
+        </div>
+      )}
+    </>
+  );
+}

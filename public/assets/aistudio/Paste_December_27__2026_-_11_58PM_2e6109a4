@@ -1,0 +1,3106 @@
+# Build a complete Politics & War banking website and Discord bot
+
+You are an experienced full-stack developer, product designer, database architect, and Discord bot developer.
+
+Build a fully functional banking platform for the browser game Politics & War, also known as P&W or PnW.
+
+The platform must include a premium banking website, a Discord bot, an alliance banking dashboard, an administrative interface, automatic transaction tracking, automatic transaction hashtags, resource transfers, tax tracking, and a shared database.
+
+The finished product should look and feel like a professional digital bank. It should be easy enough for a new Politics & War player to understand while providing powerful tools for alliance leadership.
+
+Build actual working functionality throughout the application. Every button, form, filter, dashboard, and command must connect to its intended functionality.
+
+---
+
+# 1. Product overview
+
+Create a banking platform with a configurable brand.
+
+Use **Orbis Bank** as the temporary product name.
+
+Allow administrators to change the following from the website.
+
+- Bank name
+- Bank abbreviation
+- Logo
+- Alliance name
+- Alliance ID
+- Alliance flag
+- Primary brand color
+- Secondary brand color
+- Website theme
+- Discord server association
+- Default display settings
+
+The platform should serve three main groups.
+
+### Members
+
+Members can view their personal alliance bank balances, deposits, taxes, withdrawals, transaction history, and transfer requests.
+
+### Bankers
+
+Bankers can review requests, prepare transfers, approve permitted transactions, inspect records, and reconcile transactions with the game.
+
+### Administrators
+
+Administrators can manage the entire platform, configure banking policies, manage members and roles, monitor the bank, and operate the website and Discord integration.
+
+The website and Discord bot must use the same banking services and database so changes appear consistently across both interfaces.
+
+---
+
+# 2. Research and game integration
+
+Before implementing the game integration, consult the current Politics & War API documentation and live schema.
+
+Useful references
+
+- Politics & War website — https://politicsandwar.com/
+- GraphQL API — https://api.politicsandwar.com/graphql
+- GraphQL playground — https://api.politicsandwar.com/graphql-playground
+- API documentation — https://mrvillage.gitbook.io/pnwapi
+- Banking operations documentation — https://mrvillage.gitbook.io/pnwapi/mutations/reference
+- API data reference — https://docs.pnwkit-py.mrvillage.dev/en/latest/data.html
+- Discord documentation — https://docs.discord.com/developers
+- Discord interactions — https://docs.discord.com/developers/interactions/overview
+
+Verify current field names, available operations, access requirements, pagination, and supported resource types against the current documentation.
+
+Understand the following game concepts.
+
+- Nations
+- Nation IDs
+- Nation names
+- Leader names
+- Alliances
+- Alliance IDs
+- Alliance membership
+- Alliance positions
+- Alliance banks
+- Bank records
+- Tax records
+- Tax brackets
+- In-game money
+- In-game resources
+- Resource prices
+- Deposits into an alliance bank
+- Withdrawals from an alliance bank
+- Transfers between nations and alliances
+- Transfers between alliances
+- In-game transaction notes
+- Game-side banking permissions
+- API access limitations
+- API request quotas
+
+The platform is exclusively for fictional in-game money and resources.
+
+Do not implement real-money banking, payments, or cryptocurrency.
+
+Do not assume that the website can move in-game assets simply because a user changes a balance in the local database.
+
+---
+
+# 3. Important banking concepts
+
+Maintain a clear distinction between the following.
+
+### Actual alliance bank
+
+This is the real alliance bank inside Politics & War.
+
+Its holdings are determined by the game and must be synchronized from available game data.
+
+### Member deposit accounts
+
+These are balances maintained by the platform to track how much of the alliance bank's holdings belong to individual members under the alliance's banking policy.
+
+### Alliance treasury
+
+This represents resources belonging to the alliance itself.
+
+### Pending transfers
+
+These represent requested movements that have not yet been confirmed by the game.
+
+### Reserved balances
+
+These represent amounts temporarily reserved for approved or pending transfers.
+
+For example, if the alliance holds $500,000,000 and members have combined deposit balances of $300,000,000, the remaining $200,000,000 may belong to the alliance treasury, subject to reconciliation and any other recorded obligations.
+
+Track each resource independently.
+
+Never treat the same deposited resource as simultaneously available to both the member and the treasury.
+
+If recorded obligations exceed confirmed holdings, display a reconciliation warning and prevent additional affected transfers until the discrepancy is resolved.
+
+---
+
+# 4. Recommended technology stack
+
+Use a modern TypeScript-based architecture.
+
+### Website
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- A polished reusable component library
+- Lucide icons
+- Recharts or an equivalent charting library
+- Responsive layouts
+- Server-rendered pages where appropriate
+
+### Backend
+
+- Node.js
+- TypeScript
+- A shared banking service layer
+- Typed application interfaces
+- PostgreSQL
+- Prisma or an equivalent database toolkit
+- A background job worker
+- Redis or an equivalent job queue where needed
+
+### Discord bot
+
+- Discord.js
+- TypeScript
+- Discord application commands
+- Interactive buttons
+- Select menus
+- Private responses for personal banking information
+
+### Game integration
+
+- GraphQL client
+- Typed query results
+- A Politics & War integration module
+- Scheduled synchronization jobs
+- Transfer submission and confirmation workflows
+
+### Project organization
+
+Use a monorepo with a structure similar to the following.
+
+```text
+apps/
+  web/
+  bot/
+  worker/
+
+packages/
+  database/
+  banking/
+  pnw-api/
+  discord-shared/
+  ui/
+  types/
+  validation/
+  configuration/
+
+docs/
+  architecture.md
+  banking-rules.md
+  game-integration.md
+  discord-commands.md
+  administration.md
+  setup.md
+
+tests/
+  banking/
+  integration/
+  browser/
+```
+
+Keep the banking rules in a shared package.
+
+The website and bot must call the same banking operations.
+
+Do not maintain separate copies of balance calculations in the website and Discord bot.
+
+---
+
+# 5. Visual design direction
+
+The website must look like a real premium online bank.
+
+The design should be modern, elegant, polished, professional, and financially focused.
+
+Avoid a generic gaming dashboard appearance.
+
+Use a restrained banking aesthetic with strong typography, spacious layouts, beautiful cards, refined charts, and consistent colors.
+
+## 5.1 Default color palette
+
+Use a premium navy and emerald theme.
+
+Suggested colors
+
+- Background — `#F5F7FB`
+- Main surface — `#FFFFFF`
+- Primary navy — `#10243A`
+- Deep navy — `#091827`
+- Emerald accent — `#087F5B`
+- Bright emerald — `#18A77A`
+- Gold accent — `#C5A46D`
+- Main text — `#172B40`
+- Secondary text — `#66788A`
+- Border — `#E2E8F0`
+- Positive — `#16805D`
+- Warning — `#B7791F`
+- Negative — `#C43E4B`
+
+Provide a dark theme.
+
+Suggested dark colors
+
+- Background — `#0B1420`
+- Surface — `#132235`
+- Elevated surface — `#1A2C41`
+- Text — `#E8EFF7`
+- Muted text — `#9AABBE`
+- Border — `#293C51`
+
+Use gradients sparingly for premium balance cards.
+
+## 5.2 Typography
+
+Use a clean font such as Inter or a similar modern sans-serif.
+
+Use large, clearly readable balance figures.
+
+Use consistent font sizes.
+
+Suggested hierarchy
+
+- Page title — 30–36 px
+- Section title — 20–24 px
+- Card title — 14–16 px
+- Main balance — 38–48 px
+- Body text — 14–16 px
+- Metadata — 12–14 px
+
+Use tabular number formatting for financial figures.
+
+## 5.3 Components
+
+Create a consistent design system containing
+
+- Sidebar
+- Top navigation
+- Balance cards
+- Resource cards
+- Transaction tables
+- Status badges
+- Hashtag badges
+- Charts
+- Tabs
+- Dropdown menus
+- Search fields
+- Date filters
+- Buttons
+- Dialogs
+- Slide-over panels
+- Form fields
+- Toast notifications
+- Empty states
+- Loading skeletons
+- Confirmation dialogs
+- Pagination controls
+- Tooltips
+
+Use rounded corners, subtle shadows, restrained borders, and smooth transitions.
+
+Make hover states and active states clear.
+
+Avoid excessive animation.
+
+## 5.4 Responsive behavior
+
+Desktop
+
+- Persistent left sidebar
+- Main content area
+- Top navigation bar
+- Multi-column dashboard
+- Expandable transaction details
+
+Tablet
+
+- Collapsible sidebar
+- Two-column cards where space allows
+- Responsive charts
+
+Mobile
+
+- Compact top bar
+- Drawer navigation
+- Single-column dashboard
+- Touch-friendly controls
+- Transaction cards or horizontally scrollable tables
+- Transfer forms optimized for small screens
+
+Ensure the entire website is usable on a phone.
+
+## 5.5 Accessibility
+
+Provide readable contrast, visible keyboard focus, descriptive labels, accessible dialogs, and reduced-motion support.
+
+Do not rely exclusively on color to communicate transaction status.
+
+Use text and icons alongside colors.
+
+---
+
+# 6. Website navigation
+
+Create the following navigation structure.
+
+## Main navigation
+
+- Overview
+- My Accounts
+- Transactions
+- Deposits
+- Taxes
+- Transfers
+- Resources
+- Requests
+
+## Alliance navigation
+
+Show these pages when applicable to the user's role.
+
+- Alliance Bank
+- Member Accounts
+- Transfer Queue
+- Reconciliation
+- Reports
+
+## Administration navigation
+
+- Admin Dashboard
+- Members
+- Roles & Permissions
+- Banking Settings
+- Tax Settings
+- Hashtag Settings
+- Discord Integration
+- Game Integration
+- Activity Log
+- Branding
+- System Status
+
+## Account menu
+
+- Profile
+- Linked Nation
+- Discord Account
+- Preferences
+- Notification Settings
+- Sign Out
+
+Only show navigation items relevant to the current user's role.
+
+---
+
+# 7. Public landing page
+
+Create a beautiful public landing page.
+
+Include a premium navigation bar with the bank logo and name.
+
+Navigation links
+
+- Home
+- Features
+- About
+- Sign In
+
+The hero section should contain a headline such as
+
+**Your alliance banking, organized.**
+
+Supporting text should explain that members can manage their Politics & War deposits, resources, taxes, and transfers in one place.
+
+Include two primary actions
+
+- Sign In
+- Explore Features
+
+Use an attractive dashboard preview showing fictional bank balances, a transaction chart, resource holdings, and recent activity.
+
+Add feature sections for
+
+- Alliance banking
+- Automatic tax tracking
+- Resource management
+- Discord commands
+- Transfer approvals
+- Transaction history
+
+Use a subtle background with gradients and abstract shapes.
+
+Do not expose private alliance balances on public pages.
+
+The landing page must be fully responsive.
+
+---
+
+# 8. Authentication and account linking
+
+Provide a sign-in experience using Discord identity.
+
+After signing in, guide users through linking their Politics & War nation.
+
+The onboarding process should include
+
+1. Sign in with Discord.
+2. Enter a Politics & War nation ID or nation URL.
+3. Look up the nation through the game integration.
+4. Display the nation name, leader name, alliance, and flag.
+5. Complete the configured nation ownership verification process.
+6. Check alliance membership.
+7. Create or connect the member's banking account.
+8. Open the member dashboard.
+
+Entering a nation ID alone must not establish ownership.
+
+Support a documented verification method where available and an administrator-reviewed process where necessary.
+
+Show clear account states.
+
+- Unlinked
+- Verification Pending
+- Verified
+- Not in Alliance
+- Membership Changed
+- Suspended
+
+A nation must not be linked to multiple active member accounts.
+
+If a member changes nations, require an administrative review and preserve the previous account history.
+
+If a nation leaves the alliance, preserve its financial history and apply the configured departure policy.
+
+---
+
+# 9. Member dashboard
+
+The member dashboard should be the main visual experience.
+
+At the top, display
+
+- Welcome message
+- Nation name
+- Leader name
+- Nation flag
+- Alliance name
+- Last synchronization time
+
+Example
+
+**Welcome back, NationName**
+
+Your banking overview is up to date.
+
+## 9.1 Main balance card
+
+Create a large premium card with a navy gradient.
+
+Display
+
+- Available cash balance
+- Reserved cash balance
+- Total cash balance
+- Nation account identifier
+- Last updated time
+
+Example
+
+```text
+Available Cash
+$125,450,000.00
+
+Reserved
+$5,000,000.00
+
+Total Cash
+$130,450,000.00
+```
+
+Include a button labeled View Account.
+
+## 9.2 Resource overview
+
+Display resource holdings in attractive cards.
+
+Each resource card should contain
+
+- Resource icon
+- Resource name
+- Quantity
+- Unit label
+- Reserved quantity where applicable
+- Estimated market value if a valid price is available
+
+Allow switching between grid and table views.
+
+## 9.3 Activity chart
+
+Display historical cash balance changes.
+
+Time ranges
+
+- 24 hours
+- 7 days
+- 30 days
+- 90 days
+- 1 year
+- All time
+
+Provide a chart for individual resources as well.
+
+Charts must use actual recorded data.
+
+If historical information is unavailable, show an explanatory empty state.
+
+## 9.4 Recent activity
+
+Show the latest transactions.
+
+Each row should display
+
+- Transaction type
+- Date and time
+- Counterparty
+- Cash amount
+- Resource summary
+- Hashtags
+- Status
+
+Clicking a row should open its full details.
+
+## 9.5 Quick actions
+
+Include
+
+- Request Withdrawal
+- View Deposits
+- View Taxes
+- View Transactions
+- View Resources
+
+Provide a transfer action only to users whose role permits it.
+
+---
+
+# 10. Politics & War resources
+
+Support the game's banking resources using their official field names.
+
+Initial resource list
+
+| Display name | Field |
+|---|---|
+| Cash | `money` |
+| Coal | `coal` |
+| Oil | `oil` |
+| Uranium | `uranium` |
+| Iron | `iron` |
+| Bauxite | `bauxite` |
+| Lead | `lead` |
+| Gasoline | `gasoline` |
+| Munitions | `munitions` |
+| Steel | `steel` |
+| Aluminum | `aluminum` |
+| Food | `food` |
+
+Treat these as in-game financial inventory quantities.
+
+Verify which resources are supported by the current bank API.
+
+Use a central resource registry.
+
+Each registry entry should contain
+
+- Internal identifier
+- Game API field name
+- Display name
+- Short name
+- Icon
+- Display precision
+- Supported transfer status
+- Display ordering
+- Optional color
+
+Support aliases for convenience.
+
+Examples
+
+- cash → money
+- money → money
+- gas → gasoline
+- gasoline → gasoline
+- aluminum → aluminum
+- aluminium → aluminum
+
+Use official names in stored financial records.
+
+Do not create separate balances for aliases.
+
+Do not assume that every game item can be transferred through the bank.
+
+If an additional resource or credit type is introduced, allow the registry to be extended after confirming game support.
+
+---
+
+# 11. Automatic hashtag system
+
+This is a core feature.
+
+Every banking transaction must receive descriptive hashtags automatically.
+
+Hashtags must be stored separately from the original game transaction note.
+
+A deposit should automatically receive `#deposits`.
+
+An alliance tax record should automatically receive `#taxes`.
+
+Members should not need to type these tags manually.
+
+## 11.1 Default hashtags
+
+Create the following initial categories.
+
+| Transaction category | Automatic hashtag |
+|---|---|
+| Member deposit | `#deposits` |
+| Alliance tax collection | `#taxes` |
+| Withdrawal | `#withdrawals` |
+| Transfer | `#transfers` |
+| Alliance treasury receipt | `#treasury` |
+| Grant | `#grants` |
+| Loan disbursement | `#loans` |
+| Loan repayment | `#repayments` |
+| Administrative adjustment | `#adjustments` |
+| Refund | `#refunds` |
+| Alliance-to-alliance transfer | `#alliance-transfer` |
+| Resource movement | `#resources` |
+| Cash movement | `#cash` |
+| Unclassified transaction | `#unclassified` |
+
+Also support secondary status labels.
+
+- `#pending`
+- `#approved`
+- `#completed`
+- `#failed`
+- `#cancelled`
+- `#reconciliation`
+
+Keep transaction status as a separate structured field even when a status hashtag is displayed.
+
+## 11.2 Resource hashtags
+
+Automatically add resource hashtags when applicable.
+
+Examples
+
+- `#cash`
+- `#coal`
+- `#oil`
+- `#uranium`
+- `#iron`
+- `#bauxite`
+- `#lead`
+- `#gasoline`
+- `#munitions`
+- `#steel`
+- `#aluminum`
+- `#food`
+
+A gasoline withdrawal should display
+
+`#withdrawals` `#gasoline`
+
+A cash and food deposit should display
+
+`#deposits` `#cash` `#food`
+
+A tax record containing cash, oil, and food should display
+
+`#taxes` `#cash` `#oil` `#food`
+
+Only add resource tags for amounts actually present in the transaction.
+
+## 11.3 Automatic classification rules
+
+Classify transactions using structured game data wherever possible.
+
+### Member deposits
+
+When a confirmed transaction shows a member sending resources to the configured alliance bank, classify it as a deposit unless its structured source identifies it as a tax or another established transaction type.
+
+Assign `#deposits`.
+
+Credit the member's account according to the configured deposit policy.
+
+### Taxes
+
+When a confirmed game tax record is received, classify it as a tax.
+
+Assign `#taxes`.
+
+Record the relevant nation, alliance, tax bracket where available, and resource amounts.
+
+Avoid treating the same tax record as a normal deposit.
+
+### Withdrawals
+
+When the alliance bank sends resources to a member as a confirmed withdrawal, classify it according to the associated request or known transaction purpose.
+
+Assign `#withdrawals`.
+
+Debit the member's account only where the withdrawal is funded from that account.
+
+### Grants
+
+When an approved grant payment is confirmed, assign `#grants`.
+
+### Loans
+
+When an approved loan disbursement is confirmed, assign `#loans`.
+
+### Repayments
+
+When a confirmed payment is matched to an existing loan repayment, assign `#repayments`.
+
+### Transfers
+
+When an authorized transfer is confirmed, assign `#transfers` and any relevant additional category.
+
+### Unknown transactions
+
+If available data does not establish a reliable category, assign `#unclassified`.
+
+Place the transaction in an administrative review queue.
+
+Do not invent a category merely to avoid showing an unclassified record.
+
+## 11.4 Game notes
+
+Preserve the original in-game transaction note.
+
+Allow recognized hashtags in the note to provide additional classification hints.
+
+Normalize capitalization and duplicate tags.
+
+Examples
+
+- `#Deposits` becomes `#deposits`
+- `#TAXES` becomes `#taxes`
+
+A user-written `#taxes` note must not convert an ordinary deposit into an official game tax record.
+
+Structured game information and confirmed platform actions take precedence.
+
+## 11.5 Custom hashtags
+
+Allow administrators to create custom hashtags.
+
+Fields
+
+- Tag name
+- Display label
+- Description
+- Color
+- Icon
+- Applicable transaction categories
+- Enabled status
+- Automatic assignment rule
+
+Examples
+
+- `#city-grant`
+- `#recruitment`
+- `#infrastructure`
+- `#member-support`
+- `#reserve`
+- `#refund`
+
+Custom tags should support filtering and reporting.
+
+Keep descriptive tags separate from balance-changing business rules.
+
+## 11.6 Hashtag appearance
+
+Display hashtags as compact rounded pills.
+
+Suggested appearance
+
+- Deposits — emerald
+- Taxes — blue
+- Withdrawals — amber
+- Transfers — purple
+- Grants — teal
+- Loans — indigo
+- Repayments — green
+- Adjustments — slate
+- Failed — red
+
+Clicking a hashtag should filter the transaction list.
+
+Provide a hashtag legend and settings page.
+
+---
+
+# 12. Transaction history
+
+Build a comprehensive transaction page.
+
+Include a searchable table with the following columns.
+
+- Transaction ID
+- Date
+- Type
+- Sender
+- Receiver
+- Cash
+- Resources
+- Tags
+- Status
+- Details
+
+Allow sorting by
+
+- Date
+- Cash amount
+- Transaction type
+- Status
+
+Filters must include
+
+- Date range
+- Transaction type
+- Hashtag
+- Nation
+- Alliance
+- Resource
+- Minimum amount
+- Maximum amount
+- Status
+
+Add quick filters
+
+- All Activity
+- Deposits
+- Taxes
+- Withdrawals
+- Transfers
+- Grants
+- Loans
+
+Allow CSV export of the currently filtered results, subject to the user's access.
+
+Transaction details should include
+
+- Internal transaction ID
+- Game transaction ID when available
+- Timestamp
+- Sender type and name
+- Receiver type and name
+- Nation IDs
+- Alliance IDs
+- All resource quantities
+- Original game note
+- Automatic hashtags
+- Custom hashtags
+- Associated request
+- Current status
+- Relevant administrative actions
+
+Display the original game record and platform classification clearly.
+
+Use pagination for large histories.
+
+---
+
+# 13. Deposit tracking
+
+Create a dedicated Deposits page.
+
+Display
+
+- Total cash deposited
+- Total resources deposited
+- Deposits this month
+- Number of deposits
+- Most recent deposit
+- Deposit history
+
+Allow users to inspect individual deposits.
+
+## Automatic workflow
+
+When a new eligible member deposit appears in the game data
+
+1. Retrieve the bank record.
+2. Identify the sender.
+3. Identify the receiving alliance.
+4. Confirm that it belongs to the configured bank.
+5. Check whether the record has already been imported.
+6. Classify it as a deposit.
+7. Add `#deposits`.
+8. Add relevant resource tags.
+9. Update the member's deposit account once.
+10. Update the transaction history.
+11. Update dashboard totals.
+12. Send a notification if enabled.
+
+Example
+
+A nation deposits
+
+- $10,000,000
+- 1,500 gasoline
+- 2,000 food
+
+The platform should record
+
+```text
+Type: Deposit
+Cash: $10,000,000
+Gasoline: 1,500
+Food: 2,000
+Tags: #deposits #cash #gasoline #food
+Status: Completed
+```
+
+The member should see the updated balance after synchronization.
+
+If the sender cannot be linked to a member, retain the record in an unassigned deposit queue.
+
+Allow a banker to resolve the association.
+
+Do not discard the deposit.
+
+---
+
+# 14. Automatic tax tracking
+
+Create a dedicated Taxes page.
+
+This feature must automatically collect and display available tax records from Politics & War.
+
+The game handles actual alliance tax collection according to its tax mechanics.
+
+The platform imports and accounts for the resulting records.
+
+Do not charge a second tax merely because a tax record was imported.
+
+## 14.1 Tax dashboard
+
+Display
+
+- Total taxes collected
+- Cash taxes collected
+- Resource taxes collected
+- Taxes today
+- Taxes this week
+- Taxes this month
+- Tax collection chart
+- Top contributing nations
+- Tax bracket breakdown
+- Recent tax records
+
+Members should see their own tax history.
+
+Authorized alliance staff should be able to see alliance-wide totals.
+
+## 14.2 Tax brackets
+
+Represent game tax brackets using their actual identifiers and available attributes.
+
+Display
+
+- Bracket ID
+- Bracket name
+- Money tax rate
+- Resource tax rate
+- Assigned members
+- Last synchronization time
+
+Treat game-side rates and member assignments as synchronized data.
+
+If a game-side bracket change cannot be performed through a supported API operation, provide instructions or a link to the relevant in-game management page instead of pretending the change was applied.
+
+## 14.3 Tax records
+
+Each tax record should include
+
+- Game record ID
+- Nation ID
+- Nation name
+- Alliance ID
+- Tax bracket ID where available
+- Cash collected
+- Quantity of each resource
+- Collection timestamp
+- Import timestamp
+- `#taxes`
+- Relevant resource tags
+
+## 14.4 Tax accounting policy
+
+By default, alliance taxes belong to the alliance treasury.
+
+Do not automatically credit all tax revenue to the member's personal deposit balance.
+
+Allow an optional policy called Member Tax Credit.
+
+When enabled, administrators can define what percentage of collected taxes is credited to a member's withdrawable account.
+
+Support separate percentages for cash and resources.
+
+Example
+
+If a nation generates a confirmed $1,000,000 tax record and the configured member credit is 30%
+
+- $300,000 becomes a member account entitlement.
+- $700,000 remains allocated to the treasury.
+
+Record the full tax amount and the internal allocation separately.
+
+Apply the same approach independently to each resource.
+
+The credited amount must never exceed the confirmed tax amount.
+
+Make the current policy visible to members.
+
+## 14.5 Tax classification workflow
+
+For each new game tax record
+
+1. Identify it as a tax record.
+2. Check for an existing imported record.
+3. Store the original information.
+4. Apply `#taxes`.
+5. Apply relevant resource tags.
+6. Allocate the tax according to the policy active for that record.
+7. Update reports.
+8. Record the policy version used.
+
+When policies change, apply the new policy to future records unless an administrator explicitly creates a documented adjustment.
+
+Do not silently recalculate historical balances.
+
+---
+
+# 15. Transfer system
+
+This is one of the most important features.
+
+Transfers must be available through both the website and Discord.
+
+Authorized users should be able to select a recipient and specify amounts of cash or resources.
+
+## 15.1 Website transfer form
+
+Create a premium transfer form.
+
+Fields
+
+- Transfer type
+- Recipient type
+- Recipient nation or alliance
+- Cash amount
+- Resource amounts
+- Transaction reason
+- Hashtags
+- Optional game note
+- Funding account
+
+Recipient types
+
+- Nation
+- Alliance
+
+Allow searching by name or numeric ID.
+
+Show the recipient's name and ID before confirmation.
+
+For resources, provide an Add Resource button.
+
+Example form
+
+```text
+Recipient
+Nation: Example Nation
+Nation ID: 123456
+
+Cash
+$25,000,000
+
+Resources
+Gasoline: 2,500
+Food: 10,000
+
+Reason
+Approved member withdrawal
+
+Tags
+#withdrawals
+```
+
+Provide clear actions
+
+- Review Transfer
+- Submit for Approval
+- Confirm Transfer
+- Cancel
+
+The available actions should reflect the user's role and the transfer's current state.
+
+## 15.2 Transfer preview
+
+Before submission, show
+
+- Recipient
+- Funding account
+- Cash amount
+- Resource amounts
+- Available balances
+- Estimated remaining balances
+- Required approvals
+- Transfer reason
+- Tags
+
+If funds are insufficient, explain which resource is short.
+
+If the member has enough cash but insufficient gasoline, do not submit the transfer.
+
+## 15.3 Transfer types
+
+Support
+
+- Member withdrawal
+- Alliance treasury payment
+- Grant payment
+- Loan disbursement
+- Refund
+- Alliance-to-alliance transfer
+
+Only enable a transfer type when the corresponding funding and accounting rules are configured.
+
+## 15.4 Transfer lifecycle
+
+Use explicit states.
+
+- Draft
+- Pending Approval
+- Approved
+- Queued
+- Submitted to Game
+- Awaiting Confirmation
+- Completed
+- Failed
+- Cancelled
+- Needs Review
+
+A transfer is completed only after the game confirms the movement or a matching confirmed game record is reconciled.
+
+Do not mark a transfer completed merely because the local application created a request.
+
+## 15.5 Game transfer integration
+
+Use the supported Politics & War banking operations when approved bot access is available.
+
+Check current game requirements for banking mutations and account permissions.
+
+If automated transfers are unavailable, provide a manual transfer workflow.
+
+The manual workflow must
+
+1. Create an approved transfer request.
+2. Show the banker the exact recipient and amounts.
+3. Allow the banker to record the game transaction reference.
+4. Synchronize game records.
+5. Match the completed game transaction.
+6. Finalize the platform accounting.
+
+Display a clear message when the application cannot perform a game-side transfer directly.
+
+Never simulate a successful game transfer in live mode.
+
+## 15.6 Duplicate protection
+
+Each transfer request must have a unique reference.
+
+Repeated button clicks or repeated Discord interactions must not create multiple payments.
+
+If the game response is uncertain, move the request to Awaiting Confirmation or Needs Review.
+
+Check game records before attempting another submission.
+
+## 15.7 Transfer approvals
+
+Support configurable approval policies.
+
+Examples
+
+- Member withdrawal requests require banker approval.
+- Treasury transfers require administrator approval.
+- Transfers above a configured cash threshold require a second approval.
+- Transfers above a configured resource threshold require a second approval.
+
+Allow thresholds to be configured separately for different resources.
+
+Record who requested, approved, submitted, and completed each transfer.
+
+---
+
+# 16. Discord bot
+
+Build a fully functional Discord bot connected to the same platform.
+
+Use Discord slash commands with clear names, descriptions, autocomplete, and interactive responses.
+
+The bot should feel like a professional banking assistant.
+
+## 16.1 Bot identity
+
+Default name
+
+**Orbis Bank**
+
+Allow configuration of
+
+- Bot display name
+- Embed color
+- Notification channels
+- Alliance name
+- Website URL
+- Command availability
+
+Use the bank's logo or an administrator-provided image for branding where supported.
+
+## 16.2 Required command list
+
+Implement the following commands.
+
+### `/balance`
+
+Shows the linked member's banking balance.
+
+Display
+
+- Cash
+- Resource balances
+- Reserved amounts
+- Last updated time
+
+Use a private response by default.
+
+Allow authorized bankers to inspect another member through a nation option.
+
+### `/deposit`
+
+Shows deposit instructions and the member's recent deposit records.
+
+Options
+
+- `nation` where permitted
+- `limit` optional
+
+Explain that a real deposit is made through the game unless a supported game operation is available for the relevant account.
+
+Do not credit a deposit simply because the command was run.
+
+### `/deposits`
+
+Displays deposit history.
+
+Options
+
+- `nation` where permitted
+- `resource` optional
+- `days` optional
+
+Show `#deposits` on applicable entries.
+
+### `/taxes`
+
+Displays tax records and totals.
+
+Options
+
+- `nation` where permitted
+- `period` optional
+- `resource` optional
+
+Show `#taxes`.
+
+Members see their own information.
+
+Authorized staff may view alliance-wide tax reports.
+
+### `/transfer`
+
+This command is essential.
+
+Allow authorized bankers to prepare a transfer using command options.
+
+Suggested options
+
+- `recipient` — nation or alliance ID
+- `recipient-type` — nation or alliance
+- `cash` — optional amount
+- `gasoline` — optional amount
+- `food` — optional amount
+- `coal` — optional amount
+- `oil` — optional amount
+- `uranium` — optional amount
+- `iron` — optional amount
+- `bauxite` — optional amount
+- `lead` — optional amount
+- `munitions` — optional amount
+- `steel` — optional amount
+- `aluminum` — optional amount
+- `reason` — required text
+- `tag` — optional recognized category
+
+Keep the command within Discord's current option limits.
+
+If necessary, provide an interactive form for additional resources.
+
+Example usage
+
+```text
+/transfer recipient:123456 recipient-type:nation cash:25000000 reason:Member withdrawal
+```
+
+Another example
+
+```text
+/transfer recipient:123456 recipient-type:nation gasoline:2500 food:10000 reason:Approved request
+```
+
+The bot should return a transfer preview.
+
+Show buttons
+
+- Confirm
+- Cancel
+
+If another approval is required, show the approval status.
+
+After confirmation, create the same transfer request used by the website.
+
+Return the request reference and actual status.
+
+Do not announce a completed transfer until it has been confirmed in the game.
+
+### `/withdraw`
+
+Allows members to request a withdrawal.
+
+Options
+
+- `cash` optional
+- `resource` optional
+- `amount` optional
+- `reason` optional
+
+Allow an interactive form for multiple resources.
+
+The request should appear in the website's transfer queue.
+
+### `/requests`
+
+Shows the user's withdrawal requests.
+
+Authorized staff can view the review queue.
+
+### `/approve`
+
+Approves a pending request where the user has the required banking role.
+
+Options
+
+- `request-id`
+
+### `/reject`
+
+Rejects a pending request.
+
+Options
+
+- `request-id`
+- `reason`
+
+### `/transactions`
+
+Shows recent transactions.
+
+Options
+
+- `tag`
+- `resource`
+- `period`
+- `nation` where permitted
+
+### `/resources`
+
+Displays resource holdings.
+
+Options
+
+- `resource`
+- `nation` where permitted
+
+### `/bank`
+
+Shows the alliance bank overview to authorized staff.
+
+Include
+
+- Confirmed game holdings
+- Member obligations
+- Treasury holdings
+- Reserved amounts
+- Reconciliation status
+- Last synchronization time
+
+### `/tags`
+
+Lists available hashtags and their meanings.
+
+### `/nation`
+
+Displays basic linked nation information.
+
+Options
+
+- `nation-id` optional
+
+### `/link`
+
+Starts the nation-linking process.
+
+### `/help`
+
+Displays a categorized command guide.
+
+### `/status`
+
+Displays the operational status of the website, bot, and game synchronization.
+
+### `/report`
+
+Generates a permitted banking summary.
+
+Options
+
+- `period`
+- `category`
+
+### `/sync`
+
+Allows authorized administrators to request synchronization.
+
+Return the job's progress and result.
+
+Do not start duplicate synchronization jobs unnecessarily.
+
+---
+
+# 17. Discord response design
+
+Use polished Discord embeds.
+
+Each embed should have
+
+- Bank name
+- Clear title
+- Consistent color
+- Relevant fields
+- Timestamp
+- Website link where appropriate
+- Transaction reference where relevant
+
+Example balance response
+
+```text
+ORBIS BANK
+
+Account Overview
+Nation: Example Nation
+
+Cash
+$125,450,000
+
+Gasoline
+2,500
+
+Food
+10,000
+
+Last synchronized
+Just now
+```
+
+Example transfer preview
+
+```text
+ORBIS BANK
+
+Transfer Review
+
+Recipient
+Example Nation
+
+Cash
+$25,000,000
+
+Gasoline
+2,500
+
+Reason
+Approved withdrawal
+
+Tags
+#transfers #withdrawals #cash #gasoline
+
+Status
+Awaiting confirmation
+```
+
+Use green for completed operations.
+
+Use blue for informational responses.
+
+Use amber for pending approval.
+
+Use red for failed operations.
+
+Use gray for cancelled requests.
+
+Keep private account information out of public channels unless the user explicitly chooses an authorized shared report.
+
+Provide pagination for long results.
+
+---
+
+# 18. Discord notifications
+
+Allow administrators to configure notification channels.
+
+Suggested channels
+
+- Banking Activity
+- Deposits
+- Taxes
+- Transfer Requests
+- Transfer Results
+- Banking Administration
+
+Provide configurable events.
+
+- New deposit
+- Tax record imported
+- Withdrawal requested
+- Transfer approved
+- Transfer completed
+- Transfer failed
+- Reconciliation discrepancy
+- Member account linked
+
+Allow individual notification preferences.
+
+Avoid sending one message for every tax record during a large synchronization.
+
+Support scheduled summaries.
+
+Example daily summary
+
+```text
+Daily Banking Summary
+
+Deposits
+$45,000,000
+
+Taxes
+$72,000,000
+
+Completed Withdrawals
+$18,000,000
+
+Resource Activity
+See the banking dashboard for details.
+```
+
+Include resource totals where useful.
+
+A notification failure must not change a completed banking transaction.
+
+---
+
+# 19. Administrative dashboard
+
+Create a powerful administration area.
+
+The dashboard should provide a complete overview of the bank.
+
+Display
+
+- Actual alliance bank cash
+- Actual resource holdings
+- Member account obligations
+- Treasury allocation
+- Pending transfers
+- Pending approvals
+- Unclassified transactions
+- Reconciliation discrepancies
+- Last game synchronization
+- Discord bot status
+- API usage information where available
+
+Add charts for
+
+- Cash inflows and outflows
+- Deposits over time
+- Tax revenue over time
+- Resource movements
+- Transfer activity
+- Treasury changes
+
+## 19.1 Member management
+
+Create a searchable member directory.
+
+Columns
+
+- Nation name
+- Nation ID
+- Discord identity
+- Alliance membership
+- Account status
+- Cash balance
+- Resource summary
+- Last activity
+
+Member detail page
+
+- Profile
+- Linked nation
+- Current balances
+- Deposits
+- Taxes
+- Withdrawals
+- Pending requests
+- Loans if enabled
+- Administrative history
+
+Administrative actions
+
+- Review account link
+- Update account status
+- Assign banking role
+- Review unassigned deposits
+- Create documented balance adjustment
+- View complete financial history
+
+Balance adjustments must create records explaining the change.
+
+Do not overwrite balances without an accounting entry.
+
+## 19.2 Role management
+
+Provide configurable business roles.
+
+Default roles
+
+### Member
+
+- View own account
+- View own transactions
+- View own taxes
+- Request withdrawals
+
+### Banker
+
+- View permitted member accounts
+- Review requests
+- Prepare transfers
+- Approve transfers within assigned limits
+- Review reconciliation items
+
+### Senior Banker
+
+- All banker functions
+- Approve larger transfers
+- Review adjustments
+- Handle escalated requests
+
+### Administrator
+
+- Manage banking settings
+- Manage members
+- Manage roles
+- Manage tags
+- Manage integrations
+- Review all banking activity
+
+### Auditor
+
+- View permitted financial reports
+- Review transaction history
+- Export permitted records
+- No transfer initiation
+
+Allow custom roles with clearly described capabilities.
+
+Respect the same business permissions on the website and Discord.
+
+## 19.3 Banking settings
+
+Include controls for
+
+- Alliance ID
+- Bank display name
+- Deposit accounting policy
+- Withdrawal policy
+- Transfer approval thresholds
+- Minimum request amounts
+- Maximum request amounts
+- Resource precision
+- Departure policy
+- Reconciliation frequency
+- Notification preferences
+
+Show explanations beside each setting.
+
+Save changes with an effective timestamp.
+
+## 19.4 Tax settings
+
+Include
+
+- Tax synchronization enabled
+- Synchronization interval
+- Tax allocation policy
+- Member tax credit settings
+- Cash credit percentage
+- Resource credit percentage
+- Tax reporting timezone
+- Tax bracket display settings
+
+Make it clear which settings affect only the platform's accounting and which are controlled by the game.
+
+## 19.5 Hashtag settings
+
+Provide
+
+- Tag list
+- Create tag
+- Edit tag
+- Disable tag
+- Color selector
+- Icon selector
+- Automatic assignment rules
+- Tag usage counts
+
+Show a preview of tag appearance.
+
+## 19.6 Activity log
+
+Record important administrative and banking events.
+
+Include
+
+- Timestamp
+- Actor
+- Action
+- Related account
+- Related request
+- Previous value where relevant
+- New value where relevant
+- Reason
+
+Allow filtering by actor, date, action, and transaction.
+
+Preserve historical entries.
+
+---
+
+# 20. Financial ledger
+
+Implement a structured ledger for platform accounting.
+
+Use balanced entries for internal accounting movements.
+
+Maintain a separate accounting dimension for each resource.
+
+Never add 100 gasoline to $100 cash and treat the result as a single balance.
+
+Store amounts using exact decimal arithmetic with precision appropriate to the game.
+
+Avoid floating-point rounding errors.
+
+## 20.1 Ledger accounts
+
+Create accounts for
+
+- Member deposit liabilities
+- Alliance treasury
+- Pending reservations
+- Loan receivables where applicable
+- Reconciliation suspense
+- Other configured accounting categories
+
+Record movements between accounts with a common reference.
+
+## 20.2 Deposit example
+
+A member deposits $1,000,000.
+
+Record the confirmed external receipt and the corresponding $1,000,000 member entitlement.
+
+Do not also allocate that amount to the treasury.
+
+## 20.3 Withdrawal example
+
+A member withdraws $200,000.
+
+Reserve $200,000 from the member's available balance while the transfer is pending.
+
+Once the game confirms payment, finalize the debit and release the reservation.
+
+If the transfer definitively fails, release the reservation without recording a completed withdrawal.
+
+## 20.4 Tax example
+
+The game collects $500,000 in taxes.
+
+Under the default policy, allocate the confirmed receipt to the treasury.
+
+If a configured member credit policy applies, allocate the specified portion to the member's entitlement and the remainder to the treasury.
+
+Record the policy and source record.
+
+## 20.5 Corrections
+
+Use compensating entries for corrections.
+
+Do not delete historical financial entries to fix a balance.
+
+Require a reason and retain the relationship to the original entry.
+
+---
+
+# 21. Game synchronization
+
+Build a background synchronization worker.
+
+It should retrieve available game information and keep the platform current.
+
+Synchronize
+
+- Alliance profile
+- Alliance members
+- Nation profiles
+- Bank holdings
+- Bank records
+- Tax records
+- Tax brackets where available
+
+## 21.1 Synchronization schedule
+
+Use configurable intervals.
+
+Suggested starting defaults
+
+- Recent bank records — every 2 minutes
+- Recent tax records — every 5 minutes
+- Alliance membership — every 15 minutes
+- Alliance profile — every hour
+- Market price reference — every hour
+- Full reconciliation — daily
+
+Adjust these defaults to actual API quotas and available endpoints.
+
+Avoid unnecessary repeated requests.
+
+## 21.2 Import behavior
+
+Store game record identifiers.
+
+Use a unique source identity to prevent duplicate imports.
+
+If the same record appears in both a general bank feed and a tax feed, recognize that it represents one underlying movement.
+
+Use pagination and overlapping retrieval windows where supported.
+
+Handle records that arrive late.
+
+Preserve the original game timestamp separately from the import timestamp.
+
+## 21.3 History limitations
+
+The available API may expose only a limited window of certain records.
+
+Check current limits.
+
+If the platform has been offline beyond the available history window, display a history-gap warning.
+
+Provide a controlled import workflow for administrator-supplied records.
+
+Do not invent missing transactions.
+
+## 21.4 Synchronization status
+
+Display
+
+- Last successful synchronization
+- Current job state
+- Records imported
+- Records skipped as duplicates
+- Records awaiting review
+- Next scheduled synchronization
+- API quota information where available
+
+If the game API is unavailable, retain existing data and mark it as potentially stale.
+
+---
+
+# 22. Reconciliation
+
+Create a dedicated reconciliation page.
+
+Compare confirmed in-game holdings with the platform's recorded allocations.
+
+Perform comparisons separately for cash and every resource.
+
+Example
+
+```text
+Resource: Gasoline
+
+Confirmed Game Holdings: 50,000
+Member Allocations: 32,000
+Treasury Allocation: 18,000
+Difference: 0
+```
+
+Another example
+
+```text
+Resource: Cash
+
+Confirmed Game Holdings: $100,000,000
+Member Allocations: $70,000,000
+Treasury Allocation: $28,000,000
+Difference: $2,000,000
+```
+
+An unexplained difference should appear as an unresolved reconciliation item.
+
+Possible reasons
+
+- Unassigned deposit
+- Missing imported record
+- Transfer awaiting confirmation
+- External bank movement
+- Opening balance discrepancy
+- Administrative adjustment
+
+Provide actions
+
+- Inspect Records
+- Match Transfer
+- Assign Deposit
+- Create Adjustment
+- Mark Reviewed
+
+Record the reason for every resolution.
+
+Do not automatically assign unexplained holdings to a member.
+
+---
+
+# 23. Withdrawal requests
+
+Create a member request form.
+
+Fields
+
+- Cash amount
+- Resource amounts
+- Recipient nation
+- Reason
+- Optional notes
+
+Show available balances before submission.
+
+Check the member's current available account balance.
+
+Display request status.
+
+Members should be able to view
+
+- Request ID
+- Date submitted
+- Amount
+- Current status
+- Review outcome
+- Completion reference
+
+Allow cancellation before a request has been submitted to the game, subject to the workflow state.
+
+Staff should have a queue with filters.
+
+- New
+- Pending Review
+- Approved
+- Awaiting Game Confirmation
+- Completed
+- Rejected
+
+Provide approval and rejection dialogs.
+
+---
+
+# 24. Grants and loans
+
+Add optional modules controlled by administrators.
+
+## 24.1 Grants
+
+Support grant programs with
+
+- Program name
+- Description
+- Eligible members
+- Cash limit
+- Resource limits
+- Approval requirements
+- Available budget
+- Start date
+- End date
+
+Grant requests should have their own records.
+
+When the payment is confirmed, tag it `#grants`.
+
+Track grant spending against the treasury allocation.
+
+## 24.2 Loans
+
+Support optional in-game loans.
+
+Loan fields
+
+- Loan ID
+- Borrower nation
+- Principal
+- Resource amounts where applicable
+- Agreed interest policy
+- Repayment schedule
+- Outstanding amount
+- Due dates
+- Status
+
+Statuses
+
+- Requested
+- Approved
+- Active
+- Partially Repaid
+- Repaid
+- Overdue
+- Cancelled
+
+Track loan disbursement and repayment as separate events.
+
+Use `#loans` for disbursements and `#repayments` for confirmed repayments.
+
+Do not mark a loan repaid merely because a member submits a repayment claim.
+
+Match repayments to confirmed game records.
+
+Keep loan terms configurable and clearly visible.
+
+---
+
+# 25. Resource valuation
+
+Provide optional estimated market values for resources.
+
+Use available Politics & War market price data.
+
+Display
+
+- Resource quantity
+- Reference price
+- Estimated cash value
+- Price timestamp
+
+Calculate estimated value using the resource quantity multiplied by the reference price.
+
+Clearly label the result as an estimate.
+
+Do not convert estimated resource value into spendable cash.
+
+If prices are unavailable or stale, show the relevant status.
+
+Provide a portfolio chart showing estimated holdings by resource.
+
+Allow users to switch between quantities and estimated values.
+
+---
+
+# 26. Reports
+
+Create a Reports page.
+
+Available reports
+
+- Deposit Summary
+- Tax Summary
+- Withdrawal Summary
+- Transfer Summary
+- Resource Holdings
+- Treasury Report
+- Member Balances
+- Reconciliation Report
+- Grant Report
+- Loan Report
+
+Date filters
+
+- Today
+- Yesterday
+- Last 7 Days
+- Last 30 Days
+- This Month
+- Last Month
+- Custom Range
+
+Allow CSV export.
+
+Provide printable report layouts.
+
+Reports should include
+
+- Report title
+- Date range
+- Generation timestamp
+- Relevant filters
+- Totals
+- Detailed records where appropriate
+
+Ensure report totals match ledger calculations.
+
+---
+
+# 27. Database design
+
+Create a relational database with appropriate relationships.
+
+Include tables or equivalent models for the following.
+
+### Users
+
+- ID
+- Discord user ID
+- Display name
+- Account status
+- Created timestamp
+
+### Nations
+
+- ID
+- Game nation ID
+- Nation name
+- Leader name
+- Alliance ID
+- Membership status
+- Last synchronized timestamp
+
+### Nation Links
+
+- User ID
+- Nation ID
+- Verification status
+- Verification timestamp
+- Review reference
+
+### Alliances
+
+- ID
+- Game alliance ID
+- Name
+- Abbreviation
+- Flag URL
+- Last synchronized timestamp
+
+### Banking Accounts
+
+- ID
+- Owner type
+- Owner ID
+- Account category
+- Status
+
+### Resource Definitions
+
+- Resource ID
+- Game field
+- Display name
+- Precision
+- Transfer support
+
+### Ledger Entries
+
+- ID
+- Transaction reference
+- Account ID
+- Resource ID
+- Amount
+- Entry type
+- Timestamp
+
+### Game Bank Records
+
+- ID
+- Game record ID
+- Sender ID
+- Sender type
+- Receiver ID
+- Receiver type
+- Original note
+- Game timestamp
+- Import timestamp
+- Raw source reference
+
+### Game Tax Records
+
+- ID
+- Game record reference
+- Nation ID
+- Alliance ID
+- Tax bracket ID where available
+- Tax timestamp
+- Allocation policy version
+
+### Resource Amounts
+
+- ID
+- Parent record type
+- Parent record ID
+- Resource ID
+- Amount
+
+### Transfer Requests
+
+- ID
+- Request reference
+- Requester
+- Recipient type
+- Recipient ID
+- Funding account
+- Reason
+- Status
+- Game record reference
+- Created timestamp
+- Completed timestamp
+
+### Transfer Approvals
+
+- ID
+- Request ID
+- Reviewer
+- Decision
+- Reason
+- Timestamp
+
+### Tags
+
+- ID
+- Slug
+- Label
+- Color
+- Description
+- Enabled status
+
+### Transaction Tags
+
+- Transaction ID
+- Tag ID
+- Assignment source
+- Timestamp
+
+### Tax Policies
+
+- ID
+- Policy name
+- Version
+- Cash credit percentage
+- Resource credit percentage
+- Effective timestamp
+
+### Reservations
+
+- ID
+- Transfer request ID
+- Account ID
+- Resource ID
+- Amount
+- Status
+
+### Roles
+
+- ID
+- Name
+- Description
+
+### Role Assignments
+
+- User ID
+- Role ID
+- Scope
+
+### Activity Events
+
+- ID
+- Actor
+- Action
+- Related entity
+- Reason
+- Timestamp
+
+### Synchronization Jobs
+
+- ID
+- Job type
+- Start timestamp
+- Finish timestamp
+- Result
+- Imported count
+
+### Reconciliation Items
+
+- ID
+- Resource ID
+- Difference
+- Source reference
+- Status
+- Resolution
+
+### Notification Preferences
+
+- User ID
+- Event type
+- Delivery preference
+
+### Platform Settings
+
+- Setting identifier
+- Value
+- Updated timestamp
+- Updated by
+
+Add grant and loan models if those modules are enabled.
+
+Use database constraints to prevent duplicate source records and invalid relationships.
+
+---
+
+# 28. Shared application services
+
+Create reusable services.
+
+Suggested modules
+
+```text
+MemberService
+NationLinkService
+BankAccountService
+LedgerService
+DepositService
+TaxService
+TransferService
+ApprovalService
+TagService
+ReconciliationService
+ReportService
+GameSyncService
+DiscordNotificationService
+```
+
+Each service should have clearly defined inputs and outputs.
+
+The website and Discord bot must call the same service methods.
+
+For example
+
+```text
+TransferService.createRequest()
+TransferService.approveRequest()
+TransferService.submitRequest()
+TransferService.confirmGameRecord()
+```
+
+Keep game integration separate from accounting logic.
+
+Use predictable application error messages.
+
+Examples
+
+- Insufficient cash balance
+- Insufficient gasoline balance
+- Nation not linked
+- Recipient not found
+- Transfer requires approval
+- Transfer already submitted
+- Game confirmation pending
+- Bank data temporarily unavailable
+
+Display errors in understandable language.
+
+---
+
+# 29. Website interactions
+
+Implement all visible interactions.
+
+Buttons should perform their named actions.
+
+Examples
+
+- View Account opens account details.
+- View Taxes opens the tax page.
+- Export downloads the selected report.
+- Review Transfer opens the transfer preview.
+- Approve updates the request through the banking service.
+- A hashtag filters transactions.
+- A chart period selector updates the displayed data.
+
+Provide loading states during operations.
+
+Display success messages only after the relevant operation succeeds.
+
+Avoid dead links, placeholder buttons, and nonfunctional menus.
+
+---
+
+# 30. Search
+
+Provide global search for authorized users.
+
+Searchable items
+
+- Nations
+- Members
+- Transactions
+- Transfer requests
+- Tags
+- Reports
+
+Show grouped results.
+
+Examples
+
+Searching `gasoline` should show relevant resource views and permitted transactions.
+
+Searching a nation ID should open the nation profile.
+
+Searching a transfer reference should open the corresponding request.
+
+Use pagination and sensible result limits.
+
+---
+
+# 31. Notifications on the website
+
+Create an in-app notification center.
+
+Notification types
+
+- Deposit received
+- Tax record received
+- Withdrawal requested
+- Withdrawal approved
+- Withdrawal completed
+- Withdrawal rejected
+- Account link reviewed
+- Loan repayment due
+- Banking adjustment recorded
+
+Include unread counts.
+
+Allow marking notifications as read.
+
+Allow users to configure optional Discord notifications.
+
+Notifications should link to the relevant record.
+
+---
+
+# 32. Settings and personalization
+
+Provide member preferences.
+
+- Light theme
+- Dark theme
+- System theme
+- Timezone
+- Number formatting
+- Preferred dashboard period
+- Notification preferences
+
+Provide administrator branding settings.
+
+- Logo upload
+- Bank name
+- Accent color
+- Sidebar appearance
+- Alliance flag display
+- Landing page headline
+
+Show a live preview of branding changes.
+
+---
+
+# 33. Error handling and operational states
+
+Handle these situations gracefully.
+
+### Game API unavailable
+
+Show the most recent synchronized information with its timestamp.
+
+### Rate limit reached
+
+Delay the next synchronization according to the API response and configured job behavior.
+
+### Discord unavailable
+
+Keep website banking functional.
+
+Queue eligible notifications for later delivery.
+
+### Database operation fails
+
+Do not present the operation as completed.
+
+### Transfer response uncertain
+
+Place the transfer in Needs Review or Awaiting Confirmation.
+
+Reconcile against game records before any repeat submission.
+
+### Unknown nation
+
+Show a clear message and allow a new search.
+
+### Member left alliance
+
+Preserve historical records and apply the configured departure policy.
+
+### Unsupported resource
+
+Explain which resource cannot be transferred.
+
+### Unclassified transaction
+
+Add it to the administrative review queue.
+
+### Missing historical records
+
+Display a history-gap warning.
+
+---
+
+# 34. Development data
+
+Provide a complete fictional demonstration dataset.
+
+Create
+
+- One example alliance
+- At least 20 example nations
+- Several banking roles
+- Member deposit accounts
+- Treasury holdings
+- At least 100 example transactions
+- Tax records
+- Multiple resources
+- Pending withdrawal requests
+- Completed transfers
+- Failed transfers
+- Custom hashtags
+- Reconciliation examples
+
+Use fictional names and clearly label demonstration data.
+
+Example nations
+
+- Northvale
+- Aster Republic
+- Silver Coast
+- Meridian Isles
+- Westhaven
+- Evermont
+
+Include enough data to make charts visually useful.
+
+Provide an administrator-controlled demo mode.
+
+Demo mode must never submit transfers to the live game.
+
+---
+
+# 35. Testing
+
+Write automated tests for the important banking behavior.
+
+## 35.1 Deposit tests
+
+Verify that
+
+- A confirmed deposit is imported.
+- `#deposits` is assigned.
+- Resource tags are assigned.
+- The correct member receives the credit.
+- Reimporting the record does not duplicate the balance.
+- An unlinked sender creates an unassigned deposit.
+
+## 35.2 Tax tests
+
+Verify that
+
+- A tax record receives `#taxes`.
+- It is not also credited as an ordinary deposit.
+- The default allocation goes to the treasury.
+- Member Tax Credit follows the configured policy.
+- Duplicate imports do not create duplicate credits.
+- Historical policy versions remain unchanged.
+
+## 35.3 Transfer tests
+
+Verify that
+
+- An authorized transfer request can be created.
+- Insufficient balances prevent submission.
+- Pending transfers reserve funds.
+- Repeated confirmation does not duplicate a transfer.
+- Failed transfers release reservations.
+- Completed transfers finalize accounting.
+- Uncertain game responses remain unresolved until reconciled.
+
+## 35.4 Discord tests
+
+Verify that
+
+- `/balance` returns the linked account.
+- `/transfer` creates the correct request.
+- `/withdraw` creates a member request.
+- `/taxes` shows permitted records.
+- Buttons resolve to the correct request.
+- Website and Discord show consistent statuses.
+
+## 35.5 Website tests
+
+Verify
+
+- Sign-in flow
+- Nation linking flow
+- Dashboard rendering
+- Mobile layout
+- Transaction filters
+- Hashtag filtering
+- Transfer review
+- Administrative approvals
+- Report exports
+- Dark theme
+
+## 35.6 Accounting tests
+
+Verify that
+
+- Every internal movement balances for each resource.
+- Cash and resource quantities remain separate.
+- Reserved amounts are not available for a second transfer.
+- Corrections preserve historical records.
+- Reconciliation identifies discrepancies.
+- Large amounts retain the required precision.
+
+---
+
+# 36. Implementation phases
+
+Complete the project in organized phases.
+
+## Phase 1 — Foundation
+
+- Create the project structure.
+- Establish the database models.
+- Build shared types.
+- Create the design system.
+- Build the website shell.
+- Add demonstration data.
+
+## Phase 2 — Member banking
+
+- Implement account views.
+- Build the member dashboard.
+- Implement ledger operations.
+- Build transaction history.
+- Add deposit classification.
+- Add automatic hashtags.
+
+## Phase 3 — Game integration
+
+- Connect the current game API.
+- Implement synchronization.
+- Import bank records.
+- Import tax records.
+- Add tax accounting.
+- Implement reconciliation.
+
+## Phase 4 — Transfers
+
+- Build transfer forms.
+- Implement requests and reservations.
+- Add approval workflows.
+- Connect supported game transfer operations.
+- Provide manual confirmation workflows.
+- Add transaction matching.
+
+## Phase 5 — Discord
+
+- Implement slash commands.
+- Connect shared banking services.
+- Add interactive transfer previews.
+- Add notifications.
+- Test website and bot consistency.
+
+## Phase 6 — Administration
+
+- Build the admin dashboard.
+- Add member management.
+- Add role management.
+- Add banking settings.
+- Add tax settings.
+- Add hashtag settings.
+- Add reports and activity history.
+
+## Phase 7 — Optional modules
+
+- Grants
+- Loans
+- Resource valuation
+- Scheduled summaries
+- Advanced reporting
+
+## Phase 8 — Final polish
+
+- Review every screen.
+- Test mobile layouts.
+- Verify accessibility.
+- Check chart data.
+- Check all buttons.
+- Test failure states.
+- Complete documentation.
+- Run the automated test suite.
+
+---
+
+# 37. Documentation and setup
+
+Provide a clear README.
+
+Include
+
+- Project overview
+- Feature list
+- Architecture overview
+- Prerequisites
+- Installation steps
+- Database setup
+- Local development commands
+- Demo mode instructions
+- Discord application setup
+- Game integration prerequisites
+- Banking operation approval requirements
+- Background worker setup
+- Deployment overview
+- Test commands
+- Troubleshooting guide
+
+Provide example configuration files with placeholder values.
+
+Document which configuration values are required for live operation.
+
+Explain how to switch from demo data to live game synchronization.
+
+Include a checklist for the first administrator.
+
+The checklist should cover
+
+1. Configure the alliance.
+2. Connect the Discord application.
+3. Link the authorized game integration.
+4. Confirm available game banking access.
+5. Import existing members.
+6. Establish opening balances.
+7. Review the reconciliation report.
+8. Configure tax allocation.
+9. Configure transfer approval policies.
+10. Review notification channels.
+11. Enable live banking when the required game access is available.
+
+Opening member balances must come from verified historical records or documented administrative opening entries.
+
+Do not infer ownership of all existing alliance holdings from the current bank balance alone.
+
+---
+
+# 38. Acceptance criteria
+
+The finished application must satisfy all of the following.
+
+### Website
+
+- Looks like a premium professional bank.
+- Has a polished responsive design.
+- Supports light and dark themes.
+- Displays member cash and resource balances.
+- Displays transaction history.
+- Shows automatic hashtags.
+- Supports filtering and searching.
+- Provides a functional administrative area.
+
+### Game integration
+
+- Retrieves available Politics & War data.
+- Imports bank records.
+- Imports tax records.
+- Tracks supported resources.
+- Prevents duplicate accounting.
+- Displays synchronization status.
+- Clearly handles unavailable game-side transfer access.
+
+### Deposits
+
+- Confirmed deposits are automatically recognized.
+- Deposits receive `#deposits`.
+- Member balances update according to the deposit policy.
+- Unmatched deposits remain available for review.
+
+### Taxes
+
+- Confirmed tax records are automatically recognized.
+- Taxes receive `#taxes`.
+- Tax records are not double-counted as deposits.
+- Tax allocation follows the configured policy.
+- Members can view their tax history.
+
+### Transfers
+
+- Authorized users can prepare transfers on the website.
+- Authorized users can run `/transfer` in Discord.
+- Cash and resource quantities can be entered.
+- Transfers have previews and appropriate approvals.
+- Transfers are confirmed against game activity.
+- Website and Discord show the same status.
+
+### Discord
+
+- Commands work.
+- Responses are clear and polished.
+- Personal banking information is presented privately by default.
+- Transfer buttons work.
+- Notifications can be configured.
+
+### Administration
+
+- Members can be managed.
+- Roles can be managed.
+- Banking policies can be configured.
+- Tax policies can be configured.
+- Tags can be managed.
+- Reconciliation issues can be reviewed.
+- Administrative activity is recorded.
+
+### Quality
+
+- No broken navigation.
+- No nonfunctional buttons.
+- No fabricated live transactions.
+- No duplicated balances.
+- No inconsistent website and Discord accounting.
+- Automated tests cover the main banking workflows.
+- Documentation explains setup and limitations.
+
+---
+
+# 39. Example end-to-end scenarios
+
+Use these scenarios to verify the platform.
+
+## Scenario A — Automatic deposit
+
+A member sends $15,000,000 and 1,000 gasoline to the alliance bank in Politics & War.
+
+The worker imports the confirmed record.
+
+The platform displays
+
+```text
+Deposit Received
+
+Cash: +$15,000,000
+Gasoline: +1,000
+
+Tags
+#deposits #cash #gasoline
+
+Status
+Completed
+```
+
+The member's available balance increases once.
+
+The website and Discord balance command show the same result.
+
+## Scenario B — Automatic taxes
+
+The game generates a tax record of $2,000,000 and 500 food.
+
+The platform displays
+
+```text
+Tax Collected
+
+Cash: $2,000,000
+Food: 500
+
+Tags
+#taxes #cash #food
+```
+
+The treasury receives the allocation under the default policy.
+
+If Member Tax Credit is enabled, apply the configured split.
+
+The record must not be imported again as a normal deposit.
+
+## Scenario C — Website withdrawal
+
+A member requests $5,000,000 and 300 gasoline.
+
+The platform verifies available balances.
+
+A banker reviews the request.
+
+The platform reserves the requested amounts.
+
+The transfer is submitted through the supported game operation or completed manually by an authorized banker.
+
+After confirmation, the platform finalizes the withdrawal.
+
+Display
+
+```text
+Withdrawal Completed
+
+Cash: -$5,000,000
+Gasoline: -300
+
+Tags
+#withdrawals #cash #gasoline
+```
+
+## Scenario D — Discord transfer
+
+A banker runs
+
+```text
+/transfer recipient:123456 recipient-type:nation cash:12000000 gasoline:1500 reason:Approved withdrawal
+```
+
+The bot shows the recipient and amounts.
+
+The banker confirms.
+
+The shared transfer service creates the request.
+
+The appropriate approval and game-confirmation workflow follows.
+
+The website displays the same request.
+
+The bot sends a completion message only when the game movement is confirmed.
+
+## Scenario E — Unknown transaction
+
+A bank record arrives without enough information to determine its purpose.
+
+The system stores it.
+
+It assigns `#unclassified`.
+
+A banker reviews the record and documents the correct classification.
+
+The platform preserves the original game record and classification history.
+
+## Scenario F — Insufficient resources
+
+A banker attempts to transfer 5,000 gasoline from an account with 2,000 available.
+
+The platform displays
+
+```text
+Transfer cannot be completed.
+
+Required gasoline: 5,000
+Available gasoline: 2,000
+Shortfall: 3,000
+```
+
+No completed transfer is recorded.
+
+---
+
+# 40. Final instructions
+
+Build the complete application.
+
+Start by examining the existing project files if any are present.
+
+Choose sensible implementation defaults and document them.
+
+Prioritize the core banking features before optional modules.
+
+Use the current official game schema and Discord documentation to verify integration details.
+
+Create the website, backend, bot, worker, database models, tests, and documentation.
+
+Run the application in demonstration mode so the interface can be reviewed without live game access.
+
+Inspect the finished website at desktop and mobile sizes.
+
+Verify the full deposit, tax, transfer, and approval workflows.
+
+If a live integration requires credentials or game-side approval that has not been provided, finish the independent functionality and clearly identify the remaining setup requirement.
+
+Do not invent successful API responses.
+
+Do not leave the application as a visual mockup.
+
+The final result should be a cohesive, professional banking platform for a Politics & War alliance with a working Discord bot, automatic hashtags, accurate financial records, powerful administrative tools, and an excellent user experience.
