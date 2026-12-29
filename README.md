@@ -37,6 +37,7 @@ App runs on `http://localhost:3000`.
    - `SESSION_SECRET` (strong random string, 16+ chars)
    - `ENCRYPTION_KEY` (strong random string, 16+ chars)
    - `CORS_ORIGINS` (only when the frontend is on a different origin; comma-separated exact origins, e.g. `https://example.github.io`)
+   The server will not start without a persistent main API key in `PNW_API_KEY` or the encrypted vault on persistent storage.
 4. Build command:
    ```bash
    npm run build

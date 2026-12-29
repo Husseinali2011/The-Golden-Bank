@@ -1347,6 +1347,13 @@ export const MainAllianceService = {
     if (!actor || !hasCapability(store, actor.role, 'manage_integrations')) {
       throw new BankingError('Insufficient permissions.', 'FORBIDDEN', 403);
     }
+    if (!process.env.PNW_API_KEY?.trim()) {
+      throw new BankingError(
+        'The Main Alliance API key is required. Configure PNW_API_KEY in server secrets before removing the saved key.',
+        'MAIN_API_KEY_REQUIRED',
+        409
+      );
+    }
     KeyVault.clearMainKeys();
     persistStore(store);
     return {

@@ -248,7 +248,7 @@ export function AuthModal({
 
           {!serverApiKeyConfigured && (
             <div className="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/60 text-amber-900 dark:text-amber-200 text-[11px]">
-              No main alliance API key is configured yet, so in-game message codes cannot be sent. Add a sender nation API key in Game Integration (or configure <span className="font-mono">PNW_API_KEY</span>).
+              A persistent Main Alliance API key must be configured as <span className="font-mono">PNW_API_KEY</span> in server secrets before sign-in can work.
             </div>
           )}
 

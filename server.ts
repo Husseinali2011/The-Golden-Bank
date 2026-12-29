@@ -57,7 +57,11 @@ declare global {
 async function startServer() {
   const app = express();
   const PORT = Number(process.env.PORT) || 3000;
-
+  if (!KeyVault.getMainApiKey() && !process.env.PNW_API_KEY?.trim()) {
+    throw new Error(
+      'A persistent Main Alliance API key is required. Configure PNW_API_KEY in server secrets or provide a main key in the persistent encrypted vault.'
+    );
+  }
   const allowedOrigins = new Set(
     (process.env.CORS_ORIGINS ?? '')
       .split(',')
