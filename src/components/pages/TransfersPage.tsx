@@ -63,6 +63,7 @@ export function TransfersPage({
 }) {
   const { store, derived } = data;
   const canStaffTransfer = hasCapability(store, user.role, 'prepare_transfer');
+  const canMemberRequest = hasCapability(store, user.role, 'request_withdrawal');
   const memberNation = store.nations.find((n) => n.id === user.nationId) ?? null;
 
   const [transferType, setTransferType] = useState<TransferRequest['transferType']>(
@@ -79,7 +80,8 @@ export function TransfersPage({
   const [gameNote, setGameNote] = useState('');
   const [reviewOpen, setReviewOpen] = useState(false);
   const [busy, setBusy] = useState(false);
-  const isMemberGrantRequest = !canStaffTransfer && transferType === 'grant_payment';
+  const isMemberGrantRequest =
+    !canStaffTransfer && canMemberRequest && transferType === 'grant_payment';
 
   // Quick deposit link builder state (shown when member balance is $0 or on toggle)
   const [depositCash, setDepositCash] = useState('');
@@ -368,7 +370,7 @@ export function TransfersPage({
                 className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-base sm:text-sm rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white"
               >
                 <option value="member_withdrawal">{canStaffTransfer ? 'Member Withdrawal' : 'Withdraw from My Deposit'}</option>
-                {!canStaffTransfer && <option value="grant_payment">Grant Request</option>}
+                {!canStaffTransfer && canMemberRequest && <option value="grant_payment">Grant Request</option>}
                 {canStaffTransfer && <option value="treasury_payment">Alliance Treasury Payment</option>}
                 {canStaffTransfer && <option value="grant_payment">Grant Payment</option>}
                 {canStaffTransfer && <option value="loan_disbursement">Loan Disbursement</option>}
@@ -781,7 +783,7 @@ export function TransfersPage({
                       )}
                     </p>
                     <p className="text-xs text-[#66788A] dark:text-[#9AABBE]">
-                      {r.transferType === 'grant_payment' ? 'Grant request' : 'Withdrawal'} · {r.reason}
+                      {r.transferType === 'grant_payment' ? 'Grant' : 'Withdrawal'} · {r.reason}
                       {r.gameRecordRef ? ` · Bankrec #${r.gameRecordRef}` : ''}
                     </p>
                   </div>
@@ -956,7 +958,7 @@ export function TransferQueuePage({
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-xl sm:text-2xl font-display font-bold text-[#10243A] dark:text-white">Transfer &amp; Withdrawal Queue</h2>
+        <h2 className="text-xl sm:text-2xl font-display font-bold text-[#10243A] dark:text-white">Transfer, Withdrawal &amp; Grant Queue</h2>
         <p className="text-xs sm:text-sm text-[#66788A] dark:text-[#9AABBE] mt-0.5">
           {botKeyReady
             ? 'P&W Bot Key is connected: send approved payouts through the API or use the prefilled link.'
@@ -1043,7 +1045,7 @@ export function TransferQueuePage({
                     )}
                   </p>
                   <p className="text-xs text-[#66788A] dark:text-[#9AABBE]">
-                    {r.reason} · From {r.fundingAccountLabel}
+                    {r.transferType === 'grant_payment' ? 'Grant · ' : ''}{r.reason} · From {r.fundingAccountLabel}
                     {r.gameRecordRef ? ` · Bankrec #${r.gameRecordRef}` : ''}
                   </p>
                 </div>

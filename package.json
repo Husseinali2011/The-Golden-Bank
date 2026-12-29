@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test": "tsx --test firestore.rules.test.ts shared/banking.test.ts shared/pnwLinks.test.ts server/pnw/mapper.test.ts server/security/auth.test.ts server/services/bankingService.test.ts server/services/threeSideService.test.ts",
+    "test": "tsx --test firestore.rules.test.ts shared/banking.test.ts shared/pnwLinks.test.ts server/pnw/mapper.test.ts server/security/auth.test.ts server/services/bankingService.test.ts server/services/grantRequest.test.ts server/services/threeSideService.test.ts",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"
   },

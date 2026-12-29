@@ -7,6 +7,7 @@ Full-stack alliance banking platform for Politics & War featuring a shared banki
 - **Main Alliance & Offshore Holder Architecture**: Track deposits, taxes, and member balances in the main alliance while managing reserves with an offshore holder.
 - **Strict Tax Separation**: Taxes (`taxrecs`) are allocated 100% to the non-withdrawable alliance treasury and never credited to withdrawable member deposits.
 - **Auto-Approved Withdrawals**: Member withdrawals from deposit balances within leader-set cash and per-resource limits approve automatically.
+- **Member Grant Requests**: Members can request cash or resources from the alliance treasury for their own verified nation; grant requests reserve treasury funds and go through staff approval without using member deposits.
 - **Locutus-Compatible Bank Notes**: Deposit/withdrawal notes follow `[Prefix] #tag | REF | Nation (#ID) | Detail` with bankrec reference normalization.
 - **Queued Syncing**: Successful banking/game actions queue a coalesced full sync; periodic sync also runs every 5 minutes. Live trade prices, alliance holdings, members, transactions, taxes, offshore balances, and connected Firebase snapshots are refreshed.
 - **Security & Admin Email Gate**:
