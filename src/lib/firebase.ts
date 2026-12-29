@@ -89,17 +89,25 @@ let connectionTested = false;
 
 export async function testConnection(): Promise<boolean> {
   if (connectionTested) return true;
-  connectionTested = true;
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
+    connectionTested = true;
     return true;
   } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration: client appears offline.');
-      return false;
+    const code =
+      typeof error === 'object' &&
+      error !== null &&
+      'code' in error &&
+      typeof error.code === 'string'
+        ? error.code
+        : '';
+    if (code === 'permission-denied') {
+      // The default-deny rules reject this unauthenticated probe; the service is reachable.
+      connectionTested = true;
+      return true;
     }
-    // Permission-denied confirms the Firestore endpoint responded live.
-    return true;
+    console.error('Firestore connection test failed:', error);
+    return false;
   }
 }
 
