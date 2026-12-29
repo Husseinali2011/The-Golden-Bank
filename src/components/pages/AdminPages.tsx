@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Building2, KeyRound, Landmark, RefreshCw, Search, ShieldCheck, Trash2 } from 'lucide-react';
+import { Building2, Infinity as InfinityIcon, KeyRound, Landmark, RefreshCw, Search, ShieldCheck, Trash2 } from 'lucide-react';
 import { hasCapability } from '../../../shared/banking';
 import { formatMoney, formatResourceQty, NON_CASH_RESOURCES } from '../../../shared/resources';
 import { formatLocutusNote } from '../../../shared/pnwLinks';
@@ -9,6 +9,8 @@ import { BrandLogo, NationFlag, StatCard, StatusBadge, TagPill, formatDateTime }
 import { FirebaseSyncCard } from '../FirebaseSyncCard';
 import { AdminAnalyticsSection } from './AdminAnalyticsSection';
 import { api } from '../../lib/api';
+
+const APPROVAL_ROLE_IDS = new Set(['econ', 'senior_banker', 'leader']);
 
 export function AdminDashboardPage({ data, onNavigate }: { data: BootstrapResponse; onNavigate: (p: PageKey) => void }) {
   const { store, derived } = data;
@@ -360,24 +362,53 @@ export function MembersPage({
 export function RolesPage({ data }: { data: BootstrapResponse }) {
   return (
     <div className="space-y-6">
-      <h2 className="text-2xl font-display font-bold text-[#10243A] dark:text-white">Roles &amp; Permissions</h2>
+      <div>
+        <h2 className="text-2xl font-display font-bold text-[#10243A] dark:text-white">Roles &amp; Permissions</h2>
+        <p className="mt-1 text-xs text-[#66788A] dark:text-[#9AABBE]">
+          Transfer approvals are limited to Econ Officer, High Gov, Alliance Leader, and Owner #640402.
+        </p>
+      </div>
       <div className="grid md:grid-cols-2 gap-4">
-        {data.store.roles.map((r) => (
-          <div key={r.id} className="bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-5">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-[#172B40] dark:text-white">{r.name}</h3>
-              <span className="text-[11px] font-mono text-[#087F5B] dark:text-emerald-400">
-                Limit: {r.cashApprovalLimit > 1_000_000_000 ? 'Unlimited' : formatMoney(r.cashApprovalLimit, false)}
-              </span>
+        {data.store.roles.map((r) => {
+          const isApprovalRole = APPROVAL_ROLE_IDS.has(r.id);
+          const isOwner = r.id === 'administrator';
+          return (
+            <div key={r.id} className="bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-5">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-semibold text-[#172B40] dark:text-white">{r.name}</h3>
+                <span className="text-[11px] font-mono text-[#087F5B] dark:text-emerald-400">
+                  {isOwner ? (
+                    <span className="inline-flex items-center gap-1" aria-label="Owner-only unlimited cash approval limit">
+                      Owner limit: <InfinityIcon size={13} aria-hidden="true" /> Unlimited
+                    </span>
+                  ) : isApprovalRole ? (
+                    <>
+                      Cash limit:{' '}
+                      {r.cashApprovalLimit >= Number.MAX_SAFE_INTEGER ? (
+                        <span className="inline-flex items-center gap-1" aria-label="Unlimited">
+                          <InfinityIcon size={13} aria-hidden="true" />
+                          Unlimited
+                        </span>
+                      ) : (
+                        formatMoney(r.cashApprovalLimit, false)
+                      )}
+                    </>
+                  ) : (
+                    'No approval access'
+                  )}
+                </span>
+              </div>
+              <p className="text-xs text-[#66788A] dark:text-[#9AABBE] mt-1">{r.description}</p>
+              <div className="mt-3 flex flex-wrap gap-1.5 text-[10px] font-mono text-[#66788A]">
+                {r.capabilities.map((c) => (
+                  <span key={c} className="px-2 py-0.5 rounded bg-[#F5F7FB] dark:bg-[#1A2C41] capitalize">
+                    {c.replaceAll('_', ' ')}
+                  </span>
+                ))}
+              </div>
             </div>
-            <p className="text-xs text-[#66788A] dark:text-[#9AABBE] mt-1">{r.description}</p>
-            <div className="mt-3 flex flex-wrap gap-1.5 text-[10px] font-mono text-[#66788A]">
-              {r.capabilities.map((c) => (
-                <span key={c} className="px-2 py-0.5 rounded bg-[#F5F7FB] dark:bg-[#1A2C41]">{c}</span>
-              ))}
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

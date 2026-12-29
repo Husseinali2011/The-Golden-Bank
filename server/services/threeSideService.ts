@@ -68,6 +68,7 @@ export function ensureStoreSchema(store: BankStore): BankStore {
       store.roles.push(roleDef);
     } else {
       const existing = store.roles.find((r) => r.id === roleDef.id)!;
+      existing.name = roleDef.name;
       for (const cap of roleDef.capabilities) {
         if (!existing.capabilities.includes(cap)) {
           existing.capabilities.push(cap);
@@ -79,6 +80,15 @@ export function ensureStoreSchema(store: BankStore): BankStore {
       }
       // Remove deprecated Main → Offshore sweep capability (this bank IS the offshore)
       existing.capabilities = existing.capabilities.filter((c) => c !== 'send_offshore');
+      if (!['senior_banker', 'econ', 'leader', 'administrator'].includes(existing.id)) {
+        existing.capabilities = existing.capabilities.filter(
+          (capability) =>
+            capability !== 'approve_transfer_standard' && capability !== 'approve_transfer_large'
+        );
+      }
+      if (['senior_banker', 'econ', 'leader', 'administrator'].includes(existing.id)) {
+        existing.cashApprovalLimit = roleDef.cashApprovalLimit;
+      }
     }
   }
   if (!store.offshore) {

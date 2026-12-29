@@ -1088,6 +1088,9 @@ export function TransferQueuePage({
               placeholder="e.g. 12345678"
               className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 font-mono text-base sm:text-sm rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-white dark:bg-[#0B1420] text-[#172B40] dark:text-white"
             />
+            <p className="mt-1 text-[11px] text-[#66788A] dark:text-[#9AABBE]">
+              This is the transfer record ID shown in your Politics &amp; War bank activity. It identifies the payout; it is not an amount or fee.
+            </p>
           </div>
           <div className="flex flex-col-reverse sm:flex-row justify-end gap-2">
             <button

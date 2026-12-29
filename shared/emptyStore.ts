@@ -17,7 +17,7 @@ const DEFAULT_ROLES: RoleDefinition[] = [
   {
     id: 'banker',
     name: 'Banker',
-    description: 'View member accounts, reconcile deposits, and approve standard transfers.',
+    description: 'View member accounts and reconcile deposits.',
     capabilities: [
       'view_own_account',
       'view_own_transactions',
@@ -26,7 +26,6 @@ const DEFAULT_ROLES: RoleDefinition[] = [
       'view_alliance_bank',
       'view_member_accounts',
       'prepare_transfer',
-      'approve_transfer_standard',
       'reconcile_records',
       'view_reports',
     ],
@@ -34,7 +33,7 @@ const DEFAULT_ROLES: RoleDefinition[] = [
   },
   {
     id: 'senior_banker',
-    name: 'Senior Banker',
+    name: 'High Gov',
     description: 'Approve large/dual-sign transfers, create documented adjustments, and export CSV reports.',
     capabilities: [
       'view_own_account',
@@ -51,7 +50,7 @@ const DEFAULT_ROLES: RoleDefinition[] = [
       'view_reports',
       'export_csv',
     ],
-    cashApprovalLimit: 50_000_000,
+    cashApprovalLimit: 10_000_000_000,
   },
   {
     id: 'leader',
@@ -78,7 +77,7 @@ const DEFAULT_ROLES: RoleDefinition[] = [
       'trigger_sync',
       'manage_support',
     ],
-    cashApprovalLimit: 999_999_999,
+    cashApprovalLimit: Number.MAX_SAFE_INTEGER,
   },
   {
     id: 'econ',
@@ -101,7 +100,7 @@ const DEFAULT_ROLES: RoleDefinition[] = [
       'trigger_sync',
       'manage_support',
     ],
-    cashApprovalLimit: 100_000_000,
+    cashApprovalLimit: 20_000_000_000,
   },
   {
     id: 'offshore_holder',
@@ -113,7 +112,6 @@ const DEFAULT_ROLES: RoleDefinition[] = [
       'view_own_taxes',
       'request_withdrawal',
       'view_alliance_bank',
-      'approve_transfer_standard',
       'execute_offshore_payout',
       'trigger_sync',
       'view_reports',
@@ -143,11 +141,12 @@ const DEFAULT_ROLES: RoleDefinition[] = [
       'manage_settings',
       'manage_tags',
       'manage_integrations',
+      'manage_offshore',
       'trigger_sync',
       'execute_offshore_payout',
       'manage_support',
     ],
-    cashApprovalLimit: 999_999_999,
+    cashApprovalLimit: Number.MAX_SAFE_INTEGER,
   },
   {
     id: 'auditor',
@@ -320,7 +319,10 @@ export function createEmptyLiveStore(): BankStore {
         lastActiveAt: now,
       },
     ],
-    roles: DEFAULT_ROLES,
+    roles: DEFAULT_ROLES.map((role) => ({
+      ...role,
+      capabilities: [...role.capabilities],
+    })),
     accounts: [
       {
         id: 'acc-treasury',

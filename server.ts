@@ -100,6 +100,7 @@ async function startServer() {
         .then(() => fn(req, res))
         .then((result) => {
           if (!res.headersSent) {
+            if (shouldSyncAfterMutation(req)) schedulePostActionSync();
             res.json(result);
           }
         })
@@ -473,12 +474,12 @@ async function startServer() {
 
   // --- Main Alliance config routes (Main Admin only) ---
   app.post('/api/main-alliance/configure', requireAuth, wrap(async (req) => {
-    return MainAllianceService.configureMainAlliance(getActorId(req), {
+    return withSyncLock(() => MainAllianceService.configureMainAlliance(getActorId(req), {
       allianceId: req.body?.allianceId ? Number(req.body.allianceId) : undefined,
       apiKey: req.body?.apiKey ? String(req.body.apiKey) : undefined,
       botKey: req.body?.botKey ? String(req.body.botKey) : undefined,
       senderApiKey: req.body?.senderApiKey ? String(req.body.senderApiKey) : undefined,
-    });
+    }));
   }));
 
   app.delete('/api/main-alliance/keys', requireAuth, wrap((req) => {
@@ -491,17 +492,17 @@ async function startServer() {
 
   // --- Offshore Bank routes ---
   app.post('/api/offshore/configure', requireAuth, wrap(async (req) => {
-    const offshore = await OffshoreService.configureOffshore(getActorId(req), {
+    const offshore = await withSyncLock(() => OffshoreService.configureOffshore(getActorId(req), {
       allianceId: Number(req.body?.allianceId),
       holderNationId: req.body?.holderNationId ? Number(req.body.holderNationId) : null,
       apiKey: req.body?.apiKey ? String(req.body.apiKey) : undefined,
       botKey: req.body?.botKey ? String(req.body.botKey) : undefined,
-    });
+    }));
     return { offshore };
   }));
 
   app.post('/api/offshore/sync', requireAuth, wrap(async (req) => {
-    const offshore = await OffshoreService.syncOffshore(getActorId(req));
+    const offshore = await withSyncLock(() => OffshoreService.syncOffshore(getActorId(req)));
     return { offshore };
   }));
 
@@ -598,10 +599,10 @@ async function startServer() {
   }));
 
   app.post('/api/transfers/:id/offshore-execute', requireAuth, wrap(async (req) => {
-    const request = await OffshoreService.executeApprovedPayout(
+    const request = await withSyncLock(() => OffshoreService.executeApprovedPayout(
       getActorId(req),
       String(req.params.id)
-    );
+    ));
     return { request };
   }));
 
@@ -616,15 +617,21 @@ async function startServer() {
 
   // --- Game sync & imports ---
   app.post('/api/sync', requireAuth, wrap(async (req) => {
-    const job = await GameSyncService.runSync(
-      getActorId(req),
-      req.body.jobType ?? 'all'
-    );
-    // Refresh offshore bank in the background if configured
-    const store = ensureStoreSchema(getStore());
-    if (store.offshore?.allianceId && (store.offshore.apiKeyConfigured || process.env.PNW_API_KEY?.trim())) {
-      await OffshoreService.syncOffshore('system').catch(() => {});
-    }
+    const job = await withSyncLock(async () => {
+      const result = await GameSyncService.runSync(
+        getActorId(req),
+        req.body.jobType ?? 'all'
+      );
+      const store = ensureStoreSchema(getStore());
+      if (store.offshore?.allianceId && (store.offshore.apiKeyConfigured || process.env.PNW_API_KEY?.trim())) {
+        try {
+          await OffshoreService.syncOffshore('system');
+        } catch (err) {
+          console.warn('Manual sync offshore refresh failed:', err instanceof Error ? err.message : err);
+        }
+      }
+      return result;
+    });
     return { job };
   }));
 
@@ -721,14 +728,18 @@ async function startServer() {
   // --- Discord shared command endpoints ---
   app.post('/api/discord/command', requireAuth, wrap(async (req) => {
     const command = String(req.body.command ?? '');
-    const response = await executeDiscordCommand(command, getActorId(req));
+    const response = await withSyncLock(() =>
+      executeDiscordCommand(command, getActorId(req))
+    );
     return { response };
   }));
 
-  app.post('/api/discord/button', requireAuth, wrap((req) => {
+  app.post('/api/discord/button', requireAuth, wrap(async (req) => {
     const customId = String(req.body.customId ?? '');
-    const response = executeDiscordButton(customId, req.body.payload, getActorId(req));
-    return { response };
+    return withSyncLock(async () => {
+      const response = executeDiscordButton(customId, req.body.payload, getActorId(req));
+      return { response };
+    });
   }));
 
   // --- Static / Vite dev middleware ---
@@ -747,28 +758,87 @@ async function startServer() {
   }
 
   const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000; // 5 minutes
+  const POST_ACTION_SYNC_DEBOUNCE_MS = 1_500;
   let autoSyncInFlight = false;
+  let postActionSyncRequested = false;
+  let postActionSyncTimer: ReturnType<typeof setTimeout> | null = null;
+  let activeSync: Promise<void> | null = null;
 
-  const runScheduledFullSync = async () => {
-    if (autoSyncInFlight) return;
+  function shouldSyncAfterMutation(req: express.Request): boolean {
+    if (req.method === 'GET' || req.method === 'OPTIONS') return false;
+    const route = req.path;
+    if (
+      route === '/api/discord/command' &&
+      String(req.body?.command ?? '').trim().toLowerCase() === 'sync'
+    ) {
+      return false;
+    }
+    return (
+      route === '/api/transfers' ||
+      route.startsWith('/api/transfers/') ||
+      route === '/api/imports/deposit' ||
+      route.startsWith('/api/reconciliation/') ||
+      route === '/api/adjustments' ||
+      route === '/api/tax-policy' ||
+      route === '/api/loans' ||
+      route === '/api/members/link' ||
+      /^\/api\/members\/[^/]+\/approve-link$/.test(route) ||
+      route.startsWith('/api/discord/command') ||
+      route.startsWith('/api/discord/button')
+    );
+  }
+
+  function schedulePostActionSync(): void {
+    postActionSyncRequested = true;
+    if (postActionSyncTimer) clearTimeout(postActionSyncTimer);
+    postActionSyncTimer = setTimeout(() => {
+      postActionSyncTimer = null;
+      postActionSyncRequested = false;
+      void runScheduledFullSync();
+    }, POST_ACTION_SYNC_DEBOUNCE_MS);
+    postActionSyncTimer.unref?.();
+  }
+
+  async function withSyncLock<T>(sync: () => Promise<T>): Promise<T> {
+    while (activeSync) await activeSync;
+    let release!: () => void;
+    activeSync = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    try {
+      return await sync();
+    } finally {
+      activeSync = null;
+      release();
+    }
+  }
+
+  async function runScheduledFullSync(): Promise<void> {
+    if (autoSyncInFlight) {
+      postActionSyncRequested = true;
+      return;
+    }
     const hasMain = getPnwIntegrationStatus().apiKeyConfigured || KeyVault.hasMainApiKey();
     const hasOffshore = KeyVault.hasOffshoreApiKey();
     if (!hasMain && !hasOffshore) return;
 
     autoSyncInFlight = true;
     try {
-      if (hasMain) {
-        await GameSyncService.runSync('system', 'all');
-      }
-      if (hasOffshore || hasMain) {
-        await OffshoreService.syncOffshore('system');
-      }
+      await withSyncLock(async () => {
+        if (hasMain) {
+          await GameSyncService.runSync('system', 'all');
+        }
+        if (hasOffshore || hasMain) {
+          await OffshoreService.syncOffshore('system');
+        }
+      });
     } catch (err) {
-      console.warn('Scheduled 5-minute sync failed:', err instanceof Error ? err.message : err);
+      console.warn('Scheduled banking sync failed:', err instanceof Error ? err.message : err);
     } finally {
       autoSyncInFlight = false;
+      if (postActionSyncRequested) schedulePostActionSync();
     }
-  };
+  }
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`Orbis Bank server running on http://localhost:${PORT}`);
@@ -781,6 +851,12 @@ async function startServer() {
     const clearSyncTimer = () => clearInterval(syncTimer);
     process.once('SIGINT', clearSyncTimer);
     process.once('SIGTERM', clearSyncTimer);
+    process.once('SIGINT', () => {
+      if (postActionSyncTimer) clearTimeout(postActionSyncTimer);
+    });
+    process.once('SIGTERM', () => {
+      if (postActionSyncTimer) clearTimeout(postActionSyncTimer);
+    });
   });
 }
 

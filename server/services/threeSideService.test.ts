@@ -59,13 +59,23 @@ test('ensureStoreSchema keeps 640402 as administrator and preserves promoted co-
 
 test('ensureStoreSchema restricts manage_roles to administrator and strips deprecated send_offshore', () => {
   const store = createEmptyLiveStore();
-  // Simulate a stale persisted store where leader had manage_roles and roles had send_offshore
+  // Simulate stale persisted roles missing current permissions or retaining deprecated ones.
+  const admin = store.roles.find((r) => r.id === 'administrator')!;
+  admin.capabilities = admin.capabilities.filter((cap) => cap !== 'manage_offshore');
   const leader = store.roles.find((r) => r.id === 'leader')!;
   leader.capabilities.push('manage_roles');
   const member = store.roles.find((r) => r.id === 'member')!;
   member.capabilities.push('send_offshore');
   const holder = store.roles.find((r) => r.id === 'offshore_holder')!;
   holder.capabilities.push('send_offshore');
+  const banker = store.roles.find((r) => r.id === 'banker')!;
+  banker.capabilities.push('approve_transfer_standard', 'approve_transfer_large');
+  const senior = store.roles.find((r) => r.id === 'senior_banker')!;
+  senior.cashApprovalLimit = 1;
+  const econ = store.roles.find((r) => r.id === 'econ')!;
+  econ.cashApprovalLimit = 1;
+  leader.cashApprovalLimit = 1;
+  admin.cashApprovalLimit = 1;
 
   ensureStoreSchema(store);
 
@@ -75,8 +85,10 @@ test('ensureStoreSchema restricts manage_roles to administrator and strips depre
   const memberCaps = store.roles.find((r) => r.id === 'member')!.capabilities;
   const holderCaps = store.roles.find((r) => r.id === 'offshore_holder')!.capabilities;
   const auditorCaps = store.roles.find((r) => r.id === 'auditor')!.capabilities;
+  const bankerCaps = store.roles.find((r) => r.id === 'banker')!.capabilities;
 
   assert.equal(adminCaps.includes('manage_roles'), true);
+  assert.equal(adminCaps.includes('manage_offshore'), true);
   assert.equal(leaderCaps.includes('manage_roles'), false);
   assert.equal(econCaps.includes('manage_roles'), false);
 
@@ -86,5 +98,12 @@ test('ensureStoreSchema restricts manage_roles to administrator and strips depre
   assert.equal(memberCaps.includes('send_offshore'), false);
   assert.equal(holderCaps.includes('send_offshore'), false);
   assert.equal(auditorCaps.includes('send_offshore'), false);
+  assert.equal(bankerCaps.includes('approve_transfer_standard'), false);
+  assert.equal(bankerCaps.includes('approve_transfer_large'), false);
+  assert.equal(store.roles.find((r) => r.id === 'senior_banker')?.name, 'High Gov');
+  assert.equal(store.roles.find((r) => r.id === 'senior_banker')?.cashApprovalLimit, 10_000_000_000);
+  assert.equal(store.roles.find((r) => r.id === 'econ')?.cashApprovalLimit, 20_000_000_000);
+  assert.equal(store.roles.find((r) => r.id === 'leader')?.cashApprovalLimit, Number.MAX_SAFE_INTEGER);
+  assert.equal(store.roles.find((r) => r.id === 'administrator')?.cashApprovalLimit, Number.MAX_SAFE_INTEGER);
   assert.equal(Array.isArray(store.offshoreTransfers), true);
 });

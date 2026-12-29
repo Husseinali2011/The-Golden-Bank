@@ -242,7 +242,7 @@ export function buildDefaultRoles(): RoleDefinition[] {
     {
       id: 'banker',
       name: 'Banker',
-      description: 'Review requests, prepare transfers, approve standard withdrawals, and reconcile records.',
+      description: 'View member accounts and reconcile deposits.',
       capabilities: [
         'view_own_account',
         'view_own_transactions',
@@ -251,16 +251,15 @@ export function buildDefaultRoles(): RoleDefinition[] {
         'view_alliance_bank',
         'view_member_accounts',
         'prepare_transfer',
-        'approve_transfer_standard',
         'reconcile_records',
         'view_reports',
         'export_csv',
       ],
-      cashApprovalLimit: 50_000_000,
+      cashApprovalLimit: 10_000_000,
     },
     {
       id: 'senior_banker',
-      name: 'Senior Banker',
+      name: 'High Gov',
       description: 'All banker functions plus second-tier approvals for large transfers and adjustments.',
       capabilities: [
         'view_own_account',
@@ -277,7 +276,7 @@ export function buildDefaultRoles(): RoleDefinition[] {
         'view_reports',
         'export_csv',
       ],
-      cashApprovalLimit: 250_000_000,
+      cashApprovalLimit: 10_000_000_000,
     },
     {
       id: 'administrator',
@@ -302,9 +301,10 @@ export function buildDefaultRoles(): RoleDefinition[] {
         'manage_settings',
         'manage_tags',
         'manage_integrations',
+        'manage_offshore',
         'trigger_sync',
       ],
-      cashApprovalLimit: 9_999_999_999,
+      cashApprovalLimit: Number.MAX_SAFE_INTEGER,
     },
     {
       id: 'auditor',

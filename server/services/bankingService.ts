@@ -80,7 +80,7 @@ export class BankingError extends Error {
   }
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const DATA_DIR = path.resolve(process.cwd(), process.env.DATA_DIR?.trim() || 'data');
 const STORE_PATH = path.join(DATA_DIR, 'orbis-bank-store.json');
 
 let memoryStore: BankStore | null = null;
@@ -134,6 +134,75 @@ function nowIso(): string {
 
 function makeId(prefix: string): string {
   return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+}
+
+const OWNER_NATION_ID = 640402;
+const TRANSFER_APPROVER_ROLES = new Set<RoleName>(['econ', 'senior_banker', 'leader']);
+
+export function canApproveTransfers(store: BankStore, user: User): boolean {
+  if (user.role === 'administrator' && user.gameNationId === OWNER_NATION_ID) return true;
+  return (
+    TRANSFER_APPROVER_ROLES.has(user.role) &&
+    hasCapability(store, user.role, 'approve_transfer_standard')
+  );
+}
+
+export function isOwnerSecondApprovalOverride(user: User, hasAlreadyApproved: boolean): boolean {
+  return hasAlreadyApproved && user.role === 'administrator' && user.gameNationId === OWNER_NATION_ID;
+}
+
+export function matchManuallyConfirmedPayout(
+  store: BankStore,
+  bankRec: BankTransaction,
+  allianceGameId: number
+): { request: TransferRequest; transaction: BankTransaction } | null {
+  if (
+    bankRec.category !== 'withdrawal' ||
+    bankRec.senderType !== 'alliance' ||
+    bankRec.senderGameId !== allianceGameId ||
+    bankRec.receiverType !== 'nation' ||
+    bankRec.receiverGameId === null
+  ) {
+    return null;
+  }
+
+  const bankRecTime = Date.parse(bankRec.gameTimestamp);
+  if (!Number.isFinite(bankRecTime)) return null;
+  const matches: Array<{ request: TransferRequest; transaction: BankTransaction }> = [];
+
+  for (const request of store.transferRequests) {
+    if (
+      request.status !== 'completed' ||
+      request.transferType !== 'member_withdrawal' ||
+      request.recipientGameId !== bankRec.receiverGameId ||
+      (bankRec.associatedRequestId !== null &&
+        bankRec.associatedRequestId.toUpperCase() !== request.requestRef.toUpperCase()) ||
+      ALL_RESOURCE_KEYS.some(
+        (resource) => (request.amounts[resource] ?? 0) !== (bankRec.amounts[resource] ?? 0)
+      )
+    ) {
+      continue;
+    }
+
+    const completedAt = Date.parse(request.completedAt ?? request.updatedAt);
+    if (!Number.isFinite(completedAt) || Math.abs(bankRecTime - completedAt) > 72 * 60 * 60 * 1000) {
+      continue;
+    }
+
+    const transactions = store.transactions.filter(
+      (candidate) =>
+        candidate.sourceFeed === 'platform' &&
+        candidate.category === 'withdrawal' &&
+        candidate.associatedRequestId === request.requestRef &&
+        candidate.receiverGameId === bankRec.receiverGameId &&
+        ALL_RESOURCE_KEYS.every(
+          (resource) => (candidate.amounts[resource] ?? 0) === (bankRec.amounts[resource] ?? 0)
+        )
+    );
+    if (transactions.length === 1) matches.push({ request, transaction: transactions[0] });
+  }
+
+  return matches.length === 1 ? matches[0] : null;
 }
 
 function logActivity(
@@ -774,9 +843,7 @@ export const TransferService = {
       );
     } else {
       // Notify bankers & admins for manual review
-      for (const staff of store.users.filter((u) =>
-        hasCapability(store, u.role, 'approve_transfer_standard')
-      )) {
+      for (const staff of store.users.filter((u) => canApproveTransfers(store, u))) {
         pushNotification(
           store,
           staff.id,
@@ -795,7 +862,7 @@ export const TransferService = {
   approveRequest(actorId: string, requestIdOrRef: string, reason = 'Approved after balance verification'): TransferRequest {
     const store = getStore();
     const actor = requireUser(store, actorId);
-    if (!hasCapability(store, actor.role, 'approve_transfer_standard')) {
+    if (!canApproveTransfers(store, actor)) {
       throw new BankingError('You do not have approval permissions', 'FORBIDDEN', 403);
     }
     const req = store.transferRequests.find(
@@ -805,13 +872,21 @@ export const TransferService = {
     if (req.status !== 'pending_approval') {
       throw new BankingError(`Request ${req.requestRef} is already ${req.status.replace('_', ' ')}`, 'INVALID_STATE', 409);
     }
-    if (req.approvals.some((a) => a.reviewerId === actor.id && a.decision === 'approved')) {
-      throw new BankingError('You have already approved this request; a second reviewer is required.', 'DUPLICATE_APPROVAL', 409);
+    const hasAlreadyApproved = req.approvals.some(
+      (approval) => approval.reviewerId === actor.id && approval.decision === 'approved'
+    );
+    const isOwnerOverride = isOwnerSecondApprovalOverride(actor, hasAlreadyApproved);
+    if (hasAlreadyApproved && !isOwnerOverride) {
+      throw new BankingError(
+        'A different authorized reviewer must approve this request.',
+        'DUPLICATE_APPROVAL',
+        409
+      );
     }
 
     const roleDef = store.roles.find((r) => r.id === actor.role);
     const cashAmt = req.amounts.money ?? 0;
-    if (roleDef && cashAmt > roleDef.cashApprovalLimit && !hasCapability(store, actor.role, 'approve_transfer_large')) {
+    if (roleDef && cashAmt > roleDef.cashApprovalLimit) {
       throw new BankingError(
         `Amount ${formatMoney(cashAmt)} exceeds your role approval limit (${formatMoney(roleDef.cashApprovalLimit)}).`,
         'LIMIT_EXCEEDED',
@@ -819,6 +894,9 @@ export const TransferService = {
       );
     }
 
+    const approvalReason = isOwnerOverride
+      ? `Owner override: ${reason.trim() || 'Approved after balance verification'}`
+      : reason.trim() || 'Approved';
     req.approvals.push({
       id: makeId('appr'),
       requestId: req.id,
@@ -826,7 +904,7 @@ export const TransferService = {
       reviewerName: actor.displayName,
       reviewerRole: actor.role,
       decision: 'approved',
-      reason: reason.trim() || 'Approved',
+      reason: approvalReason,
       timestamp: nowIso(),
     });
 
@@ -840,10 +918,10 @@ export const TransferService = {
     logActivity(
       store,
       actor,
-      'transfer.approved',
+      isOwnerOverride ? 'transfer.owner_override_approved' : 'transfer.approved',
       'transfer_request',
       req.requestRef,
-      reason,
+      approvalReason,
       'pending_approval',
       req.status === 'approved' ? 'approved' : `pending_approval (${approvedCount}/${req.requiredApprovals})`
     );
@@ -866,7 +944,7 @@ export const TransferService = {
   rejectRequest(actorId: string, requestIdOrRef: string, reason: string): TransferRequest {
     const store = getStore();
     const actor = requireUser(store, actorId);
-    if (!hasCapability(store, actor.role, 'approve_transfer_standard')) {
+    if (!canApproveTransfers(store, actor)) {
       throw new BankingError('You do not have permission to reject requests', 'FORBIDDEN', 403);
     }
     const req = store.transferRequests.find(
@@ -936,7 +1014,7 @@ export const TransferService = {
   confirmGameRecord(actorId: string, requestIdOrRef: string, gameRecordRef: string): { request: TransferRequest; transaction: BankTransaction } {
     const store = getStore();
     const actor = requireUser(store, actorId);
-    if (!hasCapability(store, actor.role, 'approve_transfer_standard')) {
+    if (!canApproveTransfers(store, actor)) {
       throw new BankingError('Only bankers or administrators can confirm game transfers', 'FORBIDDEN', 403);
     }
     const req = store.transferRequests.find(
@@ -1134,7 +1212,7 @@ export const TransferService = {
   markNeedsReview(actorId: string, requestIdOrRef: string, note: string): TransferRequest {
     const store = getStore();
     const actor = requireUser(store, actorId);
-    if (!hasCapability(store, actor.role, 'approve_transfer_standard')) {
+    if (!canApproveTransfers(store, actor)) {
       throw new BankingError('Insufficient permissions', 'FORBIDDEN', 403);
     }
     const req = store.transferRequests.find(
@@ -1616,10 +1694,6 @@ export const GameSyncService = {
           );
           for (const rec of orderedBankRecs) {
             const sourceId = `pnw-bankrec-${rec.id}`;
-            if (store.importedSourceIds.includes(sourceId)) {
-              skippedDuplicates += 1;
-              continue;
-            }
             const mappedTx = mapPnwBankRec({
               rec,
               allianceGameId: allyId,
@@ -1629,6 +1703,48 @@ export const GameSyncService = {
               importedAt: syncedAt,
             });
             if (!mappedTx) continue;
+
+            const manualPayout = matchManuallyConfirmedPayout(store, mappedTx, allyId);
+            if (manualPayout) {
+              manualPayout.transaction.gameRecordId = sourceId;
+              manualPayout.request.gameRecordRef = sourceId;
+              manualPayout.request.updatedAt = syncedAt;
+              for (const entry of store.ledgerEntries) {
+                if (entry.transactionRef === manualPayout.transaction.transactionRef) {
+                  entry.note = `${manualPayout.request.requestRef} confirmed (Politics & War transfer record #${rec.id})`;
+                }
+              }
+              const duplicateTransactions = store.transactions.filter(
+                (transaction) =>
+                  transaction.sourceFeed === 'bankrecs' &&
+                  transaction.gameRecordId === sourceId
+              );
+              if (duplicateTransactions.length > 0) {
+                const duplicateRefs = new Set(
+                  duplicateTransactions.map((transaction) => transaction.transactionRef)
+                );
+                store.transactions = store.transactions.filter(
+                  (transaction) => !duplicateRefs.has(transaction.transactionRef)
+                );
+                store.ledgerEntries = store.ledgerEntries.filter(
+                  (entry) => !duplicateRefs.has(entry.transactionRef)
+                );
+                notes.push(
+                  `Matched bank record #${rec.id} to ${manualPayout.request.requestRef} and removed duplicate ledger posting.`
+                );
+              } else {
+                notes.push(`Matched bank record #${rec.id} to ${manualPayout.request.requestRef}.`);
+              }
+              if (!store.importedSourceIds.includes(sourceId)) {
+                store.importedSourceIds.push(sourceId);
+              }
+              skippedDuplicates += 1;
+              continue;
+            }
+            if (store.importedSourceIds.includes(sourceId)) {
+              skippedDuplicates += 1;
+              continue;
+            }
 
             store.importedSourceIds.push(sourceId);
             store.transactions.unshift(mappedTx);
@@ -1648,7 +1764,7 @@ export const GameSyncService = {
                       resource: k,
                       amount: amt,
                       entryType: 'deposit',
-                      note: `P&W bankrec #${rec.id}`,
+                      note: `Politics & War transfer record #${rec.id}`,
                       createdAt: mappedTx.gameTimestamp,
                       createdBy: 'pnw-sync',
                     });
@@ -1668,7 +1784,7 @@ export const GameSyncService = {
                     resource: k,
                     amount: -amt,
                     entryType: 'withdrawal',
-                    note: `P&W bankrec #${rec.id}`,
+                    note: `Politics & War transfer record #${rec.id}`,
                     createdAt: mappedTx.gameTimestamp,
                     createdBy: 'pnw-sync',
                   });
@@ -1686,7 +1802,7 @@ export const GameSyncService = {
                     resource: k,
                     amount: sign * amt,
                     entryType: 'transfer',
-                    note: `P&W alliance bankrec #${rec.id}`,
+                    note: `Politics & War alliance transfer record #${rec.id}`,
                     createdAt: mappedTx.gameTimestamp,
                     createdBy: 'pnw-sync',
                   });
