@@ -46,9 +46,9 @@ App runs on `http://localhost:3000`.
    ```bash
    npm start
    ```
-6. Persistent storage: mount a persistent volume at `/app/data` (or configure PostgreSQL via `prisma/schema.prisma`) so `data/orbis-bank-store.json` and `data/orbis-vault.json` persist across deploys.
 6. If serving the frontend separately (including GitHub Pages), set `VITE_API_BASE_URL` to the backend origin at frontend build time, and add the frontend's exact origin to backend `CORS_ORIGINS`. Leave `VITE_API_BASE_URL` unset when the frontend and backend share an origin.
 7. Firebase setup: in the **thegoldenbank-80064** Firebase Console, enable **Firestore (`(default)`)**, **Google Sign-In**, and publish `firestore.rules` (see `firebase-blueprint.json` for schema). Firestore intentionally denies unauthenticated requests; connect a verified Google account in the app rather than opening the rules.
+8. Persistent storage: mount a persistent volume at `/app/data` so `data/orbis-bank-store.json` and `data/orbis-vault.json` persist across deploys. Firestore is an optional cloud snapshot/backup, not the primary application database. The current app does not use Prisma or `DATABASE_URL`; `prisma/schema.prisma` is a future database blueprint only.
 
 ## Commands
 
