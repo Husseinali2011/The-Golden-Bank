@@ -591,10 +591,10 @@ async function startServer() {
   }));
 
   app.post('/api/transfers/:id/execute', requireAuth, wrap(async (req) => {
-    const result = await TransferService.executeWithBotKey(
+    const result = await withSyncLock(() => TransferService.executeWithBotKey(
       getActorId(req),
       String(req.params.id)
-    );
+    ));
     return result;
   }));
 

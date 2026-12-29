@@ -288,6 +288,7 @@ export function buildDefaultRoles(): RoleDefinition[] {
         'view_own_taxes',
         'request_withdrawal',
         'view_alliance_bank',
+        'view_offshore_bank',
         'view_member_accounts',
         'prepare_transfer',
         'approve_transfer_standard',

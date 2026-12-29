@@ -61,7 +61,9 @@ test('ensureStoreSchema restricts manage_roles to administrator and strips depre
   const store = createEmptyLiveStore();
   // Simulate stale persisted roles missing current permissions or retaining deprecated ones.
   const admin = store.roles.find((r) => r.id === 'administrator')!;
-  admin.capabilities = admin.capabilities.filter((cap) => cap !== 'manage_offshore');
+  admin.capabilities = admin.capabilities.filter(
+    (cap) => cap !== 'manage_offshore' && cap !== 'view_offshore_bank'
+  );
   const leader = store.roles.find((r) => r.id === 'leader')!;
   leader.capabilities.push('manage_roles');
   const member = store.roles.find((r) => r.id === 'member')!;
@@ -89,6 +91,7 @@ test('ensureStoreSchema restricts manage_roles to administrator and strips depre
 
   assert.equal(adminCaps.includes('manage_roles'), true);
   assert.equal(adminCaps.includes('manage_offshore'), true);
+  assert.equal(adminCaps.includes('view_offshore_bank'), true);
   assert.equal(leaderCaps.includes('manage_roles'), false);
   assert.equal(econCaps.includes('manage_roles'), false);
 

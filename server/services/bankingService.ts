@@ -598,11 +598,13 @@ export const TransferService = {
     }
 
     const isMemberWithdrawal = params.transferType === 'member_withdrawal';
-    if (isMemberWithdrawal) {
+    const canPrepareTransfer = hasCapability(store, actor.role, 'prepare_transfer');
+    const isMemberGrantRequest = params.transferType === 'grant_payment' && !canPrepareTransfer;
+    if (isMemberWithdrawal || isMemberGrantRequest) {
       if (!hasCapability(store, actor.role, 'request_withdrawal')) {
-        throw new BankingError('You do not have permission to request withdrawals', 'FORBIDDEN', 403);
+        throw new BankingError('You do not have permission to request withdrawals or grants', 'FORBIDDEN', 403);
       }
-    } else if (!hasCapability(store, actor.role, 'prepare_transfer')) {
+    } else if (!canPrepareTransfer) {
       throw new BankingError('Only bankers or administrators can initiate this transfer type', 'FORBIDDEN', 403);
     }
 
@@ -644,8 +646,9 @@ export const TransferService = {
     let fundingAccountId = '';
     let fundingAccountLabel = '';
     const useMemberAccount =
-      params.fundingSource === 'member' ||
-      (isMemberWithdrawal && params.fundingSource !== 'treasury');
+      !isMemberGrantRequest &&
+      (params.fundingSource === 'member' ||
+        (isMemberWithdrawal && params.fundingSource !== 'treasury'));
 
     if (useMemberAccount) {
       const ownerNationId =
@@ -674,10 +677,10 @@ export const TransferService = {
     }
 
     // Security audit check: standard members may ONLY withdraw to their own linked nation
-    if (!hasCapability(store, actor.role, 'prepare_transfer')) {
+    if (!canPrepareTransfer) {
       if (params.recipientType !== 'nation' || recipientId !== actor.nationId) {
         throw new BankingError(
-          'You may only submit withdrawal requests to your own verified nation.',
+          'You may only request a withdrawal or grant for your own verified nation.',
           'FORBIDDEN_RECIPIENT',
           403
         );
@@ -698,8 +701,9 @@ export const TransferService = {
     }
     if (!check.valid) {
       const first = check.shortfalls[0];
-      const msg =
-        first.resource === 'money'
+      const msg = isMemberGrantRequest
+        ? `The alliance grant pool does not have enough available ${first.displayName.toLowerCase()} for this request.`
+        : first.resource === 'money'
           ? `Insufficient withdrawable deposit cash (taxes excluded). Required ${formatMoney(first.required)}, available ${formatMoney(first.available)} (shortfall ${formatMoney(first.shortfall)}).`
           : `Insufficient withdrawable ${first.displayName.toLowerCase()} deposit balance (taxes excluded). Required ${formatResourceQty(first.required)}, available ${formatResourceQty(first.available)} (shortfall ${formatResourceQty(first.shortfall)}).`;
       throw new BankingError(msg, 'INSUFFICIENT_FUNDS', 400, { shortfalls: check.shortfalls });
@@ -763,7 +767,12 @@ export const TransferService = {
         : 'treasury';
 
     const cleanReason =
-      params.reason.trim() || (isMemberWithdrawal ? 'Member withdrawal' : 'Authorized alliance transfer');
+      params.reason.trim() ||
+      (isMemberGrantRequest
+        ? 'Member grant request'
+        : isMemberWithdrawal
+          ? 'Member withdrawal'
+          : 'Authorized alliance transfer');
     const formattedGameNote =
       params.gameNote?.trim() ||
       formatLocutusNote({
@@ -847,9 +856,9 @@ export const TransferService = {
         pushNotification(
           store,
           staff.id,
-          'withdrawal_requested',
-          `New transfer request ${req.requestRef}`,
-          `${actor.displayName} requested a ${params.transferType.replace('_', ' ')} to ${recipientName} via ${req.sourceChannel}.`,
+          isMemberGrantRequest ? 'grant_requested' : 'withdrawal_requested',
+          `New ${isMemberGrantRequest ? 'grant' : 'transfer'} request ${req.requestRef}`,
+          `${actor.displayName} requested a ${isMemberGrantRequest ? 'grant' : params.transferType.replace('_', ' ')} to ${recipientName} via ${req.sourceChannel}.`,
           req.requestRef
         );
       }
@@ -929,8 +938,8 @@ export const TransferService = {
     pushNotification(
       store,
       req.requesterId,
-      'withdrawal_approved',
-      `${req.requestRef} approved (${approvedCount}/${req.requiredApprovals})`,
+      req.transferType === 'grant_payment' ? 'grant_approved' : 'withdrawal_approved',
+      `${req.transferType === 'grant_payment' ? 'Grant' : 'Withdrawal'} ${req.requestRef} approved (${approvedCount}/${req.requiredApprovals})`,
       req.status === 'approved'
         ? `Ready for game-side submission or manual bank payout.`
         : `Waiting for one additional senior approval.`,
@@ -975,8 +984,8 @@ export const TransferService = {
     pushNotification(
       store,
       req.requesterId,
-      'withdrawal_rejected',
-      `${req.requestRef} rejected`,
+      req.transferType === 'grant_payment' ? 'grant_rejected' : 'withdrawal_rejected',
+      `${req.transferType === 'grant_payment' ? 'Grant' : 'Withdrawal'} ${req.requestRef} rejected`,
       `Reservation released. Reason: ${req.failureReason}`,
       req.requestRef
     );
@@ -1133,8 +1142,8 @@ export const TransferService = {
     pushNotification(
       store,
       req.requesterId,
-      'withdrawal_completed',
-      `${req.requestRef} completed`,
+      req.transferType === 'grant_payment' ? 'grant_completed' : 'withdrawal_completed',
+      `${req.transferType === 'grant_payment' ? 'Grant' : 'Withdrawal'} ${req.requestRef} completed`,
       `Confirmed in-game (${cleanGameRef}). Ledger updated and reservation released.`,
       req.requestRef
     );
