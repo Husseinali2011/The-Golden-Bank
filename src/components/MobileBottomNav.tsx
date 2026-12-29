@@ -7,6 +7,7 @@ import {
   Home,
   Menu,
   Receipt,
+  Send,
   Users,
 } from 'lucide-react';
 import { hasCapability } from '../../shared/banking';
@@ -34,9 +35,10 @@ export function MobileBottomNav({
   onOpenMenu: () => void;
 }) {
   const canApprove = hasCapability(store, user.role, 'approve_transfer_standard');
+  const canPrepareTransfers = hasCapability(store, user.role, 'prepare_transfer');
   const canManageMembers = hasCapability(store, user.role, 'manage_members');
   const canViewAlliance = hasCapability(store, user.role, 'view_alliance_bank');
-  const isStaff = canApprove || canManageMembers || canViewAlliance;
+  const isStaff = canPrepareTransfers || canApprove || canManageMembers || canViewAlliance;
 
   const pendingQueueCount = store.transferRequests.filter(
     (r) => r.status === 'pending_approval' || r.status === 'approved' || r.status === 'needs_review'
@@ -46,9 +48,9 @@ export function MobileBottomNav({
     ? [
         { key: 'overview', label: 'Home', icon: Home },
         {
-          key: canApprove ? 'transfer_queue' : 'transfers',
-          label: canApprove ? 'Queue' : 'Withdraw',
-          icon: canApprove ? ClipboardList : ArrowRightLeft,
+          key: canApprove ? 'transfer_queue' : canPrepareTransfers ? 'staff_transfers' : 'transfers',
+          label: canApprove ? 'Queue' : canPrepareTransfers ? 'Transfer' : 'Withdraw',
+          icon: canApprove ? ClipboardList : canPrepareTransfers ? Send : ArrowRightLeft,
           badge: canApprove && pendingQueueCount > 0 ? pendingQueueCount : undefined,
         },
         {

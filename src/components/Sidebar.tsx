@@ -12,6 +12,7 @@ import {
   Compass,
   Database,
   FileText,
+  Gift,
   Hash,
   Home,
   LayoutDashboard,
@@ -23,6 +24,7 @@ import {
   Server,
   Settings,
   ShieldCheck,
+  Send,
   Users,
   Wallet,
   X,
@@ -90,7 +92,8 @@ export function Sidebar({
     { key: 'transactions', label: 'Transactions', icon: ArrowLeftRight, visible: true },
     { key: 'deposits', label: 'Deposits', icon: ArrowDownLeft, visible: true },
     { key: 'taxes', label: 'Taxes', icon: Receipt, visible: true },
-    { key: 'transfers', label: 'Transfers', icon: ArrowRightLeft, visible: true },
+    { key: 'transfers', label: 'Withdraw Funds', icon: ArrowRightLeft, visible: hasCapability(store, user.role, 'request_withdrawal') },
+    { key: 'grant_request', label: 'Grant Request', icon: Gift, visible: hasCapability(store, user.role, 'request_withdrawal') && !hasCapability(store, user.role, 'prepare_transfer') },
     { key: 'resources', label: 'Resources', icon: Coins, visible: true },
     { key: 'requests', label: 'Requests', icon: ClipboardList, visible: true },
     {
@@ -111,6 +114,7 @@ export function Sidebar({
   const allianceItems: NavEntry[] = (
     [
       { key: 'alliance_bank', label: 'Alliance Bank', icon: Building2, visible: canViewAlliance },
+      { key: 'staff_transfers', label: 'Staff Transfers', icon: Send, visible: hasCapability(store, user.role, 'prepare_transfer') },
       { key: 'member_accounts', label: 'Member Accounts', icon: Users, visible: hasCapability(store, user.role, 'view_member_accounts') },
       {
         key: 'transfer_queue',

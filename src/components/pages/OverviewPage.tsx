@@ -495,7 +495,7 @@ export function OverviewPage({
 
             <button
               type="button"
-              onClick={() => onNavigate(canTransfer ? 'transfers' : 'alliance_bank')}
+              onClick={() => onNavigate(canTransfer ? 'staff_transfers' : 'alliance_bank')}
               className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#10243A] bg-white hover:bg-slate-100 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
             >
               <span>{canTransfer ? 'New Transfer' : 'View Bank'}</span>

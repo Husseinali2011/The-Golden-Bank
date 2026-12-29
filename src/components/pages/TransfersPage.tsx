@@ -43,6 +43,8 @@ const QUICK_REASONS = [
   'Resource buy',
 ];
 
+const GRANT_REASONS = ['City project', 'Infrastructure', 'Economic development', 'Warchest'];
+
 const FRACTIONS = [
   { label: '25%', value: 0.25 },
   { label: '50%', value: 0.5 },
@@ -51,27 +53,33 @@ const FRACTIONS = [
 ];
 
 export function TransfersPage({
+  mode,
   data,
   user,
   onRefresh,
   notify,
 }: {
+  mode: 'withdrawal' | 'grant_request' | 'staff';
   data: BootstrapResponse;
   user: User;
   onRefresh: () => Promise<void>;
   notify: (type: 'success' | 'error' | 'info', title: string, desc?: string) => void;
 }) {
   const { store, derived } = data;
-  const canStaffTransfer = hasCapability(store, user.role, 'prepare_transfer');
+  const canPrepareTransfers = hasCapability(store, user.role, 'prepare_transfer');
+  const canStaffTransfer = mode === 'staff' && canPrepareTransfers;
   const canMemberRequest = hasCapability(store, user.role, 'request_withdrawal');
   const memberNation = store.nations.find((n) => n.id === user.nationId) ?? null;
 
   const [transferType, setTransferType] = useState<TransferRequest['transferType']>(
-    'member_withdrawal'
+    mode === 'grant_request' ? 'grant_payment' : 'member_withdrawal'
   );
   const [recipientType, setRecipientType] = useState<'nation' | 'alliance'>('nation');
   const [recipientGameId, setRecipientGameId] = useState<number>(
-    memberNation?.gameNationId ?? user.gameNationId ?? store.nations[0]?.gameNationId ?? 0
+    (canStaffTransfer ? store.nations[0]?.gameNationId : memberNation?.gameNationId) ??
+      user.gameNationId ??
+      store.nations[0]?.gameNationId ??
+      0
   );
   const [fundingSource, setFundingSource] = useState<'member' | 'treasury'>('member');
   const [cashInput, setCashInput] = useState('');
@@ -80,8 +88,8 @@ export function TransfersPage({
   const [gameNote, setGameNote] = useState('');
   const [reviewOpen, setReviewOpen] = useState(false);
   const [busy, setBusy] = useState(false);
-  const isMemberGrantRequest =
-    !canStaffTransfer && canMemberRequest && transferType === 'grant_payment';
+  const isMemberGrantRequest = mode === 'grant_request' && canMemberRequest && !canPrepareTransfers;
+  const quickReasons = isMemberGrantRequest ? GRANT_REASONS : QUICK_REASONS;
 
   // Quick deposit link builder state (shown when member balance is $0 or on toggle)
   const [depositCash, setDepositCash] = useState('');
@@ -170,9 +178,13 @@ export function TransfersPage({
 
   const myRequests = useMemo(() => {
     return store.transferRequests
-      .filter((r) => r.requesterId === user.id || (user.nationId && r.recipientId === user.nationId))
+      .filter((r) => {
+        if (mode === 'grant_request' && r.transferType !== 'grant_payment') return false;
+        if (mode === 'withdrawal' && r.transferType !== 'member_withdrawal') return false;
+        return r.requesterId === user.id || (user.nationId && r.recipientId === user.nationId);
+      })
       .slice(0, 8);
-  }, [store.transferRequests, user.id, user.nationId]);
+  }, [mode, store.transferRequests, user.id, user.nationId]);
 
   const addResourceLine = () => {
     const unused = NON_CASH_RESOURCES.find((d) => !resourceLines.some((l) => l.resource === d.id));
@@ -223,11 +235,15 @@ export function TransfersPage({
         'success',
         isMemberGrantRequest
           ? `Grant request ${res.request.requestRef} submitted`
+          : canStaffTransfer
+            ? `Transfer request ${res.request.requestRef} submitted`
           : res.request.autoApproved
             ? `Request ${res.request.requestRef} auto-approved`
             : `Request ${res.request.requestRef} submitted`,
         isMemberGrantRequest
           ? `Pending ${res.request.requiredApprovals} staff approval(s). The request is reserved against the alliance grant pool.`
+          : canStaffTransfer
+            ? `Funds reserved pending ${res.request.requiredApprovals} approval(s) and payout confirmation.`
           : res.request.autoApproved
             ? 'Within leader-set limits — ready for immediate payout.'
             : `Funds reserved pending ${res.request.requiredApprovals} approval(s) and payout confirmation.`
@@ -239,7 +255,11 @@ export function TransfersPage({
       }
       notify(
         'error',
-        isMemberGrantRequest ? 'Grant request cannot be submitted' : 'Withdrawal cannot be submitted',
+        isMemberGrantRequest
+          ? 'Grant request cannot be submitted'
+          : canStaffTransfer
+            ? 'Transfer cannot be submitted'
+            : 'Withdrawal cannot be submitted',
         err instanceof Error ? err.message : 'Submission error'
       );
     } finally {
@@ -266,17 +286,28 @@ export function TransfersPage({
     }
   };
 
+  if (
+    (mode === 'staff' && !canStaffTransfer) ||
+    (mode !== 'staff' && (!canMemberRequest || (mode === 'grant_request' && canPrepareTransfers)))
+  ) {
+    return (
+      <div className="rounded-2xl border border-rose-200 dark:border-rose-800/60 bg-rose-50 dark:bg-rose-950/30 p-5 text-sm text-rose-800 dark:text-rose-200">
+        You do not have permission to use this transfer page.
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       <div>
         <h2 className="text-xl sm:text-2xl font-display font-bold text-[#10243A] dark:text-white">
-          {canStaffTransfer ? 'Prepare Transfer / Withdrawal' : 'Request Funds'}
+          {mode === 'staff' ? 'Staff Transfers' : mode === 'grant_request' ? 'Grant Request' : 'Withdraw Funds'}
         </h2>
         <p className="text-xs sm:text-sm text-[#66788A] dark:text-[#9AABBE] mt-0.5">
-          {isMemberGrantRequest
+          {mode === 'grant_request'
             ? 'Request a grant from the alliance treasury. Staff review it before funds are paid; your deposit balance is not used.'
-            : canStaffTransfer
-              ? 'Prepare a payout from the selected account. Funds reserve immediately and finalize once paid.'
+            : mode === 'staff'
+              ? 'Send cash or resources to a nation or alliance from an authorized funding account.'
               : 'Request a withdrawal from your own deposit account. Funds reserve immediately and finalize once paid.'}
         </p>
       </div>
@@ -340,10 +371,10 @@ export function TransfersPage({
         <div className="lg:col-span-7 bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-4 sm:p-6 space-y-5">
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="tx-type" className="block text-xs font-medium text-[#172B40] dark:text-white mb-1.5">
+              <label htmlFor={canStaffTransfer ? 'tx-type' : undefined} className="block text-xs font-medium text-[#172B40] dark:text-white mb-1.5">
                 {canStaffTransfer ? 'Transfer Type' : 'Request Type'}
               </label>
-              <select
+              {canStaffTransfer ? <select
                 id="tx-type"
                 value={transferType}
                 onChange={(e) => {
@@ -356,27 +387,36 @@ export function TransfersPage({
                   } else if (val === 'grant_payment' || val === 'treasury_payment' || val === 'loan_disbursement') {
                     setRecipientType('nation');
                     setRecipientGameId(
-                      !canStaffTransfer && val === 'grant_payment'
-                        ? memberNation?.gameNationId ?? user.gameNationId ?? 0
-                        : store.nations[0]?.gameNationId ?? 0
+                      store.nations[0]?.gameNationId ??
+                        memberNation?.gameNationId ??
+                        user.gameNationId ??
+                        0
                     );
                     setFundingSource('treasury');
                   } else if (val === 'member_withdrawal') {
                     setRecipientType('nation');
-                    setRecipientGameId(memberNation?.gameNationId ?? store.nations[0]?.gameNationId ?? 0);
+                    setRecipientGameId(
+                      store.nations[0]?.gameNationId ??
+                        memberNation?.gameNationId ??
+                        user.gameNationId ??
+                        0
+                    );
                     setFundingSource('member');
                   }
                 }}
                 className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-base sm:text-sm rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white"
               >
                 <option value="member_withdrawal">{canStaffTransfer ? 'Member Withdrawal' : 'Withdraw from My Deposit'}</option>
-                {!canStaffTransfer && canMemberRequest && <option value="grant_payment">Grant Request</option>}
                 {canStaffTransfer && <option value="treasury_payment">Alliance Treasury Payment</option>}
                 {canStaffTransfer && <option value="grant_payment">Grant Payment</option>}
                 {canStaffTransfer && <option value="loan_disbursement">Loan Disbursement</option>}
                 {canStaffTransfer && <option value="refund">Refund</option>}
                 {canStaffTransfer && <option value="alliance_transfer">Alliance-to-Alliance Transfer</option>}
-              </select>
+              </select> : (
+                <div className="min-h-[44px] sm:min-h-[40px] px-3 py-2 flex items-center text-sm rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white">
+                  {isMemberGrantRequest ? 'Alliance Grant Request' : 'Withdraw from My Deposit'}
+                </div>
+              )}
             </div>
 
             {canStaffTransfer && (
@@ -582,14 +622,20 @@ export function TransfersPage({
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="tx-reason" className="block text-xs font-medium text-[#172B40] dark:text-white mb-1.5">
-                  Reason (optional default applied)
+                  {isMemberGrantRequest ? 'Grant Purpose' : 'Reason'}
                 </label>
                 <input
                   id="tx-reason"
                   type="text"
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
-                  placeholder="Personal withdrawal"
+                  placeholder={
+                    isMemberGrantRequest
+                      ? 'What will the grant support?'
+                      : canStaffTransfer
+                        ? 'e.g. approved project funding'
+                        : 'Personal withdrawal'
+                  }
                   className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-base sm:text-sm rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white"
                 />
               </div>
@@ -608,7 +654,7 @@ export function TransfersPage({
               </div>
             </div>
             <div className="flex flex-wrap gap-1.5">
-              {QUICK_REASONS.map((chip) => (
+              {quickReasons.map((chip) => (
                 <button
                   key={chip}
                   type="button"
@@ -632,7 +678,7 @@ export function TransfersPage({
               onClick={() => setReviewOpen(true)}
               className="w-full sm:w-auto min-h-[46px] sm:min-h-[40px] px-6 py-2.5 text-sm font-semibold text-white bg-[#087F5B] hover:bg-[#06694b] rounded-lg disabled:opacity-45 cursor-pointer disabled:cursor-not-allowed"
             >
-              {isMemberGrantRequest ? 'Review Grant Request' : 'Review Withdrawal'}
+              {isMemberGrantRequest ? 'Review Grant Request' : canStaffTransfer ? 'Review Transfer' : 'Review Withdrawal'}
             </button>
           </div>
         </div>
@@ -746,8 +792,14 @@ export function TransfersPage({
       <section className="bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-4 sm:p-6 space-y-4">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-semibold text-[#10243A] dark:text-white">My Active &amp; Recent Requests</h3>
-            <p className="text-xs text-[#66788A] dark:text-[#9AABBE]">Cancel any pending withdrawal or grant request to release reserved funds.</p>
+            <h3 className="text-sm font-semibold text-[#10243A] dark:text-white">
+              {mode === 'grant_request' ? 'My Grant Requests' : mode === 'staff' ? 'My Transfer Requests' : 'My Withdrawals'}
+            </h3>
+            <p className="text-xs text-[#66788A] dark:text-[#9AABBE]">
+              {mode === 'grant_request'
+                ? 'Track requests for alliance treasury grants.'
+                : 'Cancel a pending request to release its reserved funds.'}
+            </p>
           </div>
           {allianceId > 0 && (
             <a
@@ -763,7 +815,9 @@ export function TransfersPage({
         </div>
 
         {myRequests.length === 0 ? (
-          <p className="text-xs text-[#66788A] py-6 text-center">No withdrawal or grant requests submitted yet.</p>
+          <p className="text-xs text-[#66788A] py-6 text-center">
+            {mode === 'grant_request' ? 'No grant requests yet.' : mode === 'staff' ? 'No transfer requests yet.' : 'No withdrawals yet.'}
+          </p>
         ) : (
           <div className="divide-y divide-[#E2E8F0] dark:divide-[#293C51]">
             {myRequests.map((r) => {
@@ -807,11 +861,13 @@ export function TransfersPage({
       <Modal
         open={reviewOpen}
         onClose={() => setReviewOpen(false)}
-        title={isMemberGrantRequest ? 'Confirm Grant Request' : 'Confirm Withdrawal Request'}
+        title={isMemberGrantRequest ? 'Confirm Grant Request' : canStaffTransfer ? 'Confirm Transfer Request' : 'Confirm Withdrawal Request'}
         subtitle={
           isMemberGrantRequest
             ? 'The request reserves the requested amount from the alliance grant pool pending approval.'
-            : 'Funds reserve immediately until payout is completed or cancelled.'
+            : canStaffTransfer
+              ? 'Funds reserve immediately from the selected account until payout is completed or cancelled.'
+              : 'Funds reserve immediately until payout is completed or cancelled.'
         }
       >
         <div className="space-y-4 text-xs">
@@ -839,7 +895,7 @@ export function TransfersPage({
             <div className="flex justify-between gap-2">
               <span className="text-[#66788A]">Reason</span>
               <strong className="text-[#172B40] dark:text-white text-right">
-                {reason.trim() || (isMemberGrantRequest ? 'Member grant request' : 'Member withdrawal')}
+                {reason.trim() || (isMemberGrantRequest ? 'Member grant request' : canStaffTransfer ? 'Authorized alliance transfer' : 'Member withdrawal')}
               </strong>
             </div>
           </div>
@@ -861,7 +917,9 @@ export function TransfersPage({
                 ? 'Submitting...'
                 : isMemberGrantRequest
                   ? 'Submit Grant Request'
-                  : 'Submit Withdrawal Request'}
+                  : canStaffTransfer
+                    ? 'Submit Transfer Request'
+                    : 'Submit Withdrawal Request'}
             </button>
           </div>
         </div>

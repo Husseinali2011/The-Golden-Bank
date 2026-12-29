@@ -57,7 +57,9 @@ const PAGE_TITLES: Record<PageKey, string> = {
   transactions: 'Transactions',
   deposits: 'Deposits',
   taxes: 'Taxes',
-  transfers: 'Transfers',
+  transfers: 'Withdraw Funds',
+  grant_request: 'Grant Request',
+  staff_transfers: 'Staff Transfers',
   resources: 'Resources',
   requests: 'Requests',
   grants_loans: 'Grants & Loans',
@@ -65,7 +67,7 @@ const PAGE_TITLES: Record<PageKey, string> = {
   offshore_bank: 'Alliance Bank',
   support: 'Support',
   member_accounts: 'Member Accounts',
-  transfer_queue: 'Withdrawal Queue',
+  transfer_queue: 'Transfer Queue',
   reconciliation: 'Reconciliation',
   reports: 'Reports',
   admin_dashboard: 'Admin Dashboard',
@@ -432,7 +434,11 @@ export default function App() {
       case 'requests':
         return <RequestsPage store={data.store} user={activeUser} onRefresh={refresh} notify={notify} />;
       case 'transfers':
-        return <TransfersPage data={data} user={activeUser} onRefresh={refresh} notify={notify} />;
+        return <TransfersPage mode="withdrawal" data={data} user={activeUser} onRefresh={refresh} notify={notify} />;
+      case 'grant_request':
+        return <TransfersPage mode="grant_request" data={data} user={activeUser} onRefresh={refresh} notify={notify} />;
+      case 'staff_transfers':
+        return <TransfersPage mode="staff" data={data} user={activeUser} onRefresh={refresh} notify={notify} />;
       case 'grants_loans':
         return <GrantsLoansPage data={data} user={activeUser} onRefresh={refresh} notify={notify} />;
       case 'alliance_bank':

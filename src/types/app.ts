@@ -16,6 +16,8 @@ export type PageKey =
   | 'deposits'
   | 'taxes'
   | 'transfers'
+  | 'grant_request'
+  | 'staff_transfers'
   | 'resources'
   | 'requests'
   | 'grants_loans'
