@@ -2,7 +2,7 @@ import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const DATA_DIR = path.resolve(process.cwd(), process.env.DATA_DIR?.trim() || 'data');
 const VAULT_PATH = path.join(DATA_DIR, 'orbis-vault.json');
 
 const RUNTIME_KEY_PATH = path.join(DATA_DIR, '.orbis-runtime-key');
