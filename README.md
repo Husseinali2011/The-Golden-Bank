@@ -28,28 +28,32 @@ App runs on `http://localhost:3000`.
 ## GitHub & Production Hosting
 
 1. Push this repository to GitHub (`.env*` and `data/` are excluded via `.gitignore`).
-2. Configure environment variables on your host (Render, Railway, Fly.io, Cloud Run, VPS, etc.):
+2. Deploy the Express app to a Node host (Render, Railway, Fly.io, Cloud Run, VPS, etc.). GitHub Pages only serves static files and cannot handle the app's `/api/*` requests; using it without a separately hosted backend causes API errors such as HTTP 405.
+3. Configure environment variables on your backend host:
    - `NODE_ENV=production`
    - `PORT=3000` (or host-assigned port)
    - `PNW_API_KEY` (Politics & War v3 API key)
    - `PNW_ALLIANCE_ID` (optional default alliance ID)
    - `SESSION_SECRET` (strong random string, 16+ chars)
    - `ENCRYPTION_KEY` (strong random string, 16+ chars)
-3. Build command:
+   - `CORS_ORIGINS` (only when the frontend is on a different origin; comma-separated exact origins, e.g. `https://example.github.io`)
+4. Build command:
    ```bash
    npm run build
    ```
-4. Start command:
+5. Start command:
    ```bash
    npm start
    ```
 5. Firebase setup: in the **thegoldenbank-80064** Firebase Console, enable **Firestore (`(default)`)**, **Google Sign-In**, and publish `firestore.rules` (see `firebase-blueprint.json` for schema).
 6. Persistent storage: mount a persistent volume at `/app/data` (or configure PostgreSQL via `prisma/schema.prisma`) so `data/orbis-bank-store.json` and `data/orbis-vault.json` persist across deploys.
+6. If serving the frontend separately (including GitHub Pages), set `VITE_API_BASE_URL` to the backend origin at frontend build time, and add the frontend's exact origin to backend `CORS_ORIGINS`. Leave `VITE_API_BASE_URL` unset when the frontend and backend share an origin.
 
 ## Commands
 
 - `npm run dev` — Start Express + Vite dev server on port 3000.
 - `npm run build` — Build production frontend bundle (`dist/`).
+- `npm run deploy` — Publish the static frontend to GitHub Pages; this does not host the Express API. Configure a separate backend with `VITE_API_BASE_URL` and `CORS_ORIGINS`.
 - `npm start` — Run production Express server (serves `dist/` when `NODE_ENV=production`).
 - `npm test` — Run all unit tests.
 - `npm run lint` — TypeScript type check (`tsc --noEmit`).

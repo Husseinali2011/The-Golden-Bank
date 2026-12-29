@@ -27,14 +27,16 @@ const PUBLIC_AUTH_PATHS = new Set([
   '/api/auth/logout',
 ]);
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
+
 async function request<T>(
   url: string,
   options: RequestInit = {}
 ): Promise<T> {
   const { headers, ...rest } = options;
-  const res = await fetch(url, {
+  const res = await fetch(`${API_BASE_URL}${url}`, {
     ...rest,
-    credentials: 'same-origin',
+    credentials: API_BASE_URL ? 'include' : 'same-origin',
     headers: {
       'Content-Type': 'application/json',
       'X-Requested-With': 'fetch',
@@ -44,7 +46,11 @@ async function request<T>(
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    const message = data.error || `Request failed (${res.status})`;
+    const message = data.error || (
+      res.status === 405
+        ? 'The backend API is unavailable at this address. Deploy the Express server and configure VITE_API_BASE_URL for a static frontend.'
+        : `Request failed (${res.status})`
+    );
     const err = new Error(message) as Error & {
       status?: number;
       code?: string;
