@@ -138,41 +138,41 @@ export function FirebaseSyncCard({
   const offshoreSaved = overview?.alliances.find((a) => a.side === 'offshore');
 
   return (
-    <section className="bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-4 sm:p-6 space-y-5 text-xs card-interactive">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E2E8F0] dark:border-[#293C51]">
+    <section className="bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl p-4 sm:p-6 space-y-5 text-xs card-interactive">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E6DEC9] dark:border-[#352C1D]">
         <div className="min-w-0">
-          <h3 className="text-sm font-display font-semibold text-[#10243A] dark:text-white inline-flex items-center gap-2">
-            <Cloud className="w-4 h-4 text-[#087F5B] dark:text-emerald-400" />
+          <h3 className="text-sm font-display font-semibold text-[#21190B] dark:text-white inline-flex items-center gap-2">
+            <Cloud className="w-4 h-4 text-[#9A6B0A] dark:text-[#E5BE4E]" />
             <span>Firebase Cloud Database</span>
           </h3>
-          <p className="text-[#66788A] dark:text-[#9AABBE] mt-0.5 leading-relaxed">
-            Stores structured snapshots of your Main Alliance, Offshore Holder, Members, transactions, withdrawals, and support tickets in <span className="font-mono text-[#172B40] dark:text-white">{FIREBASE_PROJECT_ID}</span>. Auto-syncs every 5 minutes while connected. API keys never leave the encrypted server vault.
+          <p className="text-[#6B5F4B] dark:text-[#B0A38A] mt-0.5 leading-relaxed">
+            Stores structured snapshots of your Main Alliance, Offshore Holder, Members, transactions, withdrawals, and support tickets in <span className="font-mono text-[#1C160C] dark:text-white">{FIREBASE_PROJECT_ID}</span>. Auto-syncs every 5 minutes while connected. API keys never leave the encrypted server vault.
           </p>
         </div>
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#087F5B] dark:text-emerald-400 whitespace-nowrap shrink-0">
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#9A6B0A] dark:text-[#E5BE4E] whitespace-nowrap shrink-0">
           <ShieldCheck className="w-3.5 h-3.5" />
           <span>Protected by Rules</span>
         </span>
       </div>
 
       <div className="grid sm:grid-cols-2 gap-3 text-[11px]">
-        <div className="p-3 rounded-xl bg-[#F5F7FB] dark:bg-[#0B1420]/70 border border-[#E2E8F0] dark:border-[#293C51]">
-          <p className="text-[#66788A] dark:text-[#9AABBE]">Project</p>
-          <p className="mt-0.5 font-mono font-semibold text-[#172B40] dark:text-white truncate">{FIREBASE_PROJECT_ID}</p>
+        <div className="p-3 rounded-xl bg-[#FAF7F0] dark:bg-[#0C0A07]/70 border border-[#E6DEC9] dark:border-[#352C1D]">
+          <p className="text-[#6B5F4B] dark:text-[#B0A38A]">Project</p>
+          <p className="mt-0.5 font-mono font-semibold text-[#1C160C] dark:text-white truncate">{FIREBASE_PROJECT_ID}</p>
         </div>
-        <div className="p-3 rounded-xl bg-[#F5F7FB] dark:bg-[#0B1420]/70 border border-[#E2E8F0] dark:border-[#293C51]">
-          <p className="text-[#66788A] dark:text-[#9AABBE]">Firestore Database</p>
-          <p className="mt-0.5 font-mono font-semibold text-[#172B40] dark:text-white truncate">{FIREBASE_DATABASE_ID}</p>
+        <div className="p-3 rounded-xl bg-[#FAF7F0] dark:bg-[#0C0A07]/70 border border-[#E6DEC9] dark:border-[#352C1D]">
+          <p className="text-[#6B5F4B] dark:text-[#B0A38A]">Firestore Database</p>
+          <p className="mt-0.5 font-mono font-semibold text-[#1C160C] dark:text-white truncate">{FIREBASE_DATABASE_ID}</p>
         </div>
       </div>
 
       {/* Direct Firebase Console Access Guide */}
-      <div className="p-4 rounded-xl bg-[#F5F7FB] dark:bg-[#0B1420]/70 border border-[#E2E8F0] dark:border-[#293C51] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-4 rounded-xl bg-[#FAF7F0] dark:bg-[#0C0A07]/70 border border-[#E6DEC9] dark:border-[#352C1D] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1 text-[11px]">
-          <p className="font-semibold text-[#172B40] dark:text-white">How to access your database</p>
-          <ol className="list-decimal list-inside text-[#66788A] dark:text-[#9AABBE] space-y-0.5">
+          <p className="font-semibold text-[#1C160C] dark:text-white">How to access your database</p>
+          <ol className="list-decimal list-inside text-[#6B5F4B] dark:text-[#B0A38A] space-y-0.5">
             <li>Open the Firebase Console link signed into your project Google account.</li>
-            <li>Verify database <span className="font-mono text-[#172B40] dark:text-white">{FIREBASE_DATABASE_ID}</span> is selected.</li>
+            <li>Verify database <span className="font-mono text-[#1C160C] dark:text-white">{FIREBASE_DATABASE_ID}</span> is selected.</li>
             <li>Browse collections: alliances, members, transactions, transferRequests, supportTickets, syncLogs, and users.</li>
           </ol>
         </div>
@@ -180,7 +180,7 @@ export function FirebaseSyncCard({
           href={FIREBASE_CONSOLE_DATA_URL}
           target="_blank"
           rel="noreferrer"
-          className="min-h-[40px] px-4 py-2 rounded-lg bg-[#10243A] hover:bg-[#0B1A2B] dark:bg-[#1E3A5F] dark:hover:bg-[#274B78] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0"
+          className="min-h-[40px] px-4 py-2 rounded-lg bg-[#21190B] hover:bg-[#140F06] dark:bg-[#33250E] dark:hover:bg-[#4A3512] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0"
         >
           <span>Open Firebase Console</span>
           <ExternalLink className="w-3.5 h-3.5" />
@@ -188,12 +188,12 @@ export function FirebaseSyncCard({
       </div>
 
       {!authReady ? (
-        <div className="py-4 text-center text-[#66788A] dark:text-[#9AABBE]">Checking Firebase session...</div>
+        <div className="py-4 text-center text-[#6B5F4B] dark:text-[#B0A38A]">Checking Firebase session...</div>
       ) : !fbUser ? (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-[#F5F7FB] dark:bg-[#1A2C41]/70 border border-[#E2E8F0] dark:border-[#293C51]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-[#FAF7F0] dark:bg-[#201B12]/70 border border-[#E6DEC9] dark:border-[#352C1D]">
           <div>
-            <p className="font-semibold text-[#172B40] dark:text-white">Connect Google to back up &amp; sync</p>
-            <p className="text-[#66788A] dark:text-[#9AABBE] mt-0.5">
+            <p className="font-semibold text-[#1C160C] dark:text-white">Connect Google to back up &amp; sync</p>
+            <p className="text-[#6B5F4B] dark:text-[#B0A38A] mt-0.5">
               Sign in with Google to write and inspect live alliance, offshore, and member collections in Firestore.
             </p>
           </div>
@@ -201,7 +201,7 @@ export function FirebaseSyncCard({
             type="button"
             disabled={busy === 'signin'}
             onClick={handleSignIn}
-            className="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-2 px-5 py-2 text-xs font-semibold text-white bg-[#087F5B] hover:bg-[#06694b] disabled:opacity-60 rounded-lg transition-all active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
+            className="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-2 px-5 py-2 text-xs font-semibold text-white bg-[#9A6B0A] hover:bg-[#7E5606] disabled:opacity-60 rounded-lg transition-all active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Database className="w-3.5 h-3.5" />
             <span>{busy === 'signin' ? 'Connecting...' : 'Connect Google Account'}</span>
@@ -212,7 +212,7 @@ export function FirebaseSyncCard({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2 min-w-0">
               <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-              <span className="font-medium text-[#172B40] dark:text-white truncate">
+              <span className="font-medium text-[#1C160C] dark:text-white truncate">
                 Connected as {fbUser.email || fbUser.displayName}
               </span>
             </div>
@@ -221,7 +221,7 @@ export function FirebaseSyncCard({
                 type="button"
                 disabled={busy === 'sync'}
                 onClick={handleSync}
-                className="min-h-[44px] sm:min-h-[36px] inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#087F5B] hover:bg-[#06694b] disabled:opacity-60 rounded-lg transition-all active:scale-[0.98] whitespace-nowrap cursor-pointer"
+                className="min-h-[44px] sm:min-h-[36px] inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#9A6B0A] hover:bg-[#7E5606] disabled:opacity-60 rounded-lg transition-all active:scale-[0.98] whitespace-nowrap cursor-pointer"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${busy === 'sync' ? 'animate-spin' : ''}`} />
                 <span>{busy === 'sync' ? 'Syncing...' : 'Sync Snapshot to Firebase'}</span>
@@ -229,7 +229,7 @@ export function FirebaseSyncCard({
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="min-h-[44px] sm:min-h-[36px] inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-[#66788A] hover:text-[#172B40] dark:hover:text-white border border-[#E2E8F0] dark:border-[#293C51] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                className="min-h-[44px] sm:min-h-[36px] inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-[#6B5F4B] hover:text-[#1C160C] dark:hover:text-white border border-[#E6DEC9] dark:border-[#352C1D] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Disconnect</span>
@@ -250,10 +250,10 @@ export function FirebaseSyncCard({
                 ].map(([label, count]) => (
                   <div
                     key={String(label)}
-                    className="p-3 rounded-xl bg-[#F5F7FB] dark:bg-[#0B1420]/70 border border-[#E2E8F0] dark:border-[#293C51]"
+                    className="p-3 rounded-xl bg-[#FAF7F0] dark:bg-[#0C0A07]/70 border border-[#E6DEC9] dark:border-[#352C1D]"
                   >
-                    <p className="text-[11px] text-[#66788A] dark:text-[#9AABBE]">{label}</p>
-                    <p className="mt-1 text-lg font-mono font-semibold tabular-nums text-[#172B40] dark:text-white">
+                    <p className="text-[11px] text-[#6B5F4B] dark:text-[#B0A38A]">{label}</p>
+                    <p className="mt-1 text-lg font-mono font-semibold tabular-nums text-[#1C160C] dark:text-white">
                       {count}
                     </p>
                   </div>
@@ -263,23 +263,23 @@ export function FirebaseSyncCard({
               {(mainSaved || offshoreSaved) && (
                 <div className="grid sm:grid-cols-2 gap-3">
                   {mainSaved && (
-                    <div className="p-3.5 rounded-xl bg-[#F5F7FB] dark:bg-[#1A2C41]/60 border border-[#E2E8F0] dark:border-[#293C51]">
-                      <p className="text-[11px] font-medium text-[#087F5B] dark:text-emerald-400">Main Alliance (Saved)</p>
-                      <p className="text-sm font-semibold text-[#172B40] dark:text-white mt-0.5">
+                    <div className="p-3.5 rounded-xl bg-[#FAF7F0] dark:bg-[#201B12]/60 border border-[#E6DEC9] dark:border-[#352C1D]">
+                      <p className="text-[11px] font-medium text-[#9A6B0A] dark:text-[#E5BE4E]">Main Alliance (Saved)</p>
+                      <p className="text-sm font-semibold text-[#1C160C] dark:text-white mt-0.5">
                         {mainSaved.name} #{mainSaved.gameAllianceId}
                       </p>
-                      <p className="text-[11px] text-[#66788A] dark:text-[#9AABBE] mt-1 font-mono tabular-nums">
+                      <p className="text-[11px] text-[#6B5F4B] dark:text-[#B0A38A] mt-1 font-mono tabular-nums">
                         {formatMoney(mainSaved.cash, false)} · {mainSaved.memberCount} members · {formatDateTime(mainSaved.lastSyncAt || '')}
                       </p>
                     </div>
                   )}
                   {offshoreSaved && (
-                    <div className="p-3.5 rounded-xl bg-[#F5F7FB] dark:bg-[#1A2C41]/60 border border-[#E2E8F0] dark:border-[#293C51]">
+                    <div className="p-3.5 rounded-xl bg-[#FAF7F0] dark:bg-[#201B12]/60 border border-[#E6DEC9] dark:border-[#352C1D]">
                       <p className="text-[11px] font-medium text-sky-600 dark:text-sky-400">Offshore Holder (Saved)</p>
-                      <p className="text-sm font-semibold text-[#172B40] dark:text-white mt-0.5">
+                      <p className="text-sm font-semibold text-[#1C160C] dark:text-white mt-0.5">
                         {offshoreSaved.name} #{offshoreSaved.gameAllianceId}
                       </p>
-                      <p className="text-[11px] text-[#66788A] dark:text-[#9AABBE] mt-1 font-mono tabular-nums">
+                      <p className="text-[11px] text-[#6B5F4B] dark:text-[#B0A38A] mt-1 font-mono tabular-nums">
                         {formatMoney(offshoreSaved.cash, false)} · Holder #{offshoreSaved.holderNationId || '—'} · {formatDateTime(offshoreSaved.lastSyncAt || '')}
                       </p>
                     </div>

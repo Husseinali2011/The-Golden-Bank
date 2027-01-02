@@ -32,7 +32,7 @@ export function MyAccountsPage({
 
   if (!acc || !bal || !nation) {
     return (
-      <div className="bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-xl p-6 text-sm text-[#66788A]">
+      <div className="bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-xl p-6 text-sm text-[#6B5F4B]">
         Link a Politics &amp; War nation to activate your deposit account.
       </div>
     );
@@ -42,13 +42,13 @@ export function MyAccountsPage({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-display font-bold text-[#10243A] dark:text-white">My Accounts</h2>
-          <p className="text-xs text-[#66788A] dark:text-[#9AABBE]">Account {acc.accountCode} · Status: {acc.status}</p>
+          <h2 className="text-2xl font-display font-bold text-[#21190B] dark:text-white">My Accounts</h2>
+          <p className="text-xs text-[#6B5F4B] dark:text-[#B0A38A]">Account {acc.accountCode} · Status: {acc.status}</p>
         </div>
         <button
           type="button"
           onClick={() => onNavigate('transfers')}
-          className="px-4 py-2 text-xs font-semibold text-white bg-[#087F5B] hover:bg-[#06694b] rounded-lg cursor-pointer"
+          className="px-4 py-2 text-xs font-semibold text-white bg-[#9A6B0A] hover:bg-[#7E5606] rounded-lg cursor-pointer"
         >
           Request Withdrawal
         </button>
@@ -60,23 +60,23 @@ export function MyAccountsPage({
         <StatCard label="Total Ledger Cash" value={formatMoney(bal.total.money)} subtext="Available + reserved" />
       </div>
 
-      <div className="bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-4 sm:p-6">
-        <h3 className="text-sm font-semibold text-[#10243A] dark:text-white mb-4">Recent Ledger Postings</h3>
+      <div className="bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl p-4 sm:p-6">
+        <h3 className="text-sm font-semibold text-[#21190B] dark:text-white mb-4">Recent Ledger Postings</h3>
         {/* Mobile stacked cards */}
-        <div className="md:hidden divide-y divide-[#E2E8F0] dark:divide-[#293C51]">
+        <div className="md:hidden divide-y divide-[#E6DEC9] dark:divide-[#352C1D]">
           {entries.length === 0 ? (
-            <p className="py-6 text-center text-xs text-[#66788A]">No ledger postings yet.</p>
+            <p className="py-6 text-center text-xs text-[#6B5F4B]">No ledger postings yet.</p>
           ) : (
             entries.map((e) => (
               <div key={e.id} className="py-3 first:pt-0 last:pb-0 flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-sm font-medium capitalize text-[#172B40] dark:text-white">
+                  <p className="text-sm font-medium capitalize text-[#1C160C] dark:text-white">
                     {e.entryType.replace('_', ' ')} · {e.resource === 'money' ? 'Cash' : e.resource}
                   </p>
-                  <p className="text-[11px] text-[#66788A] dark:text-[#9AABBE] mt-0.5 truncate">
+                  <p className="text-[11px] text-[#6B5F4B] dark:text-[#B0A38A] mt-0.5 truncate">
                     {e.transactionRef} · {formatDateTime(e.createdAt)}
                   </p>
-                  {e.note && <p className="text-xs text-[#66788A] dark:text-[#9AABBE] mt-0.5">{e.note}</p>}
+                  {e.note && <p className="text-xs text-[#6B5F4B] dark:text-[#B0A38A] mt-0.5">{e.note}</p>}
                 </div>
                 <span className={`font-mono text-sm font-semibold tabular-nums whitespace-nowrap shrink-0 ${e.amount >= 0 ? 'text-[#16805D] dark:text-emerald-400' : 'text-[#C43E4B] dark:text-rose-400'}`}>
                   {e.resource === 'money' ? `${e.amount >= 0 ? '+' : ''}${formatMoney(e.amount, false)}` : `${e.amount >= 0 ? '+' : ''}${formatResourceQty(e.amount)}`}
@@ -89,7 +89,7 @@ export function MyAccountsPage({
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr className="text-left text-[#66788A] border-b border-[#E2E8F0] dark:border-[#293C51]">
+              <tr className="text-left text-[#6B5F4B] border-b border-[#E6DEC9] dark:border-[#352C1D]">
                 <th className="py-2 pr-3 font-medium">Ref</th>
                 <th className="py-2 px-3 font-medium">Date</th>
                 <th className="py-2 px-3 font-medium">Entry Type</th>
@@ -98,17 +98,17 @@ export function MyAccountsPage({
                 <th className="py-2 pl-3 font-medium">Note</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#293C51]">
+            <tbody className="divide-y divide-[#E6DEC9] dark:divide-[#352C1D]">
               {entries.map((e) => (
                 <tr key={e.id}>
-                  <td className="py-2.5 pr-3 font-mono text-[#66788A]">{e.transactionRef}</td>
-                  <td className="py-2.5 px-3 text-[#66788A] whitespace-nowrap">{formatDateTime(e.createdAt)}</td>
-                  <td className="py-2.5 px-3 capitalize text-[#172B40] dark:text-white whitespace-nowrap">{e.entryType.replace('_', ' ')}</td>
-                  <td className="py-2.5 px-3 capitalize text-[#172B40] dark:text-white">{e.resource === 'money' ? 'Cash' : e.resource}</td>
+                  <td className="py-2.5 pr-3 font-mono text-[#6B5F4B]">{e.transactionRef}</td>
+                  <td className="py-2.5 px-3 text-[#6B5F4B] whitespace-nowrap">{formatDateTime(e.createdAt)}</td>
+                  <td className="py-2.5 px-3 capitalize text-[#1C160C] dark:text-white whitespace-nowrap">{e.entryType.replace('_', ' ')}</td>
+                  <td className="py-2.5 px-3 capitalize text-[#1C160C] dark:text-white">{e.resource === 'money' ? 'Cash' : e.resource}</td>
                   <td className={`py-2.5 px-3 text-right font-mono font-semibold tabular-nums whitespace-nowrap ${e.amount >= 0 ? 'text-[#16805D] dark:text-emerald-400' : 'text-[#C43E4B] dark:text-rose-400'}`}>
                     {e.resource === 'money' ? `${e.amount >= 0 ? '+' : ''}${formatMoney(e.amount, false)}` : `${e.amount >= 0 ? '+' : ''}${formatResourceQty(e.amount)}`}
                   </td>
-                  <td className="py-2.5 pl-3 text-[#66788A] dark:text-[#9AABBE]">{e.note}</td>
+                  <td className="py-2.5 pl-3 text-[#6B5F4B] dark:text-[#B0A38A]">{e.note}</td>
                 </tr>
               ))}
             </tbody>
@@ -184,31 +184,31 @@ export function DepositsPage({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl sm:text-2xl font-display font-bold text-[#10243A] dark:text-white">Deposits</h2>
-        <p className="text-xs sm:text-sm text-[#66788A] dark:text-[#9AABBE] mt-0.5">
+        <h2 className="text-xl sm:text-2xl font-display font-bold text-[#21190B] dark:text-white">Deposits</h2>
+        <p className="text-xs sm:text-sm text-[#6B5F4B] dark:text-[#B0A38A] mt-0.5">
           Send funds using a prefilled Politics &amp; War deposit link. Sync imports tagged #deposits automatically.
         </p>
       </div>
 
       {/* Locutus-style Quick Deposit Link Builder */}
-      <div className="bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl overflow-hidden">
+      <div className="bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl overflow-hidden">
         <button
           type="button"
           onClick={() => setBuilderOpen((v) => !v)}
           className="w-full px-4 sm:px-6 py-4 flex items-center justify-between gap-3 text-left cursor-pointer"
         >
           <div>
-            <h3 className="text-sm font-semibold text-[#10243A] dark:text-white">Quick Deposit Link Builder</h3>
-            <p className="text-xs text-[#66788A] dark:text-[#9AABBE]">Pre-fills your exact cash, resources, and note on Politics &amp; War</p>
+            <h3 className="text-sm font-semibold text-[#21190B] dark:text-white">Quick Deposit Link Builder</h3>
+            <p className="text-xs text-[#6B5F4B] dark:text-[#B0A38A]">Pre-fills your exact cash, resources, and note on Politics &amp; War</p>
           </div>
-          {builderOpen ? <ChevronUp className="w-4 h-4 text-[#66788A] shrink-0" /> : <ChevronDown className="w-4 h-4 text-[#66788A] shrink-0" />}
+          {builderOpen ? <ChevronUp className="w-4 h-4 text-[#6B5F4B] shrink-0" /> : <ChevronDown className="w-4 h-4 text-[#6B5F4B] shrink-0" />}
         </button>
 
         {builderOpen && (
-          <div className="px-4 sm:px-6 pb-5 pt-1 border-t border-[#E2E8F0] dark:border-[#293C51] space-y-4">
+          <div className="px-4 sm:px-6 pb-5 pt-1 border-t border-[#E6DEC9] dark:border-[#352C1D] space-y-4">
             <div className="grid sm:grid-cols-2 gap-3 pt-3">
               <div>
-                <label htmlFor="dep-cash" className="block text-xs font-medium text-[#172B40] dark:text-white mb-1">Cash ($)</label>
+                <label htmlFor="dep-cash" className="block text-xs font-medium text-[#1C160C] dark:text-white mb-1">Cash ($)</label>
                 <input
                   id="dep-cash"
                   type="number"
@@ -217,18 +217,18 @@ export function DepositsPage({
                   value={depCash}
                   onChange={(e) => setDepCash(e.target.value)}
                   placeholder="e.g. 10000000"
-                  className="w-full min-h-[44px] sm:min-h-[38px] px-3 py-2 text-base sm:text-sm font-mono rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white"
+                  className="w-full min-h-[44px] sm:min-h-[38px] px-3 py-2 text-base sm:text-sm font-mono rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white"
                 />
               </div>
               <div>
-                <label htmlFor="dep-note" className="block text-xs font-medium text-[#172B40] dark:text-white mb-1">Bank Note</label>
+                <label htmlFor="dep-note" className="block text-xs font-medium text-[#1C160C] dark:text-white mb-1">Bank Note</label>
                 <input
                   id="dep-note"
                   type="text"
                   value={depNote}
                   onChange={(e) => setDepNote(e.target.value)}
                   placeholder="#deposit"
-                  className="w-full min-h-[44px] sm:min-h-[38px] px-3 py-2 text-base sm:text-sm rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white"
+                  className="w-full min-h-[44px] sm:min-h-[38px] px-3 py-2 text-base sm:text-sm rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white"
                 />
               </div>
             </div>
@@ -245,7 +245,7 @@ export function DepositsPage({
                         next[idx] = { ...next[idx], resource: e.target.value as ResourceKey };
                         setDepResources(next);
                       }}
-                      className="w-36 min-h-[44px] sm:min-h-[36px] px-2.5 py-2 text-base sm:text-xs rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white"
+                      className="w-36 min-h-[44px] sm:min-h-[36px] px-2.5 py-2 text-base sm:text-xs rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white"
                     >
                       {NON_CASH_RESOURCES.map((d) => <option key={d.id} value={d.id}>{d.displayName}</option>)}
                     </select>
@@ -261,13 +261,13 @@ export function DepositsPage({
                         setDepResources(next);
                       }}
                       placeholder="Quantity"
-                      className="flex-1 min-w-0 min-h-[44px] sm:min-h-[36px] px-3 py-2 text-base sm:text-xs font-mono rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white"
+                      className="flex-1 min-w-0 min-h-[44px] sm:min-h-[36px] px-3 py-2 text-base sm:text-xs font-mono rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white"
                     />
                     <button
                       type="button"
                       aria-label="Remove deposit resource"
                       onClick={() => setDepResources(depResources.filter((_, i) => i !== idx))}
-                      className="min-w-[44px] min-h-[44px] sm:min-w-[34px] sm:min-h-[34px] flex items-center justify-center rounded-lg text-[#66788A] hover:text-[#C43E4B] cursor-pointer"
+                      className="min-w-[44px] min-h-[44px] sm:min-w-[34px] sm:min-h-[34px] flex items-center justify-center rounded-lg text-[#6B5F4B] hover:text-[#C43E4B] cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -283,7 +283,7 @@ export function DepositsPage({
                   const unused = NON_CASH_RESOURCES.find((d) => !depResources.some((l) => l.resource === d.id));
                   setDepResources([...depResources, { resource: (unused?.id ?? 'food') as ResourceKey, amount: '' }]);
                 }}
-                className="min-h-[40px] sm:min-h-[34px] px-3 rounded-lg inline-flex items-center justify-center gap-1 text-xs font-medium text-[#087F5B] dark:text-emerald-400 border border-[#E2E8F0] dark:border-[#293C51] hover:bg-[#F5F7FB] dark:hover:bg-[#1A2C41] cursor-pointer"
+                className="min-h-[40px] sm:min-h-[34px] px-3 rounded-lg inline-flex items-center justify-center gap-1 text-xs font-medium text-[#9A6B0A] dark:text-[#E5BE4E] border border-[#E6DEC9] dark:border-[#352C1D] hover:bg-[#FAF7F0] dark:hover:bg-[#201B12] cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Resource</span>
@@ -293,7 +293,7 @@ export function DepositsPage({
                 <button
                   type="button"
                   onClick={handleCopyLink}
-                  className="min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-lg border border-[#E2E8F0] dark:border-[#293C51] text-xs font-medium text-[#172B40] dark:text-white inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] text-xs font-medium text-[#1C160C] dark:text-white inline-flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   <span>{copied ? 'Copied!' : 'Copy Link'}</span>
@@ -302,7 +302,7 @@ export function DepositsPage({
                   href={prefilledDepositUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex-1 sm:flex-none min-h-[44px] sm:min-h-[38px] px-5 py-2 rounded-lg bg-[#087F5B] hover:bg-[#06694B] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5"
+                  className="flex-1 sm:flex-none min-h-[44px] sm:min-h-[38px] px-5 py-2 rounded-lg bg-[#9A6B0A] hover:bg-[#7E5606] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5"
                 >
                   <span>Open P&amp;W Bank</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -342,12 +342,12 @@ export function DepositsPage({
         </div>
       )}
 
-      <div className="bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-4 sm:p-6">
-        <h3 className="text-sm font-semibold text-[#10243A] dark:text-white mb-4">Deposit History</h3>
+      <div className="bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl p-4 sm:p-6">
+        <h3 className="text-sm font-semibold text-[#21190B] dark:text-white mb-4">Deposit History</h3>
         {/* Mobile stacked cards */}
-        <div className="md:hidden divide-y divide-[#E2E8F0] dark:divide-[#293C51]">
+        <div className="md:hidden divide-y divide-[#E6DEC9] dark:divide-[#352C1D]">
           {deposits.length === 0 ? (
-            <p className="py-6 text-center text-xs text-[#66788A]">No deposits synced yet.</p>
+            <p className="py-6 text-center text-xs text-[#6B5F4B]">No deposits synced yet.</p>
           ) : (
             deposits.map((tx) => (
               <button
@@ -357,12 +357,12 @@ export function DepositsPage({
                 className="w-full py-3 first:pt-0 last:pb-0 text-left flex items-start justify-between gap-3 cursor-pointer"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-[#172B40] dark:text-white truncate">{tx.senderName}</p>
-                  <p className="text-[11px] text-[#66788A] dark:text-[#9AABBE] mt-0.5">
+                  <p className="text-sm font-medium text-[#1C160C] dark:text-white truncate">{tx.senderName}</p>
+                  <p className="text-[11px] text-[#6B5F4B] dark:text-[#B0A38A] mt-0.5">
                     {tx.transactionRef} · {formatDateTime(tx.gameTimestamp)}
                   </p>
                   {summarizeResources(tx.amounts) !== '—' && (
-                    <p className="text-xs text-[#66788A] mt-0.5 truncate">{summarizeResources(tx.amounts)}</p>
+                    <p className="text-xs text-[#6B5F4B] mt-0.5 truncate">{summarizeResources(tx.amounts)}</p>
                   )}
                 </div>
                 <div className="text-right shrink-0 space-y-1">
@@ -379,7 +379,7 @@ export function DepositsPage({
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr className="text-left text-[#66788A] border-b border-[#E2E8F0] dark:border-[#293C51]">
+              <tr className="text-left text-[#6B5F4B] border-b border-[#E6DEC9] dark:border-[#352C1D]">
                 <th className="py-2.5 pr-3 font-medium">ID</th>
                 <th className="py-2.5 px-3 font-medium">Date</th>
                 <th className="py-2.5 px-3 font-medium">Sender</th>
@@ -389,16 +389,16 @@ export function DepositsPage({
                 <th className="py-2.5 pl-3 font-medium">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#293C51]">
+            <tbody className="divide-y divide-[#E6DEC9] dark:divide-[#352C1D]">
               {deposits.map((tx) => (
-                <tr key={tx.id} onClick={() => onSelectTransaction(tx)} className="hover:bg-[#F5F7FB] dark:hover:bg-[#1A2C41]/50 cursor-pointer">
-                  <td className="py-3 pr-3 font-mono text-[#66788A]">{tx.transactionRef}</td>
-                  <td className="py-3 px-3 text-[#66788A] whitespace-nowrap">{formatDateTime(tx.gameTimestamp)}</td>
-                  <td className="py-3 px-3 font-medium text-[#172B40] dark:text-white whitespace-nowrap">{tx.senderName}</td>
+                <tr key={tx.id} onClick={() => onSelectTransaction(tx)} className="hover:bg-[#FAF7F0] dark:hover:bg-[#201B12]/50 cursor-pointer">
+                  <td className="py-3 pr-3 font-mono text-[#6B5F4B]">{tx.transactionRef}</td>
+                  <td className="py-3 px-3 text-[#6B5F4B] whitespace-nowrap">{formatDateTime(tx.gameTimestamp)}</td>
+                  <td className="py-3 px-3 font-medium text-[#1C160C] dark:text-white whitespace-nowrap">{tx.senderName}</td>
                   <td className="py-3 px-3 text-right font-mono font-semibold tabular-nums text-[#16805D] dark:text-emerald-400">
                     {tx.amounts.money ? `+${formatMoney(tx.amounts.money, false)}` : '—'}
                   </td>
-                  <td className="py-3 px-3 text-[#66788A] dark:text-[#9AABBE] whitespace-nowrap">{summarizeResources(tx.amounts)}</td>
+                  <td className="py-3 px-3 text-[#6B5F4B] dark:text-[#B0A38A] whitespace-nowrap">{summarizeResources(tx.amounts)}</td>
                   <td className="py-3 px-3">
                     <div className="flex flex-wrap gap-1">
                       {tx.autoTags.map((t) => <TagPill key={t} tag={t} tagDefs={store.tags} onClick={onFilterByTag} />)}
@@ -585,8 +585,8 @@ export function TaxesPage({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-display font-bold text-[#10243A] dark:text-white">Tax Tracking</h2>
-          <p className="text-xs text-[#66788A] dark:text-[#9AABBE] mt-0.5">
+          <h2 className="text-2xl font-display font-bold text-[#21190B] dark:text-white">Tax Tracking</h2>
+          <p className="text-xs text-[#6B5F4B] dark:text-[#B0A38A] mt-0.5">
             Tracks all 12 taxed resources per member. All collected taxes go strictly to the Alliance Treasury and are <strong>never</strong> added to withdrawable deposits.
           </p>
         </div>
@@ -618,17 +618,17 @@ export function TaxesPage({
       </div>
 
       {/* All 12 Taxed Resources Grid */}
-      <div className="bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-6">
+      <div className="bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl p-6">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
-            <h3 className="text-sm font-semibold text-[#10243A] dark:text-white">
+            <h3 className="text-sm font-semibold text-[#21190B] dark:text-white">
               All 12 Taxed Resources
             </h3>
-            <p className="text-xs text-[#66788A] dark:text-[#9AABBE] mt-0.5">
+            <p className="text-xs text-[#6B5F4B] dark:text-[#B0A38A] mt-0.5">
               Totals across {canViewAll ? 'all alliance members' : 'your linked nation'} valued at current synced market prices.
             </p>
           </div>
-          <span className="text-[11px] font-mono text-[#66788A] dark:text-[#9AABBE]">
+          <span className="text-[11px] font-mono text-[#6B5F4B] dark:text-[#B0A38A]">
             Est. Total: {formatMoney(totalEstTaxValue, false)}
           </span>
         </div>
@@ -636,25 +636,25 @@ export function TaxesPage({
           {resourceTotalsGrid.map((item) => (
             <div
               key={item.key}
-              className="p-3.5 rounded-xl bg-[#F5F7FB] dark:bg-[#1A2C41] border border-[#E2E8F0]/60 dark:border-[#293C51]"
+              className="p-3.5 rounded-xl bg-[#FAF7F0] dark:bg-[#201B12] border border-[#E6DEC9]/60 dark:border-[#352C1D]"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#172B40] dark:text-white">
-                  <ResourceIcon resource={item.key} className="w-3.5 h-3.5 text-[#087F5B]" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1C160C] dark:text-white">
+                  <ResourceIcon resource={item.key} className="w-3.5 h-3.5 text-[#9A6B0A]" />
                   <span>{item.label}</span>
                 </span>
                 {item.key !== 'money' && (
-                  <span className="text-[10px] font-mono text-[#66788A] dark:text-[#9AABBE]">
+                  <span className="text-[10px] font-mono text-[#6B5F4B] dark:text-[#B0A38A]">
                     {item.price > 0 ? formatMoney(item.price, false) : '—'}
                   </span>
                 )}
               </div>
-              <p className="mt-2 font-mono text-sm font-semibold tabular-nums text-[#10243A] dark:text-white">
+              <p className="mt-2 font-mono text-sm font-semibold tabular-nums text-[#21190B] dark:text-white">
                 {item.key === 'money'
                   ? formatMoney(item.qty, false)
                   : `${formatResourceQty(item.qty)} ${item.unit}`}
               </p>
-              <p className="mt-0.5 text-[11px] font-mono tabular-nums text-[#66788A] dark:text-[#9AABBE]">
+              <p className="mt-0.5 text-[11px] font-mono tabular-nums text-[#6B5F4B] dark:text-[#B0A38A]">
                 {item.key === 'money' ? 'Face value' : `Est. ${formatMoney(item.estValue, false)}`}
               </p>
             </div>
@@ -663,29 +663,29 @@ export function TaxesPage({
       </div>
 
       {/* Per-Member Tax Breakdown */}
-      <div className="bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-6">
+      <div className="bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl p-6">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
-            <h3 className="text-sm font-semibold text-[#10243A] dark:text-white">
+            <h3 className="text-sm font-semibold text-[#21190B] dark:text-white">
               {canViewAll ? 'Per-Member Tax Breakdown' : 'Your Nation Tax Summary'}
             </h3>
-            <p className="text-xs text-[#66788A] dark:text-[#9AABBE] mt-0.5">
+            <p className="text-xs text-[#6B5F4B] dark:text-[#B0A38A] mt-0.5">
               Tax bracket rates, taxed quantities across all 12 resources, estimated total value, rebates, and treasury share.
             </p>
           </div>
-          <span className="text-[11px] font-mono text-[#66788A] dark:text-[#9AABBE]">
+          <span className="text-[11px] font-mono text-[#6B5F4B] dark:text-[#B0A38A]">
             {memberRows.length} nation{memberRows.length === 1 ? '' : 's'}
           </span>
         </div>
         {memberRows.length === 0 ? (
-          <div className="py-10 text-center text-xs text-[#66788A] dark:text-[#9AABBE] bg-[#F5F7FB] dark:bg-[#0B1420]/50 rounded-xl">
+          <div className="py-10 text-center text-xs text-[#6B5F4B] dark:text-[#B0A38A] bg-[#FAF7F0] dark:bg-[#0C0A07]/50 rounded-xl">
             No nations synced yet. Run a live sync in Game Integration to pull alliance members and tax brackets.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="text-left text-[#66788A] border-b border-[#E2E8F0] dark:border-[#293C51]">
+                <tr className="text-left text-[#6B5F4B] border-b border-[#E6DEC9] dark:border-[#352C1D]">
                   <th className="py-2.5 pr-3 font-medium">Nation</th>
                   <th className="py-2.5 px-3 font-medium">Tax Bracket (Cash / Res)</th>
                   <th className="py-2.5 px-3 font-medium text-right">Records</th>
@@ -696,45 +696,45 @@ export function TaxesPage({
                   <th className="py-2.5 pl-3 font-medium text-right">Treasury Share</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#293C51]">
+              <tbody className="divide-y divide-[#E6DEC9] dark:divide-[#352C1D]">
                 {memberRows.map((row) => (
                   <tr key={row.nationId}>
                     <td className="py-2.5 pr-3 whitespace-nowrap">
-                      <p className="font-medium text-[#172B40] dark:text-white">
+                      <p className="font-medium text-[#1C160C] dark:text-white">
                         {row.nationName}{' '}
-                        <span className="font-mono text-[11px] text-[#66788A]">#{row.gameNationId}</span>
+                        <span className="font-mono text-[11px] text-[#6B5F4B]">#{row.gameNationId}</span>
                       </p>
                       {row.leaderName && (
-                        <p className="text-[11px] text-[#66788A] dark:text-[#9AABBE]">{row.leaderName}</p>
+                        <p className="text-[11px] text-[#6B5F4B] dark:text-[#B0A38A]">{row.leaderName}</p>
                       )}
                     </td>
                     <td className="py-2.5 px-3 whitespace-nowrap">
                       {row.bracket ? (
-                        <span className="font-mono text-[#087F5B] dark:text-emerald-400 font-medium">
+                        <span className="font-mono text-[#9A6B0A] dark:text-[#E5BE4E] font-medium">
                           {row.bracket.name} ({row.bracket.moneyRate}% / {row.bracket.resourceRate}%)
                         </span>
                       ) : row.taxBracketId !== null ? (
-                        <span className="font-mono text-[#66788A]">Bracket #{row.taxBracketId}</span>
+                        <span className="font-mono text-[#6B5F4B]">Bracket #{row.taxBracketId}</span>
                       ) : (
-                        <span className="text-[#66788A]">Default / Unassigned</span>
+                        <span className="text-[#6B5F4B]">Default / Unassigned</span>
                       )}
                     </td>
-                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#66788A]">
+                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#6B5F4B]">
                       {row.recordCount}
                     </td>
-                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#172B40] dark:text-white">
+                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#1C160C] dark:text-white">
                       {formatMoney(row.gross.money ?? 0, false)}
                     </td>
-                    <td className="py-2.5 px-3 text-[#66788A] dark:text-[#9AABBE] min-w-[200px]">
+                    <td className="py-2.5 px-3 text-[#6B5F4B] dark:text-[#B0A38A] min-w-[200px]">
                       {summarizeResources(row.gross)}
                     </td>
-                    <td className="py-2.5 px-3 text-right font-mono font-semibold tabular-nums text-[#10243A] dark:text-white">
+                    <td className="py-2.5 px-3 text-right font-mono font-semibold tabular-nums text-[#21190B] dark:text-white">
                       {formatMoney(row.estGrossValue, false)}
                     </td>
                     <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#16805D] dark:text-emerald-400">
                       {row.credited.money ? formatMoney(row.credited.money, false) : '—'}
                     </td>
-                    <td className="py-2.5 pl-3 text-right font-mono tabular-nums text-[#66788A] dark:text-[#9AABBE]">
+                    <td className="py-2.5 pl-3 text-right font-mono tabular-nums text-[#6B5F4B] dark:text-[#B0A38A]">
                       {formatMoney(row.treasury.money ?? 0, false)}
                     </td>
                   </tr>
@@ -747,22 +747,22 @@ export function TaxesPage({
 
       <div className="grid lg:grid-cols-12 gap-6">
         {/* Tax Chart */}
-        <div className="lg:col-span-7 bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-6">
-          <h3 className="text-sm font-semibold text-[#10243A] dark:text-white mb-4">
+        <div className="lg:col-span-7 bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl p-6">
+          <h3 className="text-sm font-semibold text-[#21190B] dark:text-white mb-4">
             Top Contributing Nations (Est. Total Value)
           </h3>
           {topContributors.length === 0 ? (
-            <div className="h-60 flex items-center justify-center rounded-xl bg-[#F5F7FB] dark:bg-[#0B1420]/50 text-xs text-[#66788A] dark:text-[#9AABBE] px-4 text-center">
+            <div className="h-60 flex items-center justify-center rounded-xl bg-[#FAF7F0] dark:bg-[#0C0A07]/50 text-xs text-[#6B5F4B] dark:text-[#B0A38A] px-4 text-center">
               No tax records synced yet. Once Politics &amp; War reports taxes collected from members, top contributors will appear here.
             </div>
           ) : (
             <div className="h-60">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={topContributors} margin={{ top: 6, right: 8, left: 4, bottom: 0 }}>
-                  <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#66788A' }} axisLine={false} tickLine={false} />
-                  <YAxis width={60} tick={{ fontSize: 11, fill: '#66788A' }} axisLine={false} tickLine={false} tickFormatter={(v) => formatMoneyCompact(Number(v))} />
+                  <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#6B5F4B' }} axisLine={false} tickLine={false} />
+                  <YAxis width={60} tick={{ fontSize: 11, fill: '#6B5F4B' }} axisLine={false} tickLine={false} tickFormatter={(v) => formatMoneyCompact(Number(v))} />
                   <Tooltip formatter={(v: unknown) => [formatMoney(Number(v), false), 'Est. Value Taxed']} contentStyle={{ fontSize: 12, borderRadius: 8 }} />
-                  <Bar dataKey="value" fill="#10243A" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="value" fill="#21190B" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -770,24 +770,24 @@ export function TaxesPage({
         </div>
 
         {/* Tax Brackets */}
-        <div className="lg:col-span-5 bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-6">
-          <h3 className="text-sm font-semibold text-[#10243A] dark:text-white">Game Tax Brackets</h3>
-          <p className="text-xs text-[#66788A] dark:text-[#9AABBE] mt-0.5 mb-4">
+        <div className="lg:col-span-5 bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl p-6">
+          <h3 className="text-sm font-semibold text-[#21190B] dark:text-white">Game Tax Brackets</h3>
+          <p className="text-xs text-[#6B5F4B] dark:text-[#B0A38A] mt-0.5 mb-4">
             Synchronized read-only from Politics &amp; War. Edit rates directly in-game.
           </p>
           {store.taxBrackets.length === 0 ? (
-            <div className="p-6 text-center rounded-xl bg-[#F5F7FB] dark:bg-[#0B1420]/50 text-xs text-[#66788A] dark:text-[#9AABBE]">
+            <div className="p-6 text-center rounded-xl bg-[#FAF7F0] dark:bg-[#0C0A07]/50 text-xs text-[#6B5F4B] dark:text-[#B0A38A]">
               No tax brackets synced yet.
             </div>
           ) : (
             <div className="space-y-3">
               {store.taxBrackets.map((b) => (
-                <div key={b.id} className="p-3 rounded-xl bg-[#F5F7FB] dark:bg-[#1A2C41] flex items-center justify-between text-xs">
+                <div key={b.id} className="p-3 rounded-xl bg-[#FAF7F0] dark:bg-[#201B12] flex items-center justify-between text-xs">
                   <div>
-                    <p className="font-semibold text-[#172B40] dark:text-white">{b.name}</p>
-                    <p className="text-[#66788A] dark:text-[#9AABBE]">Bracket #{b.id} · {b.memberCount} members</p>
+                    <p className="font-semibold text-[#1C160C] dark:text-white">{b.name}</p>
+                    <p className="text-[#6B5F4B] dark:text-[#B0A38A]">Bracket #{b.id} · {b.memberCount} members</p>
                   </div>
-                  <span className="font-mono font-semibold text-[#087F5B] dark:text-emerald-400">
+                  <span className="font-mono font-semibold text-[#9A6B0A] dark:text-[#E5BE4E]">
                     {b.moneyRate}% / {b.resourceRate}%
                   </span>
                 </div>
@@ -798,17 +798,17 @@ export function TaxesPage({
       </div>
 
       {/* Records */}
-      <div className="bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-6">
-        <h3 className="text-sm font-semibold text-[#10243A] dark:text-white mb-4">Recent Tax Records</h3>
+      <div className="bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl p-6">
+        <h3 className="text-sm font-semibold text-[#21190B] dark:text-white mb-4">Recent Tax Records</h3>
         {records.length === 0 ? (
-          <div className="py-10 text-center text-xs text-[#66788A] dark:text-[#9AABBE] bg-[#F5F7FB] dark:bg-[#0B1420]/50 rounded-xl">
+          <div className="py-10 text-center text-xs text-[#6B5F4B] dark:text-[#B0A38A] bg-[#FAF7F0] dark:bg-[#0C0A07]/50 rounded-xl">
             No tax records synced yet for this alliance.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="text-left text-[#66788A] border-b border-[#E2E8F0] dark:border-[#293C51]">
+                <tr className="text-left text-[#6B5F4B] border-b border-[#E6DEC9] dark:border-[#352C1D]">
                   <th className="py-2.5 pr-3 font-medium">Game Ref</th>
                   <th className="py-2.5 px-3 font-medium">Date</th>
                   <th className="py-2.5 px-3 font-medium">Nation</th>
@@ -820,26 +820,26 @@ export function TaxesPage({
                   <th className="py-2.5 pl-3 font-medium">Tags</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#293C51]">
+              <tbody className="divide-y divide-[#E6DEC9] dark:divide-[#352C1D]">
                 {records.slice(0, 50).map((r) => (
                   <tr key={r.id}>
-                    <td className="py-2.5 pr-3 font-mono text-[#66788A]">{r.gameRecordRef}</td>
-                    <td className="py-2.5 px-3 text-[#66788A] whitespace-nowrap">{formatDateTime(r.taxTimestamp)}</td>
-                    <td className="py-2.5 px-3 font-medium text-[#172B40] dark:text-white whitespace-nowrap">
+                    <td className="py-2.5 pr-3 font-mono text-[#6B5F4B]">{r.gameRecordRef}</td>
+                    <td className="py-2.5 px-3 text-[#6B5F4B] whitespace-nowrap">{formatDateTime(r.taxTimestamp)}</td>
+                    <td className="py-2.5 px-3 font-medium text-[#1C160C] dark:text-white whitespace-nowrap">
                       {r.nationName}{' '}
-                      <span className="font-mono text-[10px] text-[#66788A]">#{r.gameNationId}</span>
+                      <span className="font-mono text-[10px] text-[#6B5F4B]">#{r.gameNationId}</span>
                     </td>
-                    <td className="py-2.5 px-3 font-mono text-[#66788A] whitespace-nowrap">
+                    <td className="py-2.5 px-3 font-mono text-[#6B5F4B] whitespace-nowrap">
                       {r.taxBracketId !== null ? `#${r.taxBracketId}` : '—'}
                     </td>
-                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#172B40] dark:text-white">{formatMoney(r.amounts.money ?? 0, false)}</td>
+                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#1C160C] dark:text-white">{formatMoney(r.amounts.money ?? 0, false)}</td>
                     <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#16805D] dark:text-emerald-400">
                       {r.memberCredited.money ? formatMoney(r.memberCredited.money, false) : '—'}
                     </td>
-                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#66788A] dark:text-[#9AABBE]">
+                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#6B5F4B] dark:text-[#B0A38A]">
                       {formatMoney(r.treasuryAllocated.money ?? 0, false)}
                     </td>
-                    <td className="py-2.5 px-3 text-[#66788A] dark:text-[#9AABBE] whitespace-nowrap">{summarizeResources(r.amounts)}</td>
+                    <td className="py-2.5 px-3 text-[#6B5F4B] dark:text-[#B0A38A] whitespace-nowrap">{summarizeResources(r.amounts)}</td>
                     <td className="py-2.5 pl-3">
                       <div className="flex gap-1">
                         {r.autoTags.slice(0, 3).map((t) => <TagPill key={t} tag={t} tagDefs={store.tags} onClick={onFilterByTag} />)}
@@ -881,23 +881,23 @@ export function ResourcesPage({ data, user }: { data: BootstrapResponse; user: U
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-display font-bold text-[#10243A] dark:text-white">Resources &amp; Valuation</h2>
-          <p className="text-xs text-[#66788A] dark:text-[#9AABBE] mt-0.5">
+          <h2 className="text-2xl font-display font-bold text-[#21190B] dark:text-white">Resources &amp; Valuation</h2>
+          <p className="text-xs text-[#6B5F4B] dark:text-[#B0A38A] mt-0.5">
             {store.marketPrices.pricingBasis === '7d_avg'
               ? `Using ${store.marketPrices.sampleCount}-day average Politics & War prices.`
               : 'Using average Politics & War trade prices.'}{' '}
             Auto-updates every 5 minutes (informational only, not cash). Last updated {formatDateTime(store.marketPrices.updatedAt)}.
           </p>
         </div>
-        <div className="flex bg-[#F5F7FB] dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] p-1 rounded-lg text-xs">
-          <button type="button" onClick={() => setMode('qty')} className={`px-3 py-1 rounded-md cursor-pointer ${mode === 'qty' ? 'bg-[#10243A] text-white dark:bg-[#087F5B]' : 'text-[#66788A]'}`}>Quantities</button>
-          <button type="button" onClick={() => setMode('value')} className={`px-3 py-1 rounded-md cursor-pointer ${mode === 'value' ? 'bg-[#10243A] text-white dark:bg-[#087F5B]' : 'text-[#66788A]'}`}>Estimated Value</button>
+        <div className="flex bg-[#FAF7F0] dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] p-1 rounded-lg text-xs">
+          <button type="button" onClick={() => setMode('qty')} className={`px-3 py-1 rounded-md cursor-pointer ${mode === 'qty' ? 'bg-[#21190B] text-white dark:bg-[#9A6B0A]' : 'text-[#6B5F4B]'}`}>Quantities</button>
+          <button type="button" onClick={() => setMode('value')} className={`px-3 py-1 rounded-md cursor-pointer ${mode === 'value' ? 'bg-[#21190B] text-white dark:bg-[#9A6B0A]' : 'text-[#6B5F4B]'}`}>Estimated Value</button>
         </div>
       </div>
 
       <div className="grid lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-5 bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-6 flex flex-col">
-          <h3 className="text-sm font-semibold text-[#10243A] dark:text-white">Portfolio Mix (Est. {formatMoneyCompact(totalEst)})</h3>
+        <div className="lg:col-span-5 bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl p-6 flex flex-col">
+          <h3 className="text-sm font-semibold text-[#21190B] dark:text-white">Portfolio Mix (Est. {formatMoneyCompact(totalEst)})</h3>
           <div className="h-64 mt-2">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
@@ -919,28 +919,28 @@ export function ResourcesPage({ data, user }: { data: BootstrapResponse; user: U
           </div>
         </div>
 
-        <div className="lg:col-span-7 bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-6">
+        <div className="lg:col-span-7 bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl p-6">
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="text-left text-[#66788A] border-b border-[#E2E8F0] dark:border-[#293C51]">
+                <tr className="text-left text-[#6B5F4B] border-b border-[#E6DEC9] dark:border-[#352C1D]">
                   <th className="py-2 pr-3 font-medium">Resource (API Field)</th>
                   <th className="py-2 px-3 font-medium text-right">Quantity</th>
                   <th className="py-2 px-3 font-medium text-right">Ref. Price</th>
                   <th className="py-2 pl-3 font-medium text-right">Est. Cash Value</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#293C51]">
+              <tbody className="divide-y divide-[#E6DEC9] dark:divide-[#352C1D]">
                 {rows.map(({ def, qty, price, estValue }) => (
                   <tr key={def.id}>
-                    <td className="py-2.5 pr-3 font-medium text-[#172B40] dark:text-white flex items-center gap-2">
-                      <ResourceIcon resource={def.id as ResourceKey} className="w-3.5 h-3.5 text-[#087F5B]" />
+                    <td className="py-2.5 pr-3 font-medium text-[#1C160C] dark:text-white flex items-center gap-2">
+                      <ResourceIcon resource={def.id as ResourceKey} className="w-3.5 h-3.5 text-[#9A6B0A]" />
                       <span>{def.displayName}</span>
-                      <span className="font-mono text-[10px] text-[#66788A]">{def.gameField}</span>
+                      <span className="font-mono text-[10px] text-[#6B5F4B]">{def.gameField}</span>
                     </td>
-                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#172B40] dark:text-white">{formatResourceQty(qty)} {def.unitLabel}</td>
-                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#66788A]">{formatMoney(price, false)}</td>
-                    <td className="py-2.5 pl-3 text-right font-mono font-semibold tabular-nums text-[#172B40] dark:text-white">{formatMoney(estValue, false)}</td>
+                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#1C160C] dark:text-white">{formatResourceQty(qty)} {def.unitLabel}</td>
+                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#6B5F4B]">{formatMoney(price, false)}</td>
+                    <td className="py-2.5 pl-3 text-right font-mono font-semibold tabular-nums text-[#1C160C] dark:text-white">{formatMoney(estValue, false)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -981,29 +981,29 @@ export function RequestsPage({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-display font-bold text-[#10243A] dark:text-white">Withdrawal &amp; Transfer Requests</h2>
-        <p className="text-xs text-[#66788A] dark:text-[#9AABBE] mt-0.5">Track requests submitted via website or Discord.</p>
+        <h2 className="text-2xl font-display font-bold text-[#21190B] dark:text-white">Withdrawal &amp; Transfer Requests</h2>
+        <p className="text-xs text-[#6B5F4B] dark:text-[#B0A38A] mt-0.5">Track requests submitted via website or Discord.</p>
       </div>
 
-      <div className="bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl overflow-hidden">
+      <div className="bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl overflow-hidden">
         {/* Mobile stacked cards */}
-        <div className="md:hidden divide-y divide-[#E2E8F0] dark:divide-[#293C51] p-4">
+        <div className="md:hidden divide-y divide-[#E6DEC9] dark:divide-[#352C1D] p-4">
           {requests.length === 0 ? (
-            <p className="py-6 text-center text-xs text-[#66788A]">No requests yet.</p>
+            <p className="py-6 text-center text-xs text-[#6B5F4B]">No requests yet.</p>
           ) : (
             requests.map((r) => (
               <div key={r.id} className="py-3.5 first:pt-0 last:pb-0 space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-semibold text-[#172B40] dark:text-white">{r.requestRef}</span>
+                  <span className="font-mono text-xs font-semibold text-[#1C160C] dark:text-white">{r.requestRef}</span>
                   <StatusBadge status={r.status} />
                 </div>
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-sm font-medium text-[#172B40] dark:text-white truncate">{r.recipientName}</span>
-                  <span className="font-mono text-sm font-semibold tabular-nums text-[#172B40] dark:text-white shrink-0">
+                  <span className="text-sm font-medium text-[#1C160C] dark:text-white truncate">{r.recipientName}</span>
+                  <span className="font-mono text-sm font-semibold tabular-nums text-[#1C160C] dark:text-white shrink-0">
                     {r.amounts.money ? formatMoney(r.amounts.money, false) : '$0'}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#66788A] dark:text-[#9AABBE]">
+                <p className="text-[11px] text-[#6B5F4B] dark:text-[#B0A38A]">
                   {formatDateTime(r.createdAt)} · {r.sourceChannel}
                   {summarizeResources(r.amounts) !== '—' ? ` · ${summarizeResources(r.amounts)}` : ''}
                 </p>
@@ -1024,7 +1024,7 @@ export function RequestsPage({
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr className="text-left text-[#66788A] bg-[#F5F7FB] dark:bg-[#0B1420]/60 border-b border-[#E2E8F0] dark:border-[#293C51]">
+              <tr className="text-left text-[#6B5F4B] bg-[#FAF7F0] dark:bg-[#0C0A07]/60 border-b border-[#E6DEC9] dark:border-[#352C1D]">
                 <th className="py-3 pl-5 pr-3 font-medium">Reference</th>
                 <th className="py-3 px-3 font-medium">Date</th>
                 <th className="py-3 px-3 font-medium">Recipient</th>
@@ -1035,15 +1035,15 @@ export function RequestsPage({
                 <th className="py-3 pl-3 pr-5 font-medium text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#293C51]">
+            <tbody className="divide-y divide-[#E6DEC9] dark:divide-[#352C1D]">
               {requests.map((r) => (
                 <tr key={r.id}>
-                  <td className="py-3 pl-5 pr-3 font-mono font-semibold text-[#172B40] dark:text-white">{r.requestRef}</td>
-                  <td className="py-3 px-3 text-[#66788A] whitespace-nowrap">{formatDateTime(r.createdAt)}</td>
-                  <td className="py-3 px-3 text-[#172B40] dark:text-white whitespace-nowrap">{r.recipientName}</td>
-                  <td className="py-3 px-3 text-right font-mono tabular-nums text-[#172B40] dark:text-white">{r.amounts.money ? formatMoney(r.amounts.money, false) : '—'}</td>
-                  <td className="py-3 px-3 text-[#66788A] whitespace-nowrap">{summarizeResources(r.amounts)}</td>
-                  <td className="py-3 px-3 capitalize text-[#66788A]">{r.sourceChannel}</td>
+                  <td className="py-3 pl-5 pr-3 font-mono font-semibold text-[#1C160C] dark:text-white">{r.requestRef}</td>
+                  <td className="py-3 px-3 text-[#6B5F4B] whitespace-nowrap">{formatDateTime(r.createdAt)}</td>
+                  <td className="py-3 px-3 text-[#1C160C] dark:text-white whitespace-nowrap">{r.recipientName}</td>
+                  <td className="py-3 px-3 text-right font-mono tabular-nums text-[#1C160C] dark:text-white">{r.amounts.money ? formatMoney(r.amounts.money, false) : '—'}</td>
+                  <td className="py-3 px-3 text-[#6B5F4B] whitespace-nowrap">{summarizeResources(r.amounts)}</td>
+                  <td className="py-3 px-3 capitalize text-[#6B5F4B]">{r.sourceChannel}</td>
                   <td className="py-3 px-3"><StatusBadge status={r.status} /></td>
                   <td className="py-3 pl-3 pr-5 text-right">
                     {(r.status === 'pending_approval' || r.status === 'approved') && (
@@ -1055,7 +1055,7 @@ export function RequestsPage({
                         Cancel
                       </button>
                     )}
-                    {r.gameRecordRef && <span className="font-mono text-[#66788A]">{r.gameRecordRef}</span>}
+                    {r.gameRecordRef && <span className="font-mono text-[#6B5F4B]">{r.gameRecordRef}</span>}
                   </td>
                 </tr>
               ))}

@@ -272,24 +272,24 @@ export function AdminAnalyticsSection({ data }: { data: BootstrapResponse }) {
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h3 className="text-base font-display font-bold text-[#10243A] dark:text-white">
+          <h3 className="text-base font-display font-bold text-[#21190B] dark:text-white">
             Alliance Spending &amp; Flow Analytics
           </h3>
-          <p className="text-xs text-[#66788A] dark:text-[#9AABBE]">
+          <p className="text-xs text-[#6B5F4B] dark:text-[#B0A38A]">
             How much was spent, on what, to whom — with member deposits and non-withdrawable taxes strictly separated.
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <div className="inline-flex p-1 rounded-lg bg-[#F5F7FB] dark:bg-[#0B1420] border border-[#E2E8F0] dark:border-[#293C51] text-[11px]">
+          <div className="inline-flex p-1 rounded-lg bg-[#FAF7F0] dark:bg-[#0C0A07] border border-[#E6DEC9] dark:border-[#352C1D] text-[11px]">
             {(['7d', '30d', '90d', 'all'] as const).map((r) => (
               <button
                 key={r}
                 type="button"
                 onClick={() => setRange(r)}
-                className={`px-2.5 py-1 rounded-md font-medium uppercase cursor-pointer ${
+                className={`px-2.5 py-1 rounded-md font-medium uppercase cursor-pointer transition-colors ${
                   range === r
-                    ? 'bg-[#10243A] text-white dark:bg-[#087F5B]'
-                    : 'text-[#66788A] hover:text-[#172B40] dark:hover:text-white'
+                    ? 'bg-[#9A6B0A] text-white dark:bg-[#D4A017] dark:text-[#161005]'
+                    : 'text-[#6B5F4B] hover:text-[#1C160C] dark:hover:text-[#F5EFE1]'
                 }`}
               >
                 {r === 'all' ? 'All' : r}
@@ -300,7 +300,7 @@ export function AdminAnalyticsSection({ data }: { data: BootstrapResponse }) {
             type="button"
             onClick={handleExportCsv}
             disabled={filteredTableRows.length === 0}
-            className="min-h-[34px] px-3 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-white dark:bg-[#132235] text-xs font-medium text-[#172B40] dark:text-white inline-flex items-center gap-1.5 disabled:opacity-40 cursor-pointer"
+            className="min-h-[34px] px-3 py-1.5 rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-white dark:bg-[#15120C] text-xs font-medium text-[#1C160C] dark:text-white inline-flex items-center gap-1.5 disabled:opacity-40 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>CSV</span>
@@ -310,43 +310,43 @@ export function AdminAnalyticsSection({ data }: { data: BootstrapResponse }) {
 
       {/* Period Summary KPIs */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="rounded-xl bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] p-4">
-          <p className="text-[11px] text-[#66788A] dark:text-[#9AABBE]">Total Outgoing Cash</p>
+        <div className="rounded-xl bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] p-4">
+          <p className="text-[11px] text-[#6B5F4B] dark:text-[#B0A38A]">Total Outgoing Cash</p>
           <p className="mt-1 font-mono text-lg font-bold tabular-nums text-amber-600 dark:text-amber-400">
             {formatMoney(summary.spentCash, false)}
           </p>
-          <p className="mt-0.5 text-[11px] text-[#66788A]">{outgoingTxs.length} payouts</p>
+          <p className="mt-0.5 text-[11px] text-[#6B5F4B]">{outgoingTxs.length} payouts</p>
         </div>
-        <div className="rounded-xl bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] p-4">
-          <p className="text-[11px] text-[#66788A] dark:text-[#9AABBE]">Est. Total Value Spent</p>
-          <p className="mt-1 font-mono text-lg font-bold tabular-nums text-[#10243A] dark:text-white">
+        <div className="rounded-xl bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] p-4">
+          <p className="text-[11px] text-[#6B5F4B] dark:text-[#B0A38A]">Est. Total Value Spent</p>
+          <p className="mt-1 font-mono text-lg font-bold tabular-nums text-[#21190B] dark:text-white">
             {formatMoney(summary.spentEstTotal, false)}
           </p>
-          <p className="mt-0.5 text-[11px] text-[#66788A]">Cash + priced resources</p>
+          <p className="mt-0.5 text-[11px] text-[#6B5F4B]">Cash + priced resources</p>
         </div>
-        <div className="rounded-xl bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] p-4">
-          <p className="text-[11px] text-[#66788A] dark:text-[#9AABBE]">Member Deposits (Withdrawable)</p>
-          <p className="mt-1 font-mono text-lg font-bold tabular-nums text-[#087F5B] dark:text-emerald-400">
+        <div className="rounded-xl bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] p-4">
+          <p className="text-[11px] text-[#6B5F4B] dark:text-[#B0A38A]">Member Deposits (Withdrawable)</p>
+          <p className="mt-1 font-mono text-lg font-bold tabular-nums text-[#15803D] dark:text-emerald-400">
             {formatMoney(summary.depositEstTotal, false)}
           </p>
-          <p className="mt-0.5 text-[11px] text-[#66788A]">{formatMoney(summary.depositCash, false)} cash · {depositTxs.length} tx</p>
+          <p className="mt-0.5 text-[11px] text-[#6B5F4B]">{formatMoney(summary.depositCash, false)} cash · {depositTxs.length} tx</p>
         </div>
-        <div className="rounded-xl bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] p-4">
-          <p className="text-[11px] text-[#66788A] dark:text-[#9AABBE]">Taxes Collected (Non-Withdrawable)</p>
+        <div className="rounded-xl bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] p-4">
+          <p className="text-[11px] text-[#6B5F4B] dark:text-[#B0A38A]">Taxes Collected (Non-Withdrawable)</p>
           <p className="mt-1 font-mono text-lg font-bold tabular-nums text-sky-600 dark:text-sky-400">
             {formatMoney(summary.taxEstTotal, false)}
           </p>
-          <p className="mt-0.5 text-[11px] text-[#66788A]">{formatMoney(summary.taxCash, false)} cash · {inRangeTaxes.length} records</p>
+          <p className="mt-0.5 text-[11px] text-[#6B5F4B]">{formatMoney(summary.taxCash, false)} cash · {inRangeTaxes.length} records</p>
         </div>
       </div>
 
       {/* Charts Row 1 */}
       <div className="grid lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] p-5">
-          <h4 className="text-sm font-semibold text-[#10243A] dark:text-white mb-1">Spending Over Time</h4>
-          <p className="text-[11px] text-[#66788A] dark:text-[#9AABBE] mb-4">Estimated total value sent out per day</p>
+        <div className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] p-5">
+          <h4 className="text-sm font-semibold text-[#21190B] dark:text-white mb-1">Spending Over Time</h4>
+          <p className="text-[11px] text-[#6B5F4B] dark:text-[#B0A38A] mb-4">Estimated total value sent out per day</p>
           {timelineData.length === 0 ? (
-            <div className="h-56 flex items-center justify-center rounded-xl bg-[#F5F7FB] dark:bg-[#0B1420]/50 text-xs text-[#66788A]">
+            <div className="h-56 flex items-center justify-center rounded-xl bg-[#FAF7F0] dark:bg-[#0C0A07]/50 text-xs text-[#6B5F4B]">
               No outgoing payouts recorded in this timeframe yet.
             </div>
           ) : (
@@ -355,40 +355,40 @@ export function AdminAnalyticsSection({ data }: { data: BootstrapResponse }) {
                 <AreaChart data={timelineData} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
                   <defs>
                     <linearGradient id="spendGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#F59E0B" stopOpacity={0.35} />
-                      <stop offset="95%" stopColor="#F59E0B" stopOpacity={0.02} />
+                      <stop offset="5%" stopColor="#D4A017" stopOpacity={0.42} />
+                      <stop offset="95%" stopColor="#D4A017" stopOpacity={0.02} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#293C51" opacity={0.25} />
-                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#9AABBE' }} axisLine={false} tickLine={false} />
-                  <YAxis width={58} tick={{ fontSize: 11, fill: '#9AABBE' }} axisLine={false} tickLine={false} tickFormatter={(v) => formatMoneyCompact(Number(v))} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#5A4A2E" opacity={0.28} />
+                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#B0A38A' }} axisLine={false} tickLine={false} />
+                  <YAxis width={58} tick={{ fontSize: 11, fill: '#B0A38A' }} axisLine={false} tickLine={false} tickFormatter={(v) => formatMoneyCompact(Number(v))} />
                   <Tooltip
                     formatter={(v: unknown) => [formatMoney(Number(v), false), 'Spent (Est.)']}
-                    contentStyle={{ backgroundColor: '#132235', borderColor: '#293C51', borderRadius: 10, fontSize: 12, color: '#fff' }}
+                    contentStyle={{ backgroundColor: '#15120C', borderColor: '#352C1D', borderRadius: 10, fontSize: 12, color: '#F5EFE1' }}
                   />
-                  <Area type="monotone" dataKey="spent" stroke="#F59E0B" strokeWidth={2} fill="url(#spendGrad)" />
+                  <Area type="monotone" dataKey="spent" stroke="#D4A017" strokeWidth={2.25} fill="url(#spendGrad)" />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
           )}
         </div>
 
-        <div className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] p-5">
-          <h4 className="text-sm font-semibold text-[#10243A] dark:text-white mb-1">Spent On What (By Category)</h4>
-          <p className="text-[11px] text-[#66788A] dark:text-[#9AABBE] mb-4">Withdrawals, grants, loans, refunds &amp; transfers</p>
+        <div className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] p-5">
+          <h4 className="text-sm font-semibold text-[#21190B] dark:text-white mb-1">Spent On What (By Category)</h4>
+          <p className="text-[11px] text-[#6B5F4B] dark:text-[#B0A38A] mb-4">Withdrawals, grants, loans, refunds &amp; transfers</p>
           {byCategoryData.length === 0 ? (
-            <div className="h-56 flex items-center justify-center rounded-xl bg-[#F5F7FB] dark:bg-[#0B1420]/50 text-xs text-[#66788A]">
+            <div className="h-56 flex items-center justify-center rounded-xl bg-[#FAF7F0] dark:bg-[#0C0A07]/50 text-xs text-[#6B5F4B]">
               No category spending yet.
             </div>
           ) : (
             <div className="h-56">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={byCategoryData} layout="vertical" margin={{ top: 4, right: 16, left: 8, bottom: 0 }}>
-                  <XAxis type="number" tick={{ fontSize: 11, fill: '#9AABBE' }} axisLine={false} tickLine={false} tickFormatter={(v) => formatMoneyCompact(Number(v))} />
-                  <YAxis type="category" dataKey="label" width={104} tick={{ fontSize: 11, fill: '#9AABBE' }} axisLine={false} tickLine={false} />
+                  <XAxis type="number" tick={{ fontSize: 11, fill: '#B0A38A' }} axisLine={false} tickLine={false} tickFormatter={(v) => formatMoneyCompact(Number(v))} />
+                  <YAxis type="category" dataKey="label" width={104} tick={{ fontSize: 11, fill: '#B0A38A' }} axisLine={false} tickLine={false} />
                   <Tooltip
                     formatter={(v: unknown) => [formatMoney(Number(v), false), 'Est. Value']}
-                    contentStyle={{ backgroundColor: '#132235', borderColor: '#293C51', borderRadius: 10, fontSize: 12, color: '#fff' }}
+                    contentStyle={{ backgroundColor: '#15120C', borderColor: '#352C1D', borderRadius: 10, fontSize: 12, color: '#fff' }}
                   />
                   <Bar dataKey="value" radius={[0, 6, 6, 0]}>
                     {byCategoryData.map((entry) => (
@@ -404,30 +404,30 @@ export function AdminAnalyticsSection({ data }: { data: BootstrapResponse }) {
 
       {/* Charts Row 2: Deposits vs Taxes + Top Recipients */}
       <div className="grid lg:grid-cols-12 gap-4">
-        <div className="lg:col-span-6 rounded-2xl bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] p-5">
-          <h4 className="text-sm font-semibold text-[#10243A] dark:text-white mb-1">
+        <div className="lg:col-span-6 rounded-2xl bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] p-5">
+          <h4 className="text-sm font-semibold text-[#21190B] dark:text-white mb-1">
             Deposits vs. Taxes Collected (Kept Separate)
           </h4>
-          <p className="text-[11px] text-[#66788A] dark:text-[#9AABBE] mb-4">
+          <p className="text-[11px] text-[#6B5F4B] dark:text-[#B0A38A] mb-4">
             Green = withdrawable member deposits · Blue = non-withdrawable alliance taxes
           </p>
           {timelineData.length === 0 ? (
-            <div className="h-56 flex items-center justify-center rounded-xl bg-[#F5F7FB] dark:bg-[#0B1420]/50 text-xs text-[#66788A]">
+            <div className="h-56 flex items-center justify-center rounded-xl bg-[#FAF7F0] dark:bg-[#0C0A07]/50 text-xs text-[#6B5F4B]">
               No deposit or tax records synced in this timeframe.
             </div>
           ) : (
             <div className="h-56">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={timelineData} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#293C51" opacity={0.25} />
-                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#9AABBE' }} axisLine={false} tickLine={false} />
-                  <YAxis width={58} tick={{ fontSize: 11, fill: '#9AABBE' }} axisLine={false} tickLine={false} tickFormatter={(v) => formatMoneyCompact(Number(v))} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#352C1D" opacity={0.25} />
+                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#B0A38A' }} axisLine={false} tickLine={false} />
+                  <YAxis width={58} tick={{ fontSize: 11, fill: '#B0A38A' }} axisLine={false} tickLine={false} tickFormatter={(v) => formatMoneyCompact(Number(v))} />
                   <Tooltip
                     formatter={(v: unknown, name: unknown) => [
                       formatMoney(Number(v), false),
                       name === 'deposits' ? 'Member Deposits (Withdrawable)' : 'Taxes (Non-Withdrawable)',
                     ]}
-                    contentStyle={{ backgroundColor: '#132235', borderColor: '#293C51', borderRadius: 10, fontSize: 12, color: '#fff' }}
+                    contentStyle={{ backgroundColor: '#15120C', borderColor: '#352C1D', borderRadius: 10, fontSize: 12, color: '#fff' }}
                   />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
                   <Bar dataKey="deposits" name="Deposits" fill="#10B981" radius={[4, 4, 0, 0]} />
@@ -438,11 +438,11 @@ export function AdminAnalyticsSection({ data }: { data: BootstrapResponse }) {
           )}
         </div>
 
-        <div className="lg:col-span-6 rounded-2xl bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] p-5">
-          <h4 className="text-sm font-semibold text-[#10243A] dark:text-white mb-1">Top Recipients (To Whom)</h4>
-          <p className="text-[11px] text-[#66788A] dark:text-[#9AABBE] mb-4">Highest total outgoing value by nation or alliance</p>
+        <div className="lg:col-span-6 rounded-2xl bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] p-5">
+          <h4 className="text-sm font-semibold text-[#21190B] dark:text-white mb-1">Top Recipients (To Whom)</h4>
+          <p className="text-[11px] text-[#6B5F4B] dark:text-[#B0A38A] mb-4">Highest total outgoing value by nation or alliance</p>
           {topRecipients.length === 0 ? (
-            <div className="h-56 flex items-center justify-center rounded-xl bg-[#F5F7FB] dark:bg-[#0B1420]/50 text-xs text-[#66788A]">
+            <div className="h-56 flex items-center justify-center rounded-xl bg-[#FAF7F0] dark:bg-[#0C0A07]/50 text-xs text-[#6B5F4B]">
               No recipients recorded yet.
             </div>
           ) : (
@@ -453,20 +453,20 @@ export function AdminAnalyticsSection({ data }: { data: BootstrapResponse }) {
                 return (
                   <div key={r.key} className="space-y-1 text-xs">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="truncate text-[#172B40] dark:text-white font-medium">
+                      <span className="truncate text-[#1C160C] dark:text-white font-medium">
                         {idx + 1}. {r.name}{' '}
-                        <span className="font-mono text-[10px] text-[#66788A]">
+                        <span className="font-mono text-[10px] text-[#6B5F4B]">
                           #{r.gameId ?? '—'}
                         </span>
                       </span>
-                      <span className="font-mono font-semibold tabular-nums text-[#10243A] dark:text-white shrink-0">
+                      <span className="font-mono font-semibold tabular-nums text-[#21190B] dark:text-white shrink-0">
                         {formatMoney(r.totalEst, false)}
                       </span>
                     </div>
-                    <div className="h-1.5 w-full rounded-full bg-[#F5F7FB] dark:bg-[#0B1420] overflow-hidden">
-                      <div className="h-full rounded-full bg-[#087F5B]" style={{ width: `${pct}%` }} />
+                    <div className="h-1.5 w-full rounded-full bg-[#FAF7F0] dark:bg-[#0C0A07] overflow-hidden">
+                      <div className="h-full rounded-full bg-gradient-to-r from-[#9A6B0A] to-[#E5BE4E]" style={{ width: `${pct}%` }} />
                     </div>
-                    <p className="text-[10px] text-[#66788A] dark:text-[#9AABBE]">
+                    <p className="text-[10px] text-[#6B5F4B] dark:text-[#B0A38A]">
                       {r.count} payout{r.count === 1 ? '' : 's'} · {r.categoriesLabel} · Cash {formatMoney(r.cash, false)}
                     </p>
                   </div>
@@ -478,13 +478,13 @@ export function AdminAnalyticsSection({ data }: { data: BootstrapResponse }) {
       </div>
 
       {/* Full Outgoing Data Table */}
-      <div className="rounded-2xl bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] p-4 sm:p-5 space-y-4">
+      <div className="rounded-2xl bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] p-4 sm:p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h4 className="text-sm font-semibold text-[#10243A] dark:text-white">
+            <h4 className="text-sm font-semibold text-[#21190B] dark:text-white">
               All Spending Data ({filteredTableRows.length})
             </h4>
-            <p className="text-[11px] text-[#66788A] dark:text-[#9AABBE]">
+            <p className="text-[11px] text-[#6B5F4B] dark:text-[#B0A38A]">
               Every recorded outgoing transaction with recipient, purpose, cash, resources, and Locutus bank note.
             </p>
           </div>
@@ -493,7 +493,7 @@ export function AdminAnalyticsSection({ data }: { data: BootstrapResponse }) {
               aria-label="Filter spending category"
               value={catFilter}
               onChange={(e) => setCatFilter(e.target.value)}
-              className="min-h-[38px] px-3 py-1.5 text-xs rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white"
+              className="min-h-[38px] px-3 py-1.5 text-xs rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white"
             >
               <option value="all">All Categories</option>
               {Object.entries(CATEGORY_LABELS).map(([k, label]) => (
@@ -501,27 +501,27 @@ export function AdminAnalyticsSection({ data }: { data: BootstrapResponse }) {
               ))}
             </select>
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-[#66788A] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-[#6B5F4B] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search recipient, ref, note..."
-                className="w-full sm:w-52 min-h-[38px] pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white"
+                className="w-full sm:w-52 min-h-[38px] pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white"
               />
             </div>
           </div>
         </div>
 
         {filteredTableRows.length === 0 ? (
-          <div className="py-8 text-center text-xs text-[#66788A] bg-[#F5F7FB] dark:bg-[#0B1420]/50 rounded-xl">
+          <div className="py-8 text-center text-xs text-[#6B5F4B] bg-[#FAF7F0] dark:bg-[#0C0A07]/50 rounded-xl">
             No outgoing transactions match this filter.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="text-left text-[#66788A] border-b border-[#E2E8F0] dark:border-[#293C51]">
+                <tr className="text-left text-[#6B5F4B] border-b border-[#E6DEC9] dark:border-[#352C1D]">
                   <th className="py-2 pr-3 font-medium">Ref</th>
                   <th className="py-2 px-3 font-medium">Date</th>
                   <th className="py-2 px-3 font-medium">Category</th>
@@ -533,27 +533,27 @@ export function AdminAnalyticsSection({ data }: { data: BootstrapResponse }) {
                   <th className="py-2 pl-3 font-medium">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#293C51]">
+              <tbody className="divide-y divide-[#E6DEC9] dark:divide-[#352C1D]">
                 {filteredTableRows.slice(0, 100).map((tx) => (
                   <tr key={tx.id}>
-                    <td className="py-2.5 pr-3 font-mono text-[#66788A] whitespace-nowrap">{tx.transactionRef}</td>
-                    <td className="py-2.5 px-3 text-[#66788A] whitespace-nowrap">{formatDateTime(tx.gameTimestamp)}</td>
-                    <td className="py-2.5 px-3 whitespace-nowrap text-[#172B40] dark:text-white font-medium">
+                    <td className="py-2.5 pr-3 font-mono text-[#6B5F4B] whitespace-nowrap">{tx.transactionRef}</td>
+                    <td className="py-2.5 px-3 text-[#6B5F4B] whitespace-nowrap">{formatDateTime(tx.gameTimestamp)}</td>
+                    <td className="py-2.5 px-3 whitespace-nowrap text-[#1C160C] dark:text-white font-medium">
                       {CATEGORY_LABELS[tx.category] ?? tx.category}
                     </td>
-                    <td className="py-2.5 px-3 whitespace-nowrap text-[#172B40] dark:text-white">
-                      {tx.receiverName} <span className="font-mono text-[10px] text-[#66788A]">#{tx.receiverGameId ?? '—'}</span>
+                    <td className="py-2.5 px-3 whitespace-nowrap text-[#1C160C] dark:text-white">
+                      {tx.receiverName} <span className="font-mono text-[10px] text-[#6B5F4B]">#{tx.receiverGameId ?? '—'}</span>
                     </td>
                     <td className="py-2.5 px-3 text-right font-mono tabular-nums text-amber-600 dark:text-amber-400 whitespace-nowrap">
                       {tx.amounts.money ? formatMoney(tx.amounts.money, false) : '—'}
                     </td>
-                    <td className="py-2.5 px-3 text-[#66788A] dark:text-[#9AABBE] whitespace-nowrap">
+                    <td className="py-2.5 px-3 text-[#6B5F4B] dark:text-[#B0A38A] whitespace-nowrap">
                       {summarizeResources(tx.amounts)}
                     </td>
-                    <td className="py-2.5 px-3 text-right font-mono font-semibold tabular-nums text-[#10243A] dark:text-white whitespace-nowrap">
+                    <td className="py-2.5 px-3 text-right font-mono font-semibold tabular-nums text-[#21190B] dark:text-white whitespace-nowrap">
                       {formatMoney(calculateEstimatedValue(tx.amounts, prices), false)}
                     </td>
-                    <td className="py-2.5 px-3 text-[#66788A] dark:text-[#9AABBE] max-w-[220px] truncate" title={tx.originalGameNote}>
+                    <td className="py-2.5 px-3 text-[#6B5F4B] dark:text-[#B0A38A] max-w-[220px] truncate" title={tx.originalGameNote}>
                       {tx.originalGameNote || '—'}
                     </td>
                     <td className="py-2.5 pl-3"><StatusBadge status={tx.status} /></td>

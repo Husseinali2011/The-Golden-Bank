@@ -51,7 +51,7 @@ import {
 } from './components/pages/AdminPages';
 
 const PAGE_TITLES: Record<PageKey, string> = {
-  landing: 'Orbis Bank',
+  landing: 'The Golden Bank',
   overview: 'Overview',
   my_accounts: 'My Accounts',
   transactions: 'Transactions',
@@ -331,10 +331,10 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white">
-        <div className="text-center space-y-2">
-          <div className="w-9 h-9 border-2 border-[#087F5B] border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-xs text-[#66788A]">Loading Orbis Bank...</p>
+      <div className="min-h-screen flex items-center justify-center bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white">
+        <div className="text-center space-y-3">
+          <div className="w-10 h-10 border-2 border-[#D4A017] border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="text-xs font-medium text-[#6B5F4B] dark:text-[#B0A38A]">Loading The Golden Bank...</p>
         </div>
       </div>
     );
@@ -358,7 +358,7 @@ export default function App() {
           onClose={() => setAuthModalOpen(false)}
           onAuthenticated={handleAuthenticated}
           notify={notify}
-          bankName={authStatus?.bankName || 'Orbis Bank'}
+          bankName={authStatus?.bankName || 'The Golden Bank'}
           serverApiKeyConfigured={Boolean(authStatus?.serverApiKeyConfigured)}
         />
         {/* Toasts */}
@@ -366,20 +366,20 @@ export default function App() {
           {toasts.map((t) => (
             <div
               key={t.id}
-              className="toast-enter pointer-events-auto bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-xl shadow-xl p-3.5 flex items-start gap-2.5 text-xs"
+              className="toast-enter pointer-events-auto bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-xl shadow-xl p-3.5 flex items-start gap-2.5 text-xs"
             >
               {t.type === 'success' && <CheckCircle2 className="w-4 h-4 text-[#16805D] dark:text-emerald-400 shrink-0 mt-0.5" />}
               {t.type === 'error' && <XCircle className="w-4 h-4 text-[#C43E4B] dark:text-rose-400 shrink-0 mt-0.5" />}
               {t.type === 'info' && <Info className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5" />}
               <div className="flex-1 min-w-0">
-                <p className="font-semibold text-[#172B40] dark:text-white">{t.title}</p>
-                {t.description && <p className="text-[#66788A] dark:text-[#9AABBE] mt-0.5">{t.description}</p>}
+                <p className="font-semibold text-[#1C160C] dark:text-white">{t.title}</p>
+                {t.description && <p className="text-[#6B5F4B] dark:text-[#B0A38A] mt-0.5">{t.description}</p>}
               </div>
               <button
                 type="button"
                 onClick={() => setToasts((prev) => prev.filter((x) => x.id !== t.id))}
                 aria-label="Dismiss notification"
-                className="text-[#66788A] hover:text-[#172B40] dark:hover:text-white cursor-pointer"
+                className="text-[#6B5F4B] hover:text-[#1C160C] dark:hover:text-white cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -501,7 +501,7 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen flex bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-[#E8EFF7] transition-colors duration-200">
+      <div className="min-h-screen flex bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-[#F5EFE1] transition-colors duration-200">
         <Sidebar
           store={data.store}
           user={activeUser}
@@ -598,20 +598,20 @@ export default function App() {
           {toasts.map((t) => (
             <div
               key={t.id}
-              className="toast-enter pointer-events-auto bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-xl shadow-xl p-3.5 flex items-start gap-2.5 text-xs"
+              className="toast-enter pointer-events-auto bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-xl shadow-xl p-3.5 flex items-start gap-2.5 text-xs"
             >
               {t.type === 'success' && <CheckCircle2 className="w-4 h-4 text-[#16805D] dark:text-emerald-400 shrink-0 mt-0.5" />}
               {t.type === 'error' && <XCircle className="w-4 h-4 text-[#C43E4B] dark:text-rose-400 shrink-0 mt-0.5" />}
               {t.type === 'info' && <Info className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5" />}
               <div className="flex-1 min-w-0">
-                <p className="font-semibold text-[#172B40] dark:text-white">{t.title}</p>
-                {t.description && <p className="text-[#66788A] dark:text-[#9AABBE] mt-0.5">{t.description}</p>}
+                <p className="font-semibold text-[#1C160C] dark:text-white">{t.title}</p>
+                {t.description && <p className="text-[#6B5F4B] dark:text-[#B0A38A] mt-0.5">{t.description}</p>}
               </div>
               <button
                 type="button"
                 onClick={() => setToasts((prev) => prev.filter((x) => x.id !== t.id))}
                 aria-label="Dismiss notification"
-                className="text-[#66788A] hover:text-[#172B40] dark:hover:text-white cursor-pointer"
+                className="text-[#6B5F4B] hover:text-[#1C160C] dark:hover:text-white cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>

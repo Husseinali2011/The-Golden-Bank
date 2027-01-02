@@ -1,4 +1,4 @@
-# Orbis Bank — Politics & War Alliance Banking
+# The Golden Bank — Politics & War Alliance Banking
 
 Full-stack alliance banking platform for Politics & War featuring a shared banking engine, 3-side role architecture (Main Alliance, Offshore Holder, Members), automatic transaction hashtags, strict tax/deposit separation, auto-approved withdrawals within leader-configured limits, Locutus-compatible bank notes, admin spending analytics, queued syncing after banking actions, and a 5-minute periodic sync.
 
@@ -28,6 +28,8 @@ npm run dev
 App runs on `http://localhost:3000`.
 
 ## GitHub & Production Hosting
+
+> **Why GitHub Pages shows a blank page:** This is a full-stack app with a Node.js/Express backend (`server.ts`) that handles Politics & War API calls, login sessions, encrypted API keys, and 5-minute auto-sync. GitHub Pages only serves static files—it does not run `npm run build` or `server.ts`. Host this GitHub repository on a Node.js host (**Render** using the included `render.yaml`, **Railway**, **Fly.io**, or **AI Studio Publish**) instead of GitHub Pages.
 
 1. Push this repository to GitHub (`.env*` and `data/` are excluded via `.gitignore`).
 2. Deploy the Express app to a Node host (Render, Railway, Fly.io, Cloud Run, VPS, etc.). GitHub Pages only serves static files and cannot handle the app's `/api/*` requests; using it without a separately hosted backend causes API errors such as HTTP 405.

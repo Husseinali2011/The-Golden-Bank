@@ -100,10 +100,10 @@ export function OverviewPage({
           <div className="flex items-center gap-3 min-w-0">
             {nation && <NationFlag code={nation.flagCode} size="lg" />}
             <div className="min-w-0">
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-display font-bold tracking-tight text-[#10243A] dark:text-white truncate">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-display font-bold tracking-tight text-[#21190B] dark:text-white truncate">
                 {nation ? `${nation.name}` : user.displayName}
               </h2>
-              <p className="text-xs sm:text-sm text-[#66788A] dark:text-[#9AABBE]">
+              <p className="text-xs sm:text-sm text-[#6B5F4B] dark:text-[#B0A38A]">
                 {nation ? `Member Banking Profile · #${nation.gameNationId}` : 'Verified Member Account'}
               </p>
             </div>
@@ -113,7 +113,7 @@ export function OverviewPage({
             <button
               type="button"
               onClick={() => onNavigate('transfers')}
-              className="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#087F5B] hover:bg-[#06694b] rounded-lg cursor-pointer"
+              className="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#9A6B0A] hover:bg-[#7E5606] rounded-lg cursor-pointer"
             >
               <ArrowUpRight className="w-3.5 h-3.5" />
               <span>Withdraw</span>
@@ -121,7 +121,7 @@ export function OverviewPage({
             <button
               type="button"
               onClick={() => onNavigate('deposits')}
-              className="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-medium text-[#172B40] dark:text-[#E8EFF7] bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-lg cursor-pointer"
+              className="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-medium text-[#1C160C] dark:text-[#F5EFE1] bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-lg cursor-pointer"
             >
               <ArrowDownLeft className="w-3.5 h-3.5" />
               <span>Deposit Link</span>
@@ -130,16 +130,16 @@ export function OverviewPage({
               <button
                 type="button"
                 onClick={onOpenGuide}
-                className="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#172B40] dark:text-[#E8EFF7] bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-lg cursor-pointer"
+                className="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#1C160C] dark:text-[#F5EFE1] bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-lg cursor-pointer"
               >
-                <Compass className="w-3.5 h-3.5 text-[#087F5B]" />
+                <Compass className="w-3.5 h-3.5 text-[#9A6B0A]" />
                 <span>Guide</span>
               </button>
             )}
             <button
               type="button"
               onClick={() => onNavigate('support')}
-              className="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#172B40] dark:text-[#E8EFF7] bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-lg cursor-pointer"
+              className="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#1C160C] dark:text-[#F5EFE1] bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-lg cursor-pointer"
             >
               <LifeBuoy className="w-3.5 h-3.5" />
               <span>Support</span>
@@ -185,19 +185,19 @@ export function OverviewPage({
           <StatCard label="Personal API Key" value={user.hasPersonalApiKey ? 'Connected' : 'Optional'} subtext="Manage in Profile" />
         </div>
 
-        <section className="bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-4 sm:p-6">
+        <section className="bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl p-4 sm:p-6">
           <div className="flex items-center justify-between gap-2 mb-4">
-            <h3 className="text-base font-display font-semibold text-[#10243A] dark:text-white">Your Recent Activity</h3>
-            <button type="button" onClick={() => onNavigate('transactions')} className="text-xs font-medium text-[#087F5B] hover:underline cursor-pointer">
+            <h3 className="text-base font-display font-semibold text-[#21190B] dark:text-white">Your Recent Activity</h3>
+            <button type="button" onClick={() => onNavigate('transactions')} className="text-xs font-medium text-[#9A6B0A] hover:underline cursor-pointer">
               View All
             </button>
           </div>
           {store.transactions.length === 0 ? (
-            <p className="text-xs text-[#66788A] py-8 text-center">No deposits, withdrawals, or tax records recorded for your nation yet.</p>
+            <p className="text-xs text-[#6B5F4B] py-8 text-center">No deposits, withdrawals, or tax records recorded for your nation yet.</p>
           ) : (
             <>
               {/* Mobile list */}
-              <div className="md:hidden divide-y divide-[#E2E8F0] dark:divide-[#293C51]">
+              <div className="md:hidden divide-y divide-[#E6DEC9] dark:divide-[#352C1D]">
                 {store.transactions.slice(0, 8).map((tx) => (
                   <button
                     key={tx.id}
@@ -206,11 +206,11 @@ export function OverviewPage({
                     className="w-full py-3 first:pt-0 last:pb-0 text-left flex items-start justify-between gap-3 cursor-pointer"
                   >
                     <div className="min-w-0">
-                      <p className="text-sm font-medium capitalize text-[#172B40] dark:text-white">{tx.category.replace('_', ' ')}</p>
-                      <p className="text-[11px] text-[#66788A] mt-0.5">{formatDateTime(tx.gameTimestamp)}</p>
+                      <p className="text-sm font-medium capitalize text-[#1C160C] dark:text-white">{tx.category.replace('_', ' ')}</p>
+                      <p className="text-[11px] text-[#6B5F4B] mt-0.5">{formatDateTime(tx.gameTimestamp)}</p>
                     </div>
                     <div className="text-right shrink-0">
-                      <p className="font-mono text-sm font-semibold tabular-nums text-[#172B40] dark:text-white">
+                      <p className="font-mono text-sm font-semibold tabular-nums text-[#1C160C] dark:text-white">
                         {tx.amounts.money ? formatMoney(tx.amounts.money, false) : 'Res'}
                       </p>
                       <StatusBadge status={tx.status} />
@@ -222,7 +222,7 @@ export function OverviewPage({
               <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-xs">
                   <thead>
-                    <tr className="text-left text-[#66788A] border-b border-[#E2E8F0] dark:border-[#293C51]">
+                    <tr className="text-left text-[#6B5F4B] border-b border-[#E6DEC9] dark:border-[#352C1D]">
                       <th className="py-2 pr-3 font-medium">Type</th>
                       <th className="py-2 px-3 font-medium">Date</th>
                       <th className="py-2 px-3 font-medium text-right">Cash</th>
@@ -230,13 +230,13 @@ export function OverviewPage({
                       <th className="py-2 pl-3 font-medium">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#293C51]">
+                  <tbody className="divide-y divide-[#E6DEC9] dark:divide-[#352C1D]">
                     {store.transactions.slice(0, 8).map((tx) => (
-                      <tr key={tx.id} onClick={() => onSelectTransaction(tx)} className="hover:bg-[#F5F7FB] dark:hover:bg-[#1A2C41]/60 cursor-pointer">
-                        <td className="py-2.5 pr-3 font-medium text-[#172B40] dark:text-white capitalize">{tx.category.replace('_', ' ')}</td>
-                        <td className="py-2.5 px-3 text-[#66788A] whitespace-nowrap">{formatDateTime(tx.gameTimestamp)}</td>
-                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#172B40] dark:text-white">{tx.amounts.money ? formatMoney(tx.amounts.money, false) : '—'}</td>
-                        <td className="py-2.5 px-3 text-[#66788A] whitespace-nowrap">{summarizeResources(tx.amounts)}</td>
+                      <tr key={tx.id} onClick={() => onSelectTransaction(tx)} className="hover:bg-[#FAF7F0] dark:hover:bg-[#201B12]/60 cursor-pointer">
+                        <td className="py-2.5 pr-3 font-medium text-[#1C160C] dark:text-white capitalize">{tx.category.replace('_', ' ')}</td>
+                        <td className="py-2.5 px-3 text-[#6B5F4B] whitespace-nowrap">{formatDateTime(tx.gameTimestamp)}</td>
+                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#1C160C] dark:text-white">{tx.amounts.money ? formatMoney(tx.amounts.money, false) : '—'}</td>
+                        <td className="py-2.5 px-3 text-[#6B5F4B] whitespace-nowrap">{summarizeResources(tx.amounts)}</td>
                         <td className="py-2.5 pl-3"><StatusBadge status={tx.status} /></td>
                       </tr>
                     ))}
@@ -314,10 +314,10 @@ export function OverviewPage({
         <div className="flex items-center gap-3.5 min-w-0">
           {authNation && <NationFlag code={authNation.flagCode} size="lg" />}
           <div className="min-w-0">
-            <h2 className="text-2xl lg:text-3xl font-display font-bold tracking-tight text-[#10243A] dark:text-white truncate">
+            <h2 className="text-2xl lg:text-3xl font-display font-bold tracking-tight text-[#21190B] dark:text-white truncate">
               {heroTitle}
             </h2>
-            <p className="text-xs sm:text-sm text-[#66788A] dark:text-[#9AABBE] truncate">
+            <p className="text-xs sm:text-sm text-[#6B5F4B] dark:text-[#B0A38A] truncate">
               {heroSubtitle}
             </p>
           </div>
@@ -328,7 +328,7 @@ export function OverviewPage({
             type="button"
             disabled={syncing}
             onClick={onSyncNow}
-            className="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#087F5B] hover:bg-[#06694b] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+            className="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#9A6B0A] hover:bg-[#7E5606] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${syncing ? 'animate-spin' : ''}`} />
             <span>{syncing ? 'Syncing...' : 'Sync P&W'}</span>
@@ -337,9 +337,9 @@ export function OverviewPage({
             <button
               type="button"
               onClick={onOpenGuide}
-              className="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#172B40] dark:text-[#E8EFF7] bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-lg whitespace-nowrap cursor-pointer"
+              className="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#1C160C] dark:text-[#F5EFE1] bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-lg whitespace-nowrap cursor-pointer"
             >
-              <Compass className="w-3.5 h-3.5 text-[#087F5B]" />
+              <Compass className="w-3.5 h-3.5 text-[#9A6B0A]" />
               <span>Guide</span>
             </button>
           )}
@@ -347,7 +347,7 @@ export function OverviewPage({
             href={pnwBankUrl}
             target="_blank"
             rel="noreferrer"
-            className="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#172B40] dark:text-[#E8EFF7] bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-lg whitespace-nowrap"
+            className="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#1C160C] dark:text-[#F5EFE1] bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-lg whitespace-nowrap"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">P&amp;W Bank</span>
@@ -355,7 +355,7 @@ export function OverviewPage({
           <button
             type="button"
             onClick={() => onNavigate('taxes')}
-            className="hidden sm:inline-flex min-h-[38px] items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#172B40] dark:text-[#E8EFF7] bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-lg whitespace-nowrap cursor-pointer"
+            className="hidden sm:inline-flex min-h-[38px] items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#1C160C] dark:text-[#F5EFE1] bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-lg whitespace-nowrap cursor-pointer"
           >
             <Receipt className="w-3.5 h-3.5" />
             <span>Taxes</span>
@@ -368,16 +368,16 @@ export function OverviewPage({
         <button
           type="button"
           onClick={() => onNavigate('game_integration')}
-          className="stagger-1 card-interactive text-left bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] hover:border-[#087F5B] rounded-xl p-4 cursor-pointer"
+          className="stagger-1 card-interactive text-left bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] hover:border-[#9A6B0A] rounded-xl p-4 cursor-pointer"
         >
-          <p className="text-xs text-[#66788A] dark:text-[#9AABBE] flex items-center gap-1.5">
-            <Building2 className="w-3.5 h-3.5 text-[#087F5B] dark:text-emerald-400" />
+          <p className="text-xs text-[#6B5F4B] dark:text-[#B0A38A] flex items-center gap-1.5">
+            <Building2 className="w-3.5 h-3.5 text-[#9A6B0A] dark:text-[#E5BE4E]" />
             <span>1. Main Alliance (Deposits)</span>
           </p>
-          <p className="mt-1.5 text-lg font-mono font-bold text-[#10243A] dark:text-white tabular-nums truncate">
+          <p className="mt-1.5 text-lg font-mono font-bold text-[#21190B] dark:text-white tabular-nums truncate">
             {store.alliance.gameAllianceId > 0 ? `#${store.alliance.gameAllianceId}` : 'Setup API'}
           </p>
-          <p className="text-[11px] text-[#66788A] dark:text-[#9AABBE] mt-0.5 truncate">
+          <p className="text-[11px] text-[#6B5F4B] dark:text-[#B0A38A] mt-0.5 truncate">
             {hasLiveSync ? `${formatMoneyCompact(totalCash)} tracked · ${store.transactions.length} records` : 'Connect deposit & tracking API'}
           </p>
         </button>
@@ -385,18 +385,18 @@ export function OverviewPage({
         <button
           type="button"
           onClick={() => onNavigate('game_integration')}
-          className="stagger-2 card-interactive text-left bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] hover:border-sky-500 rounded-xl p-4 cursor-pointer"
+          className="stagger-2 card-interactive text-left bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] hover:border-sky-500 rounded-xl p-4 cursor-pointer"
         >
-          <p className="text-xs text-[#66788A] dark:text-[#9AABBE] flex items-center gap-1.5">
+          <p className="text-xs text-[#6B5F4B] dark:text-[#B0A38A] flex items-center gap-1.5">
             <Landmark className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
             <span>2. Offshore Holder (Vault)</span>
           </p>
-          <p className="mt-1.5 text-lg font-mono font-bold text-[#10243A] dark:text-white tabular-nums truncate">
+          <p className="mt-1.5 text-lg font-mono font-bold text-[#21190B] dark:text-white tabular-nums truncate">
             {store.offshore && store.offshore.allianceId > 0
               ? formatMoneyCompact(store.offshore.confirmedHoldings?.money ?? 0)
               : 'Not Linked'}
           </p>
-          <p className="text-[11px] text-[#66788A] dark:text-[#9AABBE] mt-0.5 truncate">
+          <p className="text-[11px] text-[#6B5F4B] dark:text-[#B0A38A] mt-0.5 truncate">
             {store.offshore && store.offshore.allianceId > 0
               ? `Ally #${store.offshore.allianceId}${store.offshore.holderNationId ? ` · Holder #${store.offshore.holderNationId}` : ''}`
               : 'Configure offshore holder ID'}
@@ -406,16 +406,16 @@ export function OverviewPage({
         <button
           type="button"
           onClick={() => onNavigate(canManageRoles || hasCapability(store, user.role, 'manage_members') ? 'members' : 'member_accounts')}
-          className="stagger-3 card-interactive text-left bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] hover:border-[#087F5B] rounded-xl p-4 cursor-pointer"
+          className="stagger-3 card-interactive text-left bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] hover:border-[#9A6B0A] rounded-xl p-4 cursor-pointer"
         >
-          <p className="text-xs text-[#66788A] dark:text-[#9AABBE] flex items-center gap-1.5">
-            {isOwner ? <ShieldCheck className="w-3.5 h-3.5 text-[#087F5B] dark:text-emerald-400" /> : <Users className="w-3.5 h-3.5 text-[#087F5B] dark:text-emerald-400" />}
+          <p className="text-xs text-[#6B5F4B] dark:text-[#B0A38A] flex items-center gap-1.5">
+            {isOwner ? <ShieldCheck className="w-3.5 h-3.5 text-[#9A6B0A] dark:text-[#E5BE4E]" /> : <Users className="w-3.5 h-3.5 text-[#9A6B0A] dark:text-[#E5BE4E]" />}
             <span>3. Members &amp; Queue</span>
           </p>
-          <p className="mt-1.5 text-lg font-mono font-bold text-[#10243A] dark:text-white tabular-nums">
+          <p className="mt-1.5 text-lg font-mono font-bold text-[#21190B] dark:text-white tabular-nums">
             {store.users.length} registered
           </p>
-          <p className="text-[11px] text-[#66788A] dark:text-[#9AABBE] mt-0.5">
+          <p className="text-[11px] text-[#6B5F4B] dark:text-[#B0A38A] mt-0.5">
             {pendingApprovals} withdrawal(s) · {openSupport} open ticket(s)
           </p>
         </button>
@@ -496,7 +496,7 @@ export function OverviewPage({
             <button
               type="button"
               onClick={() => onNavigate(canTransfer ? 'staff_transfers' : 'alliance_bank')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#10243A] bg-white hover:bg-slate-100 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#21190B] bg-white hover:bg-slate-100 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
             >
               <span>{canTransfer ? 'New Transfer' : 'View Bank'}</span>
               {canTransfer ? <ArrowUpRight className="w-3.5 h-3.5" /> : <ArrowRight className="w-3.5 h-3.5" />}
@@ -505,17 +505,17 @@ export function OverviewPage({
         </div>
 
         {/* Historical Balance Chart */}
-        <div className="lg:col-span-5 min-w-0 bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-5 sm:p-6 flex flex-col">
+        <div className="lg:col-span-5 min-w-0 bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl p-5 sm:p-6 flex flex-col">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
-              <h3 className="text-sm font-semibold text-[#172B40] dark:text-white">Balance History</h3>
-              <p className="text-xs text-[#66788A] dark:text-[#9AABBE]">Real synced snapshots</p>
+              <h3 className="text-sm font-semibold text-[#1C160C] dark:text-white">Balance History</h3>
+              <p className="text-xs text-[#6B5F4B] dark:text-[#B0A38A]">Real synced snapshots</p>
             </div>
             <select
               aria-label="Chart metric"
               value={chartMetric}
               onChange={(e) => setChartMetric(e.target.value as typeof chartMetric)}
-              className="text-xs px-2.5 py-1 rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white"
+              className="text-xs px-2.5 py-1 rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white"
             >
               <option value="money">Cash</option>
               <option value="gasoline">Gasoline</option>
@@ -535,8 +535,8 @@ export function OverviewPage({
                 onClick={() => setRange(r)}
                 className={`px-2 py-1 text-[11px] font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                   range === r
-                    ? 'bg-[#10243A] text-white dark:bg-[#087F5B]'
-                    : 'text-[#66788A] hover:bg-[#F5F7FB] dark:hover:bg-[#1A2C41]'
+                    ? 'bg-[#21190B] text-white dark:bg-[#9A6B0A]'
+                    : 'text-[#6B5F4B] hover:bg-[#FAF7F0] dark:hover:bg-[#201B12]'
                 }`}
               >
                 {r.toUpperCase()}
@@ -547,10 +547,10 @@ export function OverviewPage({
           <div className="flex-1 min-h-[170px] flex items-center justify-center">
             {chartData.length < 2 ? (
               <div className="text-center px-4 py-6">
-                <p className="text-xs font-medium text-[#172B40] dark:text-white">
+                <p className="text-xs font-medium text-[#1C160C] dark:text-white">
                   {chartData.length === 0 ? 'No snapshots recorded yet' : '1 real snapshot recorded'}
                 </p>
-                <p className="mt-1 text-[11px] text-[#66788A] dark:text-[#9AABBE]">
+                <p className="mt-1 text-[11px] text-[#6B5F4B] dark:text-[#B0A38A]">
                   Sync data across time to build a live balance trend chart.
                 </p>
               </div>
@@ -559,16 +559,16 @@ export function OverviewPage({
                 <AreaChart data={chartData} margin={{ top: 4, right: 6, left: 4, bottom: 0 }}>
                   <defs>
                     <linearGradient id="overviewGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#087F5B" stopOpacity={0.25} />
-                      <stop offset="100%" stopColor="#087F5B" stopOpacity={0} />
+                      <stop offset="0%" stopColor="#9A6B0A" stopOpacity={0.25} />
+                      <stop offset="100%" stopColor="#9A6B0A" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(102,120,138,0.15)" vertical={false} />
-                  <XAxis dataKey="label" tick={{ fontSize: 10, fill: '#66788A' }} axisLine={false} tickLine={false} minTickGap={24} />
+                  <XAxis dataKey="label" tick={{ fontSize: 10, fill: '#6B5F4B' }} axisLine={false} tickLine={false} minTickGap={24} />
                   <YAxis
                     width={62}
                     domain={['auto', 'auto']}
-                    tick={{ fontSize: 10, fill: '#66788A' }}
+                    tick={{ fontSize: 10, fill: '#6B5F4B' }}
                     axisLine={false}
                     tickLine={false}
                     tickFormatter={(v) => (chartMetric === 'money' ? formatMoneyCompact(Number(v)) : String(v))}
@@ -578,9 +578,9 @@ export function OverviewPage({
                       chartMetric === 'money' ? formatMoney(Number(v), false) : formatResourceQty(Number(v)),
                       chartMetric === 'money' ? 'Cash' : chartMetric,
                     ]}
-                    contentStyle={{ fontSize: 12, borderRadius: 8, border: '1px solid #E2E8F0' }}
+                    contentStyle={{ fontSize: 12, borderRadius: 8, border: '1px solid #E6DEC9' }}
                   />
-                  <Area type="monotone" dataKey={chartMetric} stroke="#087F5B" strokeWidth={2} fill="url(#overviewGrad)" />
+                  <Area type="monotone" dataKey={chartMetric} stroke="#9A6B0A" strokeWidth={2} fill="url(#overviewGrad)" />
                 </AreaChart>
               </ResponsiveContainer>
             )}
@@ -589,25 +589,25 @@ export function OverviewPage({
       </div>
 
       {/* Resource Overview */}
-      <section className="min-w-0 bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-5 sm:p-6">
+      <section className="min-w-0 bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
           <div>
-            <h3 className="text-base font-display font-semibold text-[#10243A] dark:text-white">
+            <h3 className="text-base font-display font-semibold text-[#21190B] dark:text-white">
               {isNationOnly ? 'Personal Resource Holdings' : 'Main Alliance Resource Holdings'}
             </h3>
-            <p className="text-xs text-[#66788A] dark:text-[#9AABBE]">
+            <p className="text-xs text-[#6B5F4B] dark:text-[#B0A38A]">
               {pricesLive
                 ? `${store.marketPrices.pricingBasis === '7d_avg' ? `${store.marketPrices.sampleCount}-day avg` : 'Avg'} P&W trade prices · Auto-updates every 5 min · Updated ${formatDateTime(store.marketPrices.updatedAt)}`
                 : 'Quantities synced every 5 min from Politics & War · Average prices load on sync'}
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <div className="flex items-center bg-[#F5F7FB] dark:bg-[#0B1420] p-1 rounded-lg border border-[#E2E8F0] dark:border-[#293C51]">
+            <div className="flex items-center bg-[#FAF7F0] dark:bg-[#0C0A07] p-1 rounded-lg border border-[#E6DEC9] dark:border-[#352C1D]">
               <button
                 type="button"
                 onClick={() => setResourceView('grid')}
                 aria-label="Grid view"
-                className={`p-1.5 rounded-md cursor-pointer ${resourceView === 'grid' ? 'bg-white dark:bg-[#1A2C41] shadow-sm text-[#10243A] dark:text-white' : 'text-[#66788A]'}`}
+                className={`p-1.5 rounded-md cursor-pointer ${resourceView === 'grid' ? 'bg-white dark:bg-[#201B12] shadow-sm text-[#21190B] dark:text-white' : 'text-[#6B5F4B]'}`}
               >
                 <Grid2X2 className="w-3.5 h-3.5" />
               </button>
@@ -615,7 +615,7 @@ export function OverviewPage({
                 type="button"
                 onClick={() => setResourceView('table')}
                 aria-label="Table view"
-                className={`p-1.5 rounded-md cursor-pointer ${resourceView === 'table' ? 'bg-white dark:bg-[#1A2C41] shadow-sm text-[#10243A] dark:text-white' : 'text-[#66788A]'}`}
+                className={`p-1.5 rounded-md cursor-pointer ${resourceView === 'table' ? 'bg-white dark:bg-[#201B12] shadow-sm text-[#21190B] dark:text-white' : 'text-[#6B5F4B]'}`}
               >
                 <List className="w-3.5 h-3.5" />
               </button>
@@ -623,7 +623,7 @@ export function OverviewPage({
             <button
               type="button"
               onClick={() => onNavigate('resources')}
-              className="text-xs font-medium text-[#087F5B] dark:text-emerald-400 hover:underline whitespace-nowrap cursor-pointer"
+              className="text-xs font-medium text-[#9A6B0A] dark:text-[#E5BE4E] hover:underline whitespace-nowrap cursor-pointer"
             >
               View Resources
             </button>
@@ -636,26 +636,26 @@ export function OverviewPage({
               const qty = holdings[def.id as ResourceKey] ?? 0;
               const price = store.marketPrices.prices[def.id as ResourceKey] ?? 0;
               return (
-                <div key={def.id} className="p-3.5 rounded-xl bg-[#F5F7FB] dark:bg-[#1A2C41]">
-                  <div className="flex items-center gap-2 text-xs text-[#66788A] dark:text-[#9AABBE]">
-                    <ResourceIcon resource={def.id as ResourceKey} className="w-3.5 h-3.5 text-[#087F5B] dark:text-emerald-400" />
+                <div key={def.id} className="p-3.5 rounded-xl bg-[#FAF7F0] dark:bg-[#201B12]">
+                  <div className="flex items-center gap-2 text-xs text-[#6B5F4B] dark:text-[#B0A38A]">
+                    <ResourceIcon resource={def.id as ResourceKey} className="w-3.5 h-3.5 text-[#9A6B0A] dark:text-[#E5BE4E]" />
                     <span className="truncate font-medium">{def.displayName}</span>
                   </div>
-                  <p className="mt-2 text-base font-mono font-semibold tabular-nums text-[#172B40] dark:text-white">
+                  <p className="mt-2 text-base font-mono font-semibold tabular-nums text-[#1C160C] dark:text-white">
                     {hasLiveSync ? formatResourceQty(qty) : '—'}
                     {hasLiveSync && (
-                      <span className="text-[10px] font-sans font-normal text-[#66788A] ml-1">
+                      <span className="text-[10px] font-sans font-normal text-[#6B5F4B] ml-1">
                         {qty === 1 && def.unitLabel === 'tons' ? 'ton' : def.unitLabel}
                       </span>
                     )}
                   </p>
-                  <p className="text-[10px] text-[#66788A] mt-1 tabular-nums">
+                  <p className="text-[10px] text-[#6B5F4B] mt-1 tabular-nums">
                     {pricesLive && hasLiveSync ? `Est. ${formatMoneyCompact(qty * price)}` : '—'}
                   </p>
                 </div>
               );
             })}
-            <div className="p-3.5 rounded-xl bg-[#10243A] dark:bg-[#0B1420] text-white border border-[#10243A] dark:border-[#293C51] flex flex-col justify-between">
+            <div className="p-3.5 rounded-xl bg-[#21190B] dark:bg-[#0C0A07] text-white border border-[#21190B] dark:border-[#352C1D] flex flex-col justify-between">
               <p className="text-xs font-medium text-white/75 truncate">Est. Resource Value</p>
               <p className="mt-2 text-base font-mono font-semibold tabular-nums text-white">
                 {pricesLive && hasLiveSync
@@ -675,30 +675,30 @@ export function OverviewPage({
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="text-left text-[#66788A] border-b border-[#E2E8F0] dark:border-[#293C51]">
+                <tr className="text-left text-[#6B5F4B] border-b border-[#E6DEC9] dark:border-[#352C1D]">
                   <th className="py-2.5 pr-4 font-medium">Resource</th>
                   <th className="py-2.5 px-4 font-medium text-right">Holdings</th>
                   <th className="py-2.5 px-4 font-medium text-right">Avg Price</th>
                   <th className="py-2.5 pl-4 font-medium text-right">Est. Value</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#293C51]">
+              <tbody className="divide-y divide-[#E6DEC9] dark:divide-[#352C1D]">
                 {NON_CASH_RESOURCES.map((def) => {
                   const qty = holdings[def.id as ResourceKey] ?? 0;
                   const price = store.marketPrices.prices[def.id as ResourceKey] ?? 0;
                   return (
                     <tr key={def.id}>
-                      <td className="py-2.5 pr-4 font-medium text-[#172B40] dark:text-white flex items-center gap-2">
-                        <ResourceIcon resource={def.id as ResourceKey} className="w-3.5 h-3.5 text-[#087F5B]" />
+                      <td className="py-2.5 pr-4 font-medium text-[#1C160C] dark:text-white flex items-center gap-2">
+                        <ResourceIcon resource={def.id as ResourceKey} className="w-3.5 h-3.5 text-[#9A6B0A]" />
                         <span>{def.displayName}</span>
                       </td>
-                      <td className="py-2.5 px-4 text-right font-mono tabular-nums text-[#172B40] dark:text-white">
+                      <td className="py-2.5 px-4 text-right font-mono tabular-nums text-[#1C160C] dark:text-white">
                         {hasLiveSync ? `${formatResourceQty(qty)} ${def.unitLabel}` : '—'}
                       </td>
-                      <td className="py-2.5 px-4 text-right font-mono tabular-nums text-[#66788A]">
+                      <td className="py-2.5 px-4 text-right font-mono tabular-nums text-[#6B5F4B]">
                         {pricesLive ? formatMoney(price, false) : '—'}
                       </td>
-                      <td className="py-2.5 pl-4 text-right font-mono tabular-nums text-[#172B40] dark:text-white">
+                      <td className="py-2.5 pl-4 text-right font-mono tabular-nums text-[#1C160C] dark:text-white">
                         {pricesLive && hasLiveSync ? formatMoney(qty * price, false) : '—'}
                       </td>
                     </tr>
@@ -711,16 +711,16 @@ export function OverviewPage({
       </section>
 
       {/* Recent Activity */}
-      <section className="min-w-0 bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-5 sm:p-6">
+      <section className="min-w-0 bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl p-5 sm:p-6">
         <div className="flex items-center justify-between gap-4 mb-4">
           <div>
-            <h3 className="text-base font-display font-semibold text-[#10243A] dark:text-white">Recent Activity</h3>
-            <p className="text-xs text-[#66788A] dark:text-[#9AABBE]">Real bankrecs &amp; taxrecs imported from Politics &amp; War</p>
+            <h3 className="text-base font-display font-semibold text-[#21190B] dark:text-white">Recent Activity</h3>
+            <p className="text-xs text-[#6B5F4B] dark:text-[#B0A38A]">Real bankrecs &amp; taxrecs imported from Politics &amp; War</p>
           </div>
           <button
             type="button"
             onClick={() => onNavigate('transactions')}
-            className="inline-flex items-center gap-1 text-xs font-medium text-[#087F5B] hover:underline whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-1 text-xs font-medium text-[#9A6B0A] hover:underline whitespace-nowrap cursor-pointer"
           >
             <ArrowRightLeft className="w-3.5 h-3.5" />
             <span>View Transactions</span>
@@ -728,13 +728,13 @@ export function OverviewPage({
         </div>
 
         {recentTxs.length === 0 ? (
-          <div className="py-10 text-center text-xs text-[#66788A]">
+          <div className="py-10 text-center text-xs text-[#6B5F4B]">
             No transactions synced yet. Click "Sync from Politics &amp; War" to import recent bankrecs and taxrecs.
           </div>
         ) : (
           <>
             {/* Mobile stacked cards */}
-            <div className="md:hidden divide-y divide-[#E2E8F0] dark:divide-[#293C51]">
+            <div className="md:hidden divide-y divide-[#E6DEC9] dark:divide-[#352C1D]">
               {recentTxs.map((tx) => (
                 <button
                   key={tx.id}
@@ -743,13 +743,13 @@ export function OverviewPage({
                   className="w-full py-3 first:pt-0 last:pb-0 text-left flex items-start justify-between gap-3 cursor-pointer"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm font-medium capitalize text-[#172B40] dark:text-white truncate">
+                    <p className="text-sm font-medium capitalize text-[#1C160C] dark:text-white truncate">
                       {tx.category.replace('_', ' ')} · {tx.senderName}
                     </p>
-                    <p className="text-[11px] text-[#66788A] mt-0.5">{formatDateTime(tx.gameTimestamp)}</p>
+                    <p className="text-[11px] text-[#6B5F4B] mt-0.5">{formatDateTime(tx.gameTimestamp)}</p>
                   </div>
                   <div className="text-right shrink-0">
-                    <p className="font-mono text-sm font-semibold tabular-nums text-[#172B40] dark:text-white">
+                    <p className="font-mono text-sm font-semibold tabular-nums text-[#1C160C] dark:text-white">
                       {tx.amounts.money ? formatMoney(tx.amounts.money, false) : 'Res'}
                     </p>
                     <StatusBadge status={tx.status} />
@@ -761,7 +761,7 @@ export function OverviewPage({
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-xs">
                 <thead>
-                  <tr className="text-left text-[#66788A] border-b border-[#E2E8F0] dark:border-[#293C51]">
+                  <tr className="text-left text-[#6B5F4B] border-b border-[#E6DEC9] dark:border-[#352C1D]">
                     <th className="py-2.5 pr-4 font-medium">Type</th>
                     <th className="py-2.5 px-3 font-medium">Date</th>
                     <th className="py-2.5 px-3 font-medium">Counterparty</th>
@@ -771,22 +771,22 @@ export function OverviewPage({
                     <th className="py-2.5 pl-3 font-medium">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#293C51]">
+                <tbody className="divide-y divide-[#E6DEC9] dark:divide-[#352C1D]">
                   {recentTxs.map((tx) => (
                     <tr
                       key={tx.id}
                       onClick={() => onSelectTransaction(tx)}
-                      className="hover:bg-[#F5F7FB] dark:hover:bg-[#1A2C41]/60 transition-colors cursor-pointer"
+                      className="hover:bg-[#FAF7F0] dark:hover:bg-[#201B12]/60 transition-colors cursor-pointer"
                     >
-                      <td className="py-3 pr-4 font-medium text-[#172B40] dark:text-white capitalize whitespace-nowrap">
+                      <td className="py-3 pr-4 font-medium text-[#1C160C] dark:text-white capitalize whitespace-nowrap">
                         {tx.category.replace('_', ' ')}
                       </td>
-                      <td className="py-3 px-3 text-[#66788A] whitespace-nowrap">{formatDateTime(tx.gameTimestamp)}</td>
-                      <td className="py-3 px-3 text-[#172B40] dark:text-white whitespace-nowrap">{tx.senderName} → {tx.receiverName}</td>
-                      <td className="py-3 px-3 text-right font-mono font-semibold tabular-nums whitespace-nowrap text-[#172B40] dark:text-white">
+                      <td className="py-3 px-3 text-[#6B5F4B] whitespace-nowrap">{formatDateTime(tx.gameTimestamp)}</td>
+                      <td className="py-3 px-3 text-[#1C160C] dark:text-white whitespace-nowrap">{tx.senderName} → {tx.receiverName}</td>
+                      <td className="py-3 px-3 text-right font-mono font-semibold tabular-nums whitespace-nowrap text-[#1C160C] dark:text-white">
                         {tx.amounts.money ? formatMoney(tx.amounts.money, false) : '—'}
                       </td>
-                      <td className="py-3 px-3 text-[#66788A] whitespace-nowrap">{summarizeResources(tx.amounts)}</td>
+                      <td className="py-3 px-3 text-[#6B5F4B] whitespace-nowrap">{summarizeResources(tx.amounts)}</td>
                       <td className="py-3 px-3">
                         <div className="flex flex-wrap gap-1">
                           {tx.autoTags.slice(0, 3).map((t) => (

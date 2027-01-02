@@ -1572,15 +1572,15 @@ export function createSeedStore(): BankStore {
 
   return {
     branding: {
-      bankName: 'Orbis Bank',
-      abbreviation: 'ORB',
-      logoText: 'OB',
+      bankName: 'The Golden Bank',
+      abbreviation: 'TGB',
+      logoText: 'GB',
       allianceName: alliance.name,
       allianceId: alliance.gameAllianceId,
-      allianceFlagColorPrimary: '#10243A',
-      allianceFlagColorSecondary: '#087F5B',
-      primaryColor: '#10243A',
-      secondaryColor: '#087F5B',
+      allianceFlagColorPrimary: '#21190B',
+      allianceFlagColorSecondary: '#C9971F',
+      primaryColor: '#21190B',
+      secondaryColor: '#C9971F',
       defaultTheme: 'light',
       discordGuildName: 'Meridian Commonwealth HQ',
       discordGuildId: '984210394812039481',
@@ -1610,8 +1610,8 @@ export function createSeedStore(): BankStore {
       historyGapWarning: null,
     },
     discordConfig: {
-      botDisplayName: 'Orbis Bank',
-      embedColor: '#087F5B',
+      botDisplayName: 'The Golden Bank',
+      embedColor: '#C9971F',
       websiteUrl: 'https://orbis-bank.local',
       channels: {
         activity: '#bank-activity',

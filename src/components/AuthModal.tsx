@@ -160,7 +160,7 @@ export function AuthModal({
       {step === 'nation' ? (
         <form onSubmit={handleStart} className="space-y-4 text-xs">
           <div>
-            <label htmlFor="auth-nation-id" className="block font-medium text-[#172B40] dark:text-white mb-1.5">
+            <label htmlFor="auth-nation-id" className="block font-medium text-[#1C160C] dark:text-white mb-1.5">
               Politics &amp; War Nation ID
             </label>
             <input
@@ -177,21 +177,21 @@ export function AuthModal({
                 pendingFallbackKeyRef.current = '';
               }}
               placeholder="e.g. 649419"
-              className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+              className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#9A6B0A]"
             />
-            <p className="mt-1 text-[11px] text-[#66788A] dark:text-[#9AABBE]">
+            <p className="mt-1 text-[11px] text-[#6B5F4B] dark:text-[#B0A38A]">
               Found in your nation URL: politicsandwar.com/nation/id=<strong>YOUR_ID</strong>
             </p>
           </div>
 
           {selfBlockedMode === 'none' && (
             <div>
-              <label htmlFor="auth-api-key" className="flex items-center justify-between font-medium text-[#172B40] dark:text-white mb-1.5">
+              <label htmlFor="auth-api-key" className="flex items-center justify-between font-medium text-[#1C160C] dark:text-white mb-1.5">
                 <span className="inline-flex items-center gap-1.5">
-                  <KeyRound className="w-3.5 h-3.5 text-[#087F5B]" />
+                  <KeyRound className="w-3.5 h-3.5 text-[#9A6B0A]" />
                   <span>Personal API Key</span>
                 </span>
-                <span className="text-[11px] font-normal text-[#66788A]">Optional · Encrypted server-side</span>
+                <span className="text-[11px] font-normal text-[#6B5F4B]">Optional · Encrypted server-side</span>
               </label>
               <input
                 id="auth-api-key"
@@ -204,9 +204,9 @@ export function AuthModal({
                   pendingFallbackKeyRef.current = '';
                 }}
                 placeholder="Optional for automated banking features"
-                className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+                className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#9A6B0A]"
               />
-              <p className="mt-1 text-[11px] text-[#66788A] dark:text-[#9AABBE]">
+              <p className="mt-1 text-[11px] text-[#6B5F4B] dark:text-[#B0A38A]">
                 We send a 6-digit code to your in-game inbox. If you include your personal key, it is validated, encrypted on the server, and saved after verification.
               </p>
             </div>
@@ -230,7 +230,7 @@ export function AuthModal({
                     value={fallbackKeyInput}
                     onChange={(e) => setFallbackKeyInput(e.target.value)}
                     placeholder="Paste your Politics & War API key"
-                    className="w-full px-3 py-2 text-xs font-mono rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-[#0B1420] text-[#172B40] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+                    className="w-full px-3 py-2 text-xs font-mono rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-[#0C0A07] text-[#1C160C] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#9A6B0A]"
                   />
                 </div>
               )}
@@ -238,7 +238,7 @@ export function AuthModal({
                 type="button"
                 disabled={busy || (selfBlockedMode === 'needs_key' && !fallbackKeyInput.trim())}
                 onClick={() => submitStart(true)}
-                className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-white bg-[#10243A] hover:bg-[#091827] dark:bg-[#087F5B] dark:hover:bg-[#06694b] disabled:opacity-60 rounded-lg cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-white bg-[#21190B] hover:bg-[#140F06] dark:bg-[#9A6B0A] dark:hover:bg-[#7E5606] disabled:opacity-60 rounded-lg cursor-pointer"
               >
                 <KeyRound className="w-3.5 h-3.5" />
                 <span>{busy ? 'Verifying...' : 'Verify Ownership & Sign In'}</span>
@@ -259,14 +259,14 @@ export function AuthModal({
           )}
 
           <div className="flex items-center justify-between gap-2 pt-2">
-            <span className="inline-flex items-center gap-1.5 text-[11px] text-[#66788A]">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#087F5B]" />
+            <span className="inline-flex items-center gap-1.5 text-[11px] text-[#6B5F4B]">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#9A6B0A]" />
               Stays signed in for 7 days until you sign out
             </span>
             <button
               type="submit"
               disabled={busy}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-semibold text-white bg-[#087F5B] hover:bg-[#06694b] disabled:opacity-60 rounded-lg cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-semibold text-white bg-[#9A6B0A] hover:bg-[#7E5606] disabled:opacity-60 rounded-lg cursor-pointer"
             >
               <Mail className="w-3.5 h-3.5" />
               <span>{busy ? 'Sending...' : 'Send Code In-Game'}</span>
@@ -280,7 +280,7 @@ export function AuthModal({
           </div>
 
           <div>
-            <label htmlFor="auth-code-input" className="block font-medium text-[#172B40] dark:text-white mb-1.5">
+            <label htmlFor="auth-code-input" className="block font-medium text-[#1C160C] dark:text-white mb-1.5">
               6-Digit Verification Code
             </label>
             <input
@@ -293,7 +293,7 @@ export function AuthModal({
               value={codeInput}
               onChange={(e) => setCodeInput(e.target.value.replace(/[^\d]/g, ''))}
               placeholder="123456"
-              className="w-full px-4 py-3 text-center text-2xl tracking-[0.45em] font-mono rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+              className="w-full px-4 py-3 text-center text-2xl tracking-[0.45em] font-mono rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#9A6B0A]"
             />
           </div>
 
@@ -312,7 +312,7 @@ export function AuthModal({
                 setCodeInput('');
                 clearSensitive();
               }}
-              className="inline-flex items-center gap-1 px-3 py-2 text-xs text-[#66788A] hover:text-[#172B40] dark:hover:text-white cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-2 text-xs text-[#6B5F4B] hover:text-[#1C160C] dark:hover:text-white cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Change Nation</span>
@@ -320,7 +320,7 @@ export function AuthModal({
             <button
               type="submit"
               disabled={busy}
-              className="px-5 py-2.5 text-xs font-semibold text-white bg-[#087F5B] hover:bg-[#06694b] disabled:opacity-60 rounded-lg cursor-pointer"
+              className="px-5 py-2.5 text-xs font-semibold text-white bg-[#9A6B0A] hover:bg-[#7E5606] disabled:opacity-60 rounded-lg cursor-pointer"
             >
               {busy ? 'Verifying...' : 'Verify & Open Banking Profile'}
             </button>

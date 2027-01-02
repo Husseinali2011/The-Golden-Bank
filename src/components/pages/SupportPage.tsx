@@ -78,14 +78,14 @@ export function SupportPage({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#10243A] dark:bg-[#087F5B] text-white flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-[#21190B] dark:bg-[#9A6B0A] text-white flex items-center justify-center">
             <LifeBuoy className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-2xl font-display font-bold text-[#10243A] dark:text-white">
+            <h2 className="text-2xl font-display font-bold text-[#21190B] dark:text-white">
               {isStaff ? 'Support Inbox' : 'Member Support'}
             </h2>
-            <p className="text-xs text-[#66788A] dark:text-[#9AABBE]">
+            <p className="text-xs text-[#6B5F4B] dark:text-[#B0A38A]">
               {isStaff
                 ? 'Respond to member questions, balance discrepancies, tax disputes, and grant inquiries.'
                 : 'Send a direct request to Main Alliance Leaders & Econs.'}
@@ -97,20 +97,20 @@ export function SupportPage({
       {/* Create Ticket Form */}
       <form
         onSubmit={handleCreate}
-        className="bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-5 sm:p-6 space-y-4 text-xs"
+        className="bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl p-5 sm:p-6 space-y-4 text-xs"
       >
-        <h3 className="text-sm font-semibold text-[#10243A] dark:text-white flex items-center gap-2">
-          <MessageSquarePlus className="w-4 h-4 text-[#087F5B]" />
+        <h3 className="text-sm font-semibold text-[#21190B] dark:text-white flex items-center gap-2">
+          <MessageSquarePlus className="w-4 h-4 text-[#9A6B0A]" />
           <span>Open New Support Request</span>
         </h3>
         <div className="grid sm:grid-cols-3 gap-3">
           <div>
-            <label htmlFor="sup-cat" className="block font-medium text-[#172B40] dark:text-white mb-1">Category</label>
+            <label htmlFor="sup-cat" className="block font-medium text-[#1C160C] dark:text-white mb-1">Category</label>
             <select
               id="sup-cat"
               value={category}
               onChange={(e) => setCategory(e.target.value as SupportTicket['category'])}
-              className="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white"
+              className="w-full px-3 py-2 rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white"
             >
               <option value="general">General Question</option>
               <option value="withdrawal">Withdrawal Issue</option>
@@ -120,7 +120,7 @@ export function SupportPage({
             </select>
           </div>
           <div className="sm:col-span-2">
-            <label htmlFor="sup-subj" className="block font-medium text-[#172B40] dark:text-white mb-1">Subject</label>
+            <label htmlFor="sup-subj" className="block font-medium text-[#1C160C] dark:text-white mb-1">Subject</label>
             <input
               id="sup-subj"
               type="text"
@@ -128,12 +128,12 @@ export function SupportPage({
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               placeholder="Brief summary of your request"
-              className="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white"
+              className="w-full px-3 py-2 rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white"
             />
           </div>
         </div>
         <div>
-          <label htmlFor="sup-msg" className="block font-medium text-[#172B40] dark:text-white mb-1">Details</label>
+          <label htmlFor="sup-msg" className="block font-medium text-[#1C160C] dark:text-white mb-1">Details</label>
           <textarea
             id="sup-msg"
             rows={3}
@@ -141,14 +141,14 @@ export function SupportPage({
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Include any relevant transaction IDs, bankrec references, or amounts."
-            className="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white"
+            className="w-full px-3 py-2 rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white"
           />
         </div>
         <div className="flex justify-end">
           <button
             type="submit"
             disabled={submitting}
-            className="px-4 py-2 font-semibold text-white bg-[#087F5B] hover:bg-[#06694b] disabled:opacity-60 rounded-lg cursor-pointer"
+            className="px-4 py-2 font-semibold text-white bg-[#9A6B0A] hover:bg-[#7E5606] disabled:opacity-60 rounded-lg cursor-pointer"
           >
             {submitting ? 'Submitting...' : 'Submit Support Request'}
           </button>
@@ -164,8 +164,8 @@ export function SupportPage({
             onClick={() => setStatusFilter(st)}
             className={`px-3 py-1.5 text-xs font-medium rounded-lg capitalize cursor-pointer ${
               statusFilter === st
-                ? 'bg-[#10243A] text-white dark:bg-[#087F5B]'
-                : 'bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] text-[#66788A]'
+                ? 'bg-[#21190B] text-white dark:bg-[#9A6B0A]'
+                : 'bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] text-[#6B5F4B]'
             }`}
           >
             {st.replace('_', ' ')}
@@ -176,26 +176,26 @@ export function SupportPage({
       {/* Tickets List */}
       <div className="space-y-4">
         {visibleTickets.length === 0 ? (
-          <div className="bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-8 text-center text-xs text-[#66788A]">
+          <div className="bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl p-8 text-center text-xs text-[#6B5F4B]">
             No support tickets match this filter.
           </div>
         ) : (
           visibleTickets.map((t) => (
             <div
               key={t.id}
-              className="bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-5 space-y-3 text-xs"
+              className="bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl p-5 space-y-3 text-xs"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono font-bold text-[#10243A] dark:text-white">{t.ticketRef}</span>
+                    <span className="font-mono font-bold text-[#21190B] dark:text-white">{t.ticketRef}</span>
                     <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold capitalize ${STATUS_STYLE[t.status]}`}>
                       {t.status.replace('_', ' ')}
                     </span>
-                    <span className="text-[#66788A] capitalize">{t.category}</span>
+                    <span className="text-[#6B5F4B] capitalize">{t.category}</span>
                   </div>
-                  <h4 className="text-sm font-semibold text-[#172B40] dark:text-white mt-1">{t.subject}</h4>
-                  <p className="text-[#66788A] mt-0.5">
+                  <h4 className="text-sm font-semibold text-[#1C160C] dark:text-white mt-1">{t.subject}</h4>
+                  <p className="text-[#6B5F4B] mt-0.5">
                     {t.nationName} {t.gameNationId ? `(#${t.gameNationId})` : ''} · {formatDateTime(t.createdAt)}
                   </p>
                 </div>
@@ -205,7 +205,7 @@ export function SupportPage({
                     aria-label={`Status for ${t.ticketRef}`}
                     value={t.status}
                     onChange={(e) => handleStatusChange(t.id, e.target.value as SupportTicket['status'])}
-                    className="px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white"
+                    className="px-2.5 py-1.5 rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white"
                   >
                     <option value="open">Open</option>
                     <option value="in_review">In Review</option>
@@ -214,21 +214,21 @@ export function SupportPage({
                 )}
               </div>
 
-              <p className="text-[#172B40] dark:text-[#E8EFF7] whitespace-pre-wrap leading-relaxed bg-[#F5F7FB] dark:bg-[#1A2C41] rounded-xl p-3.5">
+              <p className="text-[#1C160C] dark:text-[#F5EFE1] whitespace-pre-wrap leading-relaxed bg-[#FAF7F0] dark:bg-[#201B12] rounded-xl p-3.5">
                 {t.message}
               </p>
 
               {t.replies.length > 0 && (
-                <div className="space-y-2 pl-3 border-l-2 border-[#087F5B]/40">
+                <div className="space-y-2 pl-3 border-l-2 border-[#9A6B0A]/40">
                   {t.replies.map((r) => (
                     <div key={r.id} className="space-y-0.5">
-                      <p className="text-[11px] font-semibold text-[#172B40] dark:text-white">
+                      <p className="text-[11px] font-semibold text-[#1C160C] dark:text-white">
                         {r.authorName}{' '}
-                        <span className="font-normal text-[#66788A] capitalize">
+                        <span className="font-normal text-[#6B5F4B] capitalize">
                           ({r.authorRole.replace('_', ' ')}) · {formatDateTime(r.createdAt)}
                         </span>
                       </p>
-                      <p className="text-[#66788A] dark:text-[#9AABBE] whitespace-pre-wrap">{r.message}</p>
+                      <p className="text-[#6B5F4B] dark:text-[#B0A38A] whitespace-pre-wrap">{r.message}</p>
                     </div>
                   ))}
                 </div>
@@ -240,12 +240,12 @@ export function SupportPage({
                   value={replyDrafts[t.id] ?? ''}
                   onChange={(e) => setReplyDrafts((prev) => ({ ...prev, [t.id]: e.target.value }))}
                   placeholder="Write a reply..."
-                  className="flex-1 px-3 py-2 rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white"
+                  className="flex-1 px-3 py-2 rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white"
                 />
                 <button
                   type="button"
                   onClick={() => handleReply(t.id)}
-                  className="inline-flex items-center gap-1 px-3.5 py-2 font-semibold text-white bg-[#10243A] dark:bg-[#087F5B] rounded-lg cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3.5 py-2 font-semibold text-white bg-[#21190B] dark:bg-[#9A6B0A] rounded-lg cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Reply</span>

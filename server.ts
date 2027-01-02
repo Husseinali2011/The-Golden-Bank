@@ -841,7 +841,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Orbis Bank server running on http://localhost:${PORT}`);
+    console.log(`The Golden Bank server running on http://localhost:${PORT}`);
     ensureStoreSchema(getStore());
     void runScheduledFullSync();
     const syncTimer = setInterval(() => {
@@ -861,6 +861,6 @@ async function startServer() {
 }
 
 startServer().catch((err) => {
-  console.error('Failed to start Orbis Bank server:', err);
+  console.error('Failed to start The Golden Bank server:', err);
   process.exit(1);
 });

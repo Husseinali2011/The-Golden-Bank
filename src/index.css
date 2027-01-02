@@ -6,43 +6,47 @@
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-canvas: #F5F7FB;
-  --color-navy: #10243A;
-  --color-navy-deep: #091827;
-  --color-emerald-brand: #087F5B;
-  --color-emerald-bright: #18A77A;
-  --color-gold-accent: #C5A46D;
-  --color-ink: #172B40;
-  --color-muted-ink: #66788A;
-  --color-hairline: #E2E8F0;
-  --color-positive: #16805D;
-  --color-warning: #B7791F;
+  --color-canvas: #FAF7F0;
+  --color-navy: #21190B;
+  --color-navy-deep: #140F06;
+  --color-gold-brand: #9A6B0A;
+  --color-gold-hover: #7E5606;
+  --color-gold-bright: #D4A017;
+  --color-gold-accent: #E5BE4E;
+  --color-gold-soft: #F7E8B5;
+  --color-ink: #1C160C;
+  --color-muted-ink: #6B5F4B;
+  --color-hairline: #E6DEC9;
+  --color-positive: #15803D;
+  --color-warning: #B45309;
   --color-negative: #C43E4B;
 
-  --color-dark-canvas: #0B1420;
-  --color-dark-surface: #132235;
-  --color-dark-elevated: #1A2C41;
-  --color-dark-ink: #E8EFF7;
-  --color-dark-muted: #9AABBE;
-  --color-dark-hairline: #293C51;
+  --color-dark-canvas: #0C0A07;
+  --color-dark-surface: #15120C;
+  --color-dark-elevated: #201B12;
+  --color-dark-ink: #F5EFE1;
+  --color-dark-muted: #B0A38A;
+  --color-dark-hairline: #352C1D;
 }
 
 :root {
-  --brand-primary: #10243A;
-  --brand-secondary: #087F5B;
-  --brand-gold: #C5A46D;
+  --brand-primary: #21190B;
+  --brand-secondary: #C9971F;
+  --brand-gold: #D4A017;
+  --brand-gold-deep: #9A6B0A;
+  --brand-gold-bright: #E5BE4E;
 }
 
 html {
   font-family: var(--font-sans);
-  background-color: #F5F7FB;
-  color: #172B40;
+  background-color: #FAF7F0;
+  color: #1C160C;
   -webkit-font-smoothing: antialiased;
 }
 
 html.dark {
-  background-color: #0B1420;
-  color: #E8EFF7;
+  background-color: #0C0A07;
+  color: #F5EFE1;
 }
 
 body {
@@ -59,17 +63,119 @@ h1, h2, h3, h4 {
 }
 
 .balance-hero-gradient {
-  background: linear-gradient(135deg, var(--brand-primary) 0%, #091827 65%, color-mix(in srgb, var(--brand-secondary) 45%, #091827) 100%);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--brand-primary) 92%, #000000) 0%,
+    #2A1F0C 52%,
+    color-mix(in srgb, var(--brand-secondary) 52%, #241908) 100%
+  );
+  border: 1px solid rgba(229, 190, 78, 0.22);
+  box-shadow: inset 0 1px 0 rgba(229, 190, 78, 0.24), 0 12px 32px -12px rgba(154, 107, 10, 0.35);
+}
+
+.balance-hero-gradient > * {
+  position: relative;
+  z-index: 1;
+}
+
+.balance-hero-gradient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(245, 214, 118, 0.1) 45%,
+    rgba(245, 214, 118, 0.18) 50%,
+    rgba(245, 214, 118, 0.06) 55%,
+    transparent 80%
+  );
+  transform: translateX(-110%);
+  animation: goldSheen 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(100deg, #9A6B0A 0%, #D4A017 45%, #8C6008 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.dark .gold-shimmer-text {
+  background: linear-gradient(100deg, #D4A017 0%, #F7DF8D 48%, #C9971F 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-cta-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.gold-cta-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255, 245, 204, 0.28) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-cta-sheen:hover::after {
+  transform: translateX(120%);
+}
+
+@keyframes goldSheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  38% {
+    transform: translateX(120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
 }
 
 @keyframes pageEnter {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes goldAuraDrift {
+  0%, 100% {
+    opacity: 0.55;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(-12px, 8px, 0) scale(1.04);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
   }
 }
 
@@ -85,7 +191,7 @@ h1, h2, h3, h4 {
 @keyframes modalPanelEnter {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.985);
+    transform: translateY(16px) scale(0.98);
   }
   to {
     opacity: 1;
@@ -107,7 +213,7 @@ h1, h2, h3, h4 {
 @keyframes toastSlideIn {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.97);
+    transform: translateY(10px) scale(0.96);
   }
   to {
     opacity: 1;
@@ -116,7 +222,7 @@ h1, h2, h3, h4 {
 }
 
 .page-enter {
-  animation: pageEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: pageEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .modal-backdrop-enter {
@@ -124,28 +230,63 @@ h1, h2, h3, h4 {
 }
 
 .modal-panel-enter {
-  animation: modalPanelEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: modalPanelEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .drawer-enter {
-  animation: drawerSlideIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: drawerSlideIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .toast-enter {
-  animation: toastSlideIn 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: toastSlideIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.stagger-1 { animation: pageEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both; }
-.stagger-2 { animation: pageEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both; }
-.stagger-3 { animation: pageEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both; }
-.stagger-4 { animation: pageEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) 190ms both; }
+.gold-aura {
+  animation: goldAuraDrift 11s ease-in-out infinite;
+}
+
+.hero-float {
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+.stagger-1 { animation: pageEnter 320ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both; }
+.stagger-2 { animation: pageEnter 320ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both; }
+.stagger-3 { animation: pageEnter 320ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both; }
+.stagger-4 { animation: pageEnter 320ms cubic-bezier(0.16, 1, 0.3, 1) 220ms both; }
+.stagger-5 { animation: pageEnter 320ms cubic-bezier(0.16, 1, 0.3, 1) 280ms both; }
 
 .card-interactive {
-  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, background-color 180ms ease;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 220ms ease;
 }
 
 .card-interactive:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  border-color: rgba(201, 151, 31, 0.45);
+  box-shadow: 0 10px 26px -14px rgba(154, 107, 10, 0.28);
+}
+
+html.dark .card-interactive:hover {
+  border-color: rgba(229, 190, 78, 0.4);
+  box-shadow: 0 12px 30px -14px rgba(212, 160, 23, 0.22);
+}
+
+.nav-item-active {
+  background: linear-gradient(135deg, #9A6B0A 0%, #B8860B 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px -8px rgba(154, 107, 10, 0.55);
+}
+
+html.dark .nav-item-active {
+  background: linear-gradient(135deg, #D4A017 0%, #E5BE4E 100%);
+  color: #161005;
+  box-shadow: 0 6px 18px -8px rgba(212, 160, 23, 0.45);
+}
+
+.gold-divider {
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 160, 23, 0.45) 50%, transparent 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -153,6 +294,9 @@ h1, h2, h3, h4 {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .balance-hero-gradient::after {
+    display: none;
   }
 }
 
@@ -166,7 +310,7 @@ h1, h2, h3, h4 {
   }
 }
 
-/* Custom subtle scrollbar */
+/* Custom subtle warm gold scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -175,9 +319,9 @@ h1, h2, h3, h4 {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(102, 120, 138, 0.25);
+  background: rgba(180, 140, 52, 0.28);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(102, 120, 138, 0.45);
+  background: rgba(212, 160, 23, 0.5);
 }

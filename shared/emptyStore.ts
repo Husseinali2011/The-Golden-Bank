@@ -204,15 +204,15 @@ export function createEmptyLiveStore(): BankStore {
 
   return {
     branding: {
-      bankName: 'Orbis Bank',
-      abbreviation: 'OB',
-      logoText: 'OB',
+      bankName: 'The Golden Bank',
+      abbreviation: 'TGB',
+      logoText: 'GB',
       allianceName: 'No Alliance Connected',
       allianceId: 0,
-      allianceFlagColorPrimary: '#0F1F38',
-      allianceFlagColorSecondary: '#059669',
-      primaryColor: '#0F1F38',
-      secondaryColor: '#059669',
+      allianceFlagColorPrimary: '#21190B',
+      allianceFlagColorSecondary: '#C9971F',
+      primaryColor: '#21190B',
+      secondaryColor: '#C9971F',
       defaultTheme: 'light',
       discordGuildName: 'Not Connected',
       discordGuildId: '',
@@ -248,8 +248,8 @@ export function createEmptyLiveStore(): BankStore {
       historyGapWarning: null,
     },
     discordConfig: {
-      botDisplayName: 'Orbis Bank Bot',
-      embedColor: '#0F1F38',
+      botDisplayName: 'The Golden Bank Bot',
+      embedColor: '#C9971F',
       websiteUrl: '',
       channels: {
         activity: '',

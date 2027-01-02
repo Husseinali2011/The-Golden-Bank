@@ -1660,8 +1660,8 @@ export const GameSyncService = {
           gameAllianceId: allyId,
           name: allyName,
           abbreviation: allyAcronym,
-          flagColorPrimary: store.alliance.flagColorPrimary || '#0F1F38',
-          flagColorSecondary: store.alliance.flagColorSecondary || '#059669',
+          flagColorPrimary: store.alliance.flagColorPrimary || '#21190B',
+          flagColorSecondary: store.alliance.flagColorSecondary || '#C9971F',
           memberCount: mappedNations.length,
           lastSyncedAt: syncedAt,
         };
@@ -1890,8 +1890,8 @@ export const GameSyncService = {
             gameAllianceId: allyId,
             name: allyName,
             abbreviation: allyAcronym,
-            flagColorPrimary: store.alliance.flagColorPrimary || '#0F1F38',
-            flagColorSecondary: store.alliance.flagColorSecondary || '#059669',
+            flagColorPrimary: store.alliance.flagColorPrimary || '#21190B',
+            flagColorSecondary: store.alliance.flagColorSecondary || '#C9971F',
             memberCount: mappedNations.length,
             lastSyncedAt: syncedAt,
           };

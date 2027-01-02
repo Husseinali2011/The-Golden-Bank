@@ -76,7 +76,7 @@ export function MobileBottomNav({
   return (
     <nav
       aria-label="Mobile navigation"
-      className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#132235]/95 backdrop-blur border-t border-[#E2E8F0] dark:border-[#293C51] pb-[env(safe-area-inset-bottom)] no-print"
+      className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#15120C]/95 backdrop-blur border-t border-[#E6DEC9] dark:border-[#352C1D] pb-[env(safe-area-inset-bottom)] no-print"
     >
       <div className="h-14 grid grid-cols-5 items-stretch px-1">
         {tabs.map((tab) => {
@@ -91,10 +91,13 @@ export function MobileBottomNav({
               aria-current={active ? 'page' : undefined}
               className={`relative min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-lg text-[10px] font-medium transition-colors cursor-pointer ${
                 active
-                  ? 'text-[#087F5B] dark:text-emerald-400'
-                  : 'text-[#66788A] dark:text-[#9AABBE] active:bg-[#F5F7FB] dark:active:bg-[#1A2C41]'
+                  ? 'text-[#9A6B0A] dark:text-[#E5BE4E]'
+                  : 'text-[#6B5F4B] dark:text-[#B0A38A] active:bg-[#FAF7F0] dark:active:bg-[#201B12]'
               }`}
             >
+              {active && (
+                <span className="absolute top-0 left-1/2 -translate-x-1/2 w-6 h-0.5 rounded-full bg-[#9A6B0A] dark:bg-[#E5BE4E]" aria-hidden="true" />
+              )}
               <span className="relative">
                 <Icon className="w-5 h-5" />
                 {tab.badge !== undefined && (

@@ -113,6 +113,31 @@ export function ensureStoreSchema(store: BankStore): BankStore {
   if (!store.policies.locutusNotePrefix || typeof store.policies.locutusNotePrefix !== 'string') {
     store.policies.locutusNotePrefix = 'OrbisBank';
   }
+  // Seamlessly migrate exact legacy defaults to The Golden Bank branding & golden palette
+  if (store.branding.bankName === 'Orbis Bank') {
+    store.branding.bankName = 'The Golden Bank';
+  }
+  if (store.branding.logoText === 'OB') {
+    store.branding.logoText = 'GB';
+  }
+  if (store.branding.abbreviation === 'ORB' || store.branding.abbreviation === 'OB') {
+    store.branding.abbreviation = 'TGB';
+  }
+  if (store.branding.primaryColor === '#10243A' || store.branding.primaryColor === '#0F1F38') {
+    store.branding.primaryColor = '#21190B';
+  }
+  if (store.branding.secondaryColor === '#087F5B' || store.branding.secondaryColor === '#059669') {
+    store.branding.secondaryColor = '#C9971F';
+  }
+  if (
+    store.discordConfig.botDisplayName === 'Orbis Bank' ||
+    store.discordConfig.botDisplayName === 'Orbis Bank Bot'
+  ) {
+    store.discordConfig.botDisplayName = 'The Golden Bank Bot';
+  }
+  if (store.discordConfig.embedColor === '#087F5B' || store.discordConfig.embedColor === '#0F1F38') {
+    store.discordConfig.embedColor = '#C9971F';
+  }
   // Strict invariant: collected taxes are NEVER credited into withdrawable member deposit balances.
   for (const pol of store.taxPolicies) {
     pol.memberCreditEnabled = false;

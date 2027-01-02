@@ -126,7 +126,7 @@ export async function executeDiscordCommand(rawInput: string, actorUserId: strin
   try {
     switch (cmd) {
       case 'help': {
-        const res = makeBase('/help', 'Orbis Bank Command Guide', 'blue', true);
+        const res = makeBase('/help', 'The Golden Bank Command Guide', 'amber', true);
         res.description = 'Commands call the same banking service and ledger as the web platform.';
         const groups = ['Member', 'Transfers', 'Staff', 'System'] as const;
         for (const g of groups) {

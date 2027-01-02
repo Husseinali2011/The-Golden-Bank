@@ -300,10 +300,10 @@ export function TransfersPage({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl sm:text-2xl font-display font-bold text-[#10243A] dark:text-white">
+        <h2 className="text-xl sm:text-2xl font-display font-bold text-[#21190B] dark:text-white">
           {mode === 'staff' ? 'Staff Transfers' : mode === 'grant_request' ? 'Grant Request' : 'Withdraw Funds'}
         </h2>
-        <p className="text-xs sm:text-sm text-[#66788A] dark:text-[#9AABBE] mt-0.5">
+        <p className="text-xs sm:text-sm text-[#6B5F4B] dark:text-[#B0A38A] mt-0.5">
           {mode === 'grant_request'
             ? 'Request a grant from the alliance treasury. Staff review it before funds are paid; your deposit balance is not used.'
             : mode === 'staff'
@@ -334,21 +334,21 @@ export function TransfersPage({
               value={depositCash}
               onChange={(e) => setDepositCash(e.target.value)}
               placeholder="Deposit cash ($) e.g. 5000000"
-              className="flex-1 min-h-[44px] sm:min-h-[38px] px-3 py-2 text-base sm:text-xs font-mono rounded-lg border border-amber-300/70 dark:border-amber-700 bg-white dark:bg-[#0B1420] text-[#172B40] dark:text-white"
+              className="flex-1 min-h-[44px] sm:min-h-[38px] px-3 py-2 text-base sm:text-xs font-mono rounded-lg border border-amber-300/70 dark:border-amber-700 bg-white dark:bg-[#0C0A07] text-[#1C160C] dark:text-white"
             />
             <input
               type="text"
               value={depositNote}
               onChange={(e) => setDepositNote(e.target.value)}
               placeholder="#deposit"
-              className="sm:w-36 min-h-[44px] sm:min-h-[38px] px-3 py-2 text-base sm:text-xs rounded-lg border border-amber-300/70 dark:border-amber-700 bg-white dark:bg-[#0B1420] text-[#172B40] dark:text-white"
+              className="sm:w-36 min-h-[44px] sm:min-h-[38px] px-3 py-2 text-base sm:text-xs rounded-lg border border-amber-300/70 dark:border-amber-700 bg-white dark:bg-[#0C0A07] text-[#1C160C] dark:text-white"
             />
             <div className="flex gap-2">
               <a
                 href={quickDepositUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 sm:flex-none min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-lg bg-[#087F5B] hover:bg-[#06694B] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                className="flex-1 sm:flex-none min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-lg bg-[#9A6B0A] hover:bg-[#7E5606] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
               >
                 <span>Open P&amp;W Bank</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -357,7 +357,7 @@ export function TransfersPage({
                 type="button"
                 onClick={handleCopyDepositLink}
                 aria-label="Copy prefilled deposit link"
-                className="min-h-[44px] sm:min-h-[38px] min-w-[44px] sm:min-w-[38px] px-3 rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-[#132235] text-[#172B40] dark:text-white inline-flex items-center justify-center cursor-pointer"
+                className="min-h-[44px] sm:min-h-[38px] min-w-[44px] sm:min-w-[38px] px-3 rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-[#15120C] text-[#1C160C] dark:text-white inline-flex items-center justify-center cursor-pointer"
               >
                 <Copy className="w-3.5 h-3.5" />
               </button>
@@ -368,10 +368,10 @@ export function TransfersPage({
 
       <div className="grid lg:grid-cols-12 gap-5 lg:gap-6 items-start">
         {/* Form */}
-        <div className="lg:col-span-7 bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-4 sm:p-6 space-y-5">
+        <div className="lg:col-span-7 bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl p-4 sm:p-6 space-y-5">
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor={canStaffTransfer ? 'tx-type' : undefined} className="block text-xs font-medium text-[#172B40] dark:text-white mb-1.5">
+              <label htmlFor={canStaffTransfer ? 'tx-type' : undefined} className="block text-xs font-medium text-[#1C160C] dark:text-white mb-1.5">
                 {canStaffTransfer ? 'Transfer Type' : 'Request Type'}
               </label>
               {canStaffTransfer ? <select
@@ -404,7 +404,7 @@ export function TransfersPage({
                     setFundingSource('member');
                   }
                 }}
-                className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-base sm:text-sm rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white"
+                className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-base sm:text-sm rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white"
               >
                 <option value="member_withdrawal">{canStaffTransfer ? 'Member Withdrawal' : 'Withdraw from My Deposit'}</option>
                 {canStaffTransfer && <option value="treasury_payment">Alliance Treasury Payment</option>}
@@ -413,7 +413,7 @@ export function TransfersPage({
                 {canStaffTransfer && <option value="refund">Refund</option>}
                 {canStaffTransfer && <option value="alliance_transfer">Alliance-to-Alliance Transfer</option>}
               </select> : (
-                <div className="min-h-[44px] sm:min-h-[40px] px-3 py-2 flex items-center text-sm rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white">
+                <div className="min-h-[44px] sm:min-h-[40px] px-3 py-2 flex items-center text-sm rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white">
                   {isMemberGrantRequest ? 'Alliance Grant Request' : 'Withdraw from My Deposit'}
                 </div>
               )}
@@ -421,14 +421,14 @@ export function TransfersPage({
 
             {canStaffTransfer && (
               <div>
-                <label htmlFor="tx-funding" className="block text-xs font-medium text-[#172B40] dark:text-white mb-1.5">
+                <label htmlFor="tx-funding" className="block text-xs font-medium text-[#1C160C] dark:text-white mb-1.5">
                   Funding Account
                 </label>
                 <select
                   id="tx-funding"
                   value={fundingSource}
                   onChange={(e) => setFundingSource(e.target.value as 'member' | 'treasury')}
-                  className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-base sm:text-sm rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white"
+                  className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-base sm:text-sm rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white"
                 >
                   <option value="member">Member Deposit Account</option>
                   <option value="treasury">Alliance Treasury</option>
@@ -439,7 +439,7 @@ export function TransfersPage({
 
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="rec-type" className="block text-xs font-medium text-[#172B40] dark:text-white mb-1.5">
+              <label htmlFor="rec-type" className="block text-xs font-medium text-[#1C160C] dark:text-white mb-1.5">
                 Recipient Type
               </label>
               <select
@@ -455,7 +455,7 @@ export function TransfersPage({
                       : store.externalAlliances[0]?.gameAllianceId ?? 0
                   );
                 }}
-                className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-base sm:text-sm rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white disabled:opacity-60"
+                className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-base sm:text-sm rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white disabled:opacity-60"
               >
                 <option value="nation">Nation</option>
                 <option value="alliance">Alliance</option>
@@ -463,7 +463,7 @@ export function TransfersPage({
             </div>
 
             <div>
-              <label htmlFor="rec-select" className="block text-xs font-medium text-[#172B40] dark:text-white mb-1.5">
+              <label htmlFor="rec-select" className="block text-xs font-medium text-[#1C160C] dark:text-white mb-1.5">
                 Recipient
               </label>
               <select
@@ -471,7 +471,7 @@ export function TransfersPage({
                 value={resolvedRecipientGameId}
                 disabled={!canStaffTransfer}
                 onChange={(e) => setRecipientGameId(Number(e.target.value))}
-                className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-base sm:text-sm rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white disabled:opacity-60"
+                className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-base sm:text-sm rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white disabled:opacity-60"
               >
                 {recipientType === 'nation' ? (
                   store.nations.length > 0 ? (
@@ -499,11 +499,11 @@ export function TransfersPage({
           {/* Cash input + 25/50/75/MAX quick-fill buttons */}
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-              <label htmlFor="tx-cash" className="text-xs font-medium text-[#172B40] dark:text-white">
+              <label htmlFor="tx-cash" className="text-xs font-medium text-[#1C160C] dark:text-white">
                 Cash Amount ($)
               </label>
               {available && (
-                <span className="text-[11px] font-mono text-[#66788A] dark:text-[#9AABBE]">
+                <span className="text-[11px] font-mono text-[#6B5F4B] dark:text-[#B0A38A]">
                   Avail: {formatMoney(available.money, false)}
                 </span>
               )}
@@ -516,7 +516,7 @@ export function TransfersPage({
               value={cashInput}
               onChange={(e) => setCashInput(e.target.value)}
               placeholder="0"
-              className="w-full min-h-[46px] sm:min-h-[42px] px-3.5 py-2.5 text-base sm:text-sm font-mono rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+              className="w-full min-h-[46px] sm:min-h-[42px] px-3.5 py-2.5 text-base sm:text-sm font-mono rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#9A6B0A]"
             />
             <div className="grid grid-cols-4 gap-1.5 mt-2">
               {FRACTIONS.map((f) => (
@@ -525,7 +525,7 @@ export function TransfersPage({
                   type="button"
                   disabled={!available || (available.money ?? 0) <= 0}
                   onClick={() => applyCashFraction(f.value)}
-                  className="min-h-[38px] sm:min-h-[30px] rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#1A2C41] hover:border-[#087F5B] text-[11px] font-mono font-semibold text-[#172B40] dark:text-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                  className="min-h-[38px] sm:min-h-[30px] rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#201B12] hover:border-[#9A6B0A] text-[11px] font-mono font-semibold text-[#1C160C] dark:text-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                 >
                   {f.label}
                 </button>
@@ -536,11 +536,11 @@ export function TransfersPage({
           {/* Resource lines + quick-fill */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-medium text-[#172B40] dark:text-white">Resources</span>
+              <span className="text-xs font-medium text-[#1C160C] dark:text-white">Resources</span>
               <button
                 type="button"
                 onClick={addResourceLine}
-                className="min-h-[38px] sm:min-h-[30px] px-2.5 rounded-lg inline-flex items-center gap-1 text-xs font-semibold text-[#087F5B] dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 cursor-pointer"
+                className="min-h-[38px] sm:min-h-[30px] px-2.5 rounded-lg inline-flex items-center gap-1 text-xs font-semibold text-[#9A6B0A] dark:text-[#E5BE4E] hover:bg-emerald-50 dark:hover:bg-emerald-950/40 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" /> Add Resource
               </button>
@@ -551,7 +551,7 @@ export function TransfersPage({
                 return (
                   <div
                     key={idx}
-                    className="p-3 rounded-xl border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB]/60 dark:bg-[#0B1420]/60 space-y-2"
+                    className="p-3 rounded-xl border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0]/60 dark:bg-[#0C0A07]/60 space-y-2"
                   >
                     <div className="flex items-center gap-2">
                       <select
@@ -562,7 +562,7 @@ export function TransfersPage({
                           next[idx] = { ...next[idx], resource: e.target.value as ResourceKey };
                           setResourceLines(next);
                         }}
-                        className="w-36 sm:w-40 min-h-[44px] sm:min-h-[36px] px-2.5 py-2 text-base sm:text-xs rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-white dark:bg-[#132235] text-[#172B40] dark:text-white"
+                        className="w-36 sm:w-40 min-h-[44px] sm:min-h-[36px] px-2.5 py-2 text-base sm:text-xs rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-white dark:bg-[#15120C] text-[#1C160C] dark:text-white"
                       >
                         {NON_CASH_RESOURCES.map((d) => (
                           <option key={d.id} value={d.id}>
@@ -582,19 +582,19 @@ export function TransfersPage({
                           setResourceLines(next);
                         }}
                         placeholder="Quantity"
-                        className="flex-1 min-w-0 min-h-[44px] sm:min-h-[36px] px-3 py-2 text-base sm:text-xs font-mono rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-white dark:bg-[#132235] text-[#172B40] dark:text-white"
+                        className="flex-1 min-w-0 min-h-[44px] sm:min-h-[36px] px-3 py-2 text-base sm:text-xs font-mono rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-white dark:bg-[#15120C] text-[#1C160C] dark:text-white"
                       />
                       <button
                         type="button"
                         aria-label="Remove resource row"
                         onClick={() => setResourceLines(resourceLines.filter((_, i) => i !== idx))}
-                        className="min-w-[44px] min-h-[44px] sm:min-w-[34px] sm:min-h-[34px] flex items-center justify-center rounded-lg text-[#66788A] hover:text-[#C43E4B] hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer"
+                        className="min-w-[44px] min-h-[44px] sm:min-w-[34px] sm:min-h-[34px] flex items-center justify-center rounded-lg text-[#6B5F4B] hover:text-[#C43E4B] hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[11px] font-mono text-[#66788A] dark:text-[#9AABBE]">
+                      <span className="text-[11px] font-mono text-[#6B5F4B] dark:text-[#B0A38A]">
                         Avail: {formatResourceQty(availQty)}
                       </span>
                       <div className="flex items-center gap-1">
@@ -604,7 +604,7 @@ export function TransfersPage({
                             type="button"
                             disabled={availQty <= 0}
                             onClick={() => applyResourceFraction(idx, line.resource, f.value)}
-                            className="min-h-[32px] sm:min-h-[24px] px-2 rounded border border-[#E2E8F0] dark:border-[#293C51] bg-white dark:bg-[#132235] text-[10px] font-mono font-semibold text-[#172B40] dark:text-white disabled:opacity-40 cursor-pointer"
+                            className="min-h-[32px] sm:min-h-[24px] px-2 rounded border border-[#E6DEC9] dark:border-[#352C1D] bg-white dark:bg-[#15120C] text-[10px] font-mono font-semibold text-[#1C160C] dark:text-white disabled:opacity-40 cursor-pointer"
                           >
                             {f.label}
                           </button>
@@ -621,7 +621,7 @@ export function TransfersPage({
           <div className="space-y-2.5">
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="tx-reason" className="block text-xs font-medium text-[#172B40] dark:text-white mb-1.5">
+                <label htmlFor="tx-reason" className="block text-xs font-medium text-[#1C160C] dark:text-white mb-1.5">
                   {isMemberGrantRequest ? 'Grant Purpose' : 'Reason'}
                 </label>
                 <input
@@ -636,11 +636,11 @@ export function TransfersPage({
                         ? 'e.g. approved project funding'
                         : 'Personal withdrawal'
                   }
-                  className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-base sm:text-sm rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white"
+                  className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-base sm:text-sm rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white"
                 />
               </div>
               <div>
-                <label htmlFor="tx-note" className="block text-xs font-medium text-[#172B40] dark:text-white mb-1.5">
+                <label htmlFor="tx-note" className="block text-xs font-medium text-[#1C160C] dark:text-white mb-1.5">
                   In-Game Bank Note (Optional)
                 </label>
                 <input
@@ -649,7 +649,7 @@ export function TransfersPage({
                   value={gameNote}
                   onChange={(e) => setGameNote(e.target.value)}
                   placeholder="e.g. #city-build"
-                  className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-base sm:text-sm rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white"
+                  className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-base sm:text-sm rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white"
                 />
               </div>
             </div>
@@ -661,8 +661,8 @@ export function TransfersPage({
                   onClick={() => setReason(chip)}
                   className={`min-h-[34px] sm:min-h-[28px] px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-colors cursor-pointer ${
                     reason === chip
-                      ? 'bg-[#10243A] text-white border-[#10243A] dark:bg-[#087F5B] dark:border-[#087F5B]'
-                      : 'border-[#E2E8F0] dark:border-[#293C51] text-[#66788A] dark:text-[#9AABBE] hover:border-[#087F5B]'
+                      ? 'bg-[#21190B] text-white border-[#21190B] dark:bg-[#9A6B0A] dark:border-[#9A6B0A]'
+                      : 'border-[#E6DEC9] dark:border-[#352C1D] text-[#6B5F4B] dark:text-[#B0A38A] hover:border-[#9A6B0A]'
                   }`}
                 >
                   {chip}
@@ -676,7 +676,7 @@ export function TransfersPage({
               type="button"
               disabled={!fundCheck.valid}
               onClick={() => setReviewOpen(true)}
-              className="w-full sm:w-auto min-h-[46px] sm:min-h-[40px] px-6 py-2.5 text-sm font-semibold text-white bg-[#087F5B] hover:bg-[#06694b] rounded-lg disabled:opacity-45 cursor-pointer disabled:cursor-not-allowed"
+              className="w-full sm:w-auto min-h-[46px] sm:min-h-[40px] px-6 py-2.5 text-sm font-semibold text-white bg-[#9A6B0A] hover:bg-[#7E5606] rounded-lg disabled:opacity-45 cursor-pointer disabled:cursor-not-allowed"
             >
               {isMemberGrantRequest ? 'Review Grant Request' : canStaffTransfer ? 'Review Transfer' : 'Review Withdrawal'}
             </button>
@@ -684,36 +684,36 @@ export function TransfersPage({
         </div>
 
         {/* Live Preview Sidebar */}
-        <div className="lg:col-span-5 bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-4 sm:p-6 space-y-4">
-          <h3 className="text-sm font-semibold text-[#10243A] dark:text-white">
+        <div className="lg:col-span-5 bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl p-4 sm:p-6 space-y-4">
+          <h3 className="text-sm font-semibold text-[#21190B] dark:text-white">
             {isMemberGrantRequest ? 'Grant Request Preview' : 'Live Balance Preview'}
           </h3>
-          <div className="text-xs space-y-2 pb-3 border-b border-[#E2E8F0] dark:border-[#293C51]">
+          <div className="text-xs space-y-2 pb-3 border-b border-[#E6DEC9] dark:border-[#352C1D]">
             <div className="flex justify-between gap-2">
-              <span className="text-[#66788A]">Funding Account</span>
-              <span className="font-medium text-[#172B40] dark:text-white text-right">{fundingAccount?.ownerName ?? '—'}</span>
+              <span className="text-[#6B5F4B]">Funding Account</span>
+              <span className="font-medium text-[#1C160C] dark:text-white text-right">{fundingAccount?.ownerName ?? '—'}</span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-[#66788A]">Recipient</span>
-              <span className="font-medium text-[#172B40] dark:text-white text-right">
+              <span className="text-[#6B5F4B]">Recipient</span>
+              <span className="font-medium text-[#1C160C] dark:text-white text-right">
                 {recipientEntity?.name ?? user.displayName} (#{resolvedRecipientGameId || '—'})
               </span>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-[#66788A]">Approval Path</span>
-              <span className={`font-mono font-semibold ${autoApprovalPreview.eligible ? 'text-[#087F5B] dark:text-emerald-400' : 'text-[#172B40] dark:text-white'}`}>
+              <span className="text-[#6B5F4B]">Approval Path</span>
+              <span className={`font-mono font-semibold ${autoApprovalPreview.eligible ? 'text-[#9A6B0A] dark:text-[#E5BE4E]' : 'text-[#1C160C] dark:text-white'}`}>
                 {autoApprovalPreview.eligible ? 'Auto-Approved' : `${requiredApprovals} Manual`}
               </span>
             </div>
             {store.policies.autoApproveEnabled && (
-              <p className="text-[11px] text-[#66788A] dark:text-[#9AABBE]">
+              <p className="text-[11px] text-[#6B5F4B] dark:text-[#B0A38A]">
                 Instant approval limit: up to {formatMoney(store.policies.autoApproveMaxCash ?? 0, false)} cash from withdrawable deposits (taxes excluded).
               </p>
             )}
           </div>
 
           {isMemberGrantRequest && (
-            <p className="text-xs text-[#66788A] dark:text-[#9AABBE]">
+            <p className="text-xs text-[#6B5F4B] dark:text-[#B0A38A]">
               Staff review grant requests against available treasury funds. Treasury balances are not shown here.
             </p>
           )}
@@ -721,12 +721,12 @@ export function TransfersPage({
           {available && (
             <div className="space-y-2 text-xs">
               <div className="flex justify-between">
-                <span className="text-[#66788A]">Withdrawable Deposits (No Taxes)</span>
-                <span className="font-mono text-[#172B40] dark:text-white">{formatMoney(available.money, false)}</span>
+                <span className="text-[#6B5F4B]">Withdrawable Deposits (No Taxes)</span>
+                <span className="font-mono text-[#1C160C] dark:text-white">{formatMoney(available.money, false)}</span>
               </div>
               {reserved && reserved.money > 0 && (
                 <div className="flex justify-between">
-                  <span className="text-[#66788A]">Currently Reserved</span>
+                  <span className="text-[#6B5F4B]">Currently Reserved</span>
                   <span className="font-mono text-amber-700 dark:text-amber-400">{formatMoney(reserved.money, false)}</span>
                 </div>
               )}
@@ -736,7 +736,7 @@ export function TransfersPage({
                 const rem = avail - (amt ?? 0);
                 return (
                   <div key={key} className="flex justify-between">
-                    <span className="text-[#66788A]">After {RESOURCE_MAP[key].displayName}</span>
+                    <span className="text-[#6B5F4B]">After {RESOURCE_MAP[key].displayName}</span>
                     <span className={`font-mono font-semibold ${rem < 0 ? 'text-[#C43E4B]' : 'text-[#16805D] dark:text-emerald-400'}`}>
                       {key === 'money' ? formatMoney(rem, false) : formatResourceQty(rem)}
                     </span>
@@ -760,8 +760,8 @@ export function TransfersPage({
             </div>
           )}
 
-          <div className="pt-2 border-t border-[#E2E8F0] dark:border-[#293C51]">
-            <p className="text-[11px] text-[#66788A] dark:text-[#9AABBE] leading-relaxed">
+          <div className="pt-2 border-t border-[#E6DEC9] dark:border-[#352C1D]">
+            <p className="text-[11px] text-[#6B5F4B] dark:text-[#B0A38A] leading-relaxed">
               {isMemberGrantRequest
                 ? 'Flow: Submit grant request · Staff review and approval · Payout sent from the alliance treasury.'
                 : 'Flow: Submit request · Approval by authorized staff · Payout sent via Bot Key or prefilled P&amp;W bank link · Confirmed with bankrec ID.'}
@@ -789,13 +789,13 @@ export function TransfersPage({
       </div>
 
       {/* Inline My Active & Recent Requests */}
-      <section className="bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-4 sm:p-6 space-y-4">
+      <section className="bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl p-4 sm:p-6 space-y-4">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-semibold text-[#10243A] dark:text-white">
+            <h3 className="text-sm font-semibold text-[#21190B] dark:text-white">
               {mode === 'grant_request' ? 'My Grant Requests' : mode === 'staff' ? 'My Transfer Requests' : 'My Withdrawals'}
             </h3>
-            <p className="text-xs text-[#66788A] dark:text-[#9AABBE]">
+            <p className="text-xs text-[#6B5F4B] dark:text-[#B0A38A]">
               {mode === 'grant_request'
                 ? 'Track requests for alliance treasury grants.'
                 : 'Cancel a pending request to release its reserved funds.'}
@@ -806,7 +806,7 @@ export function TransfersPage({
               href={buildPnwAllianceBankUrl(allianceId)}
               target="_blank"
               rel="noreferrer"
-              className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-[#087F5B] hover:underline"
+              className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-[#9A6B0A] hover:underline"
             >
               <span>Open P&amp;W Bank</span>
               <ExternalLink className="w-3 h-3" />
@@ -815,28 +815,28 @@ export function TransfersPage({
         </div>
 
         {myRequests.length === 0 ? (
-          <p className="text-xs text-[#66788A] py-6 text-center">
+          <p className="text-xs text-[#6B5F4B] py-6 text-center">
             {mode === 'grant_request' ? 'No grant requests yet.' : mode === 'staff' ? 'No transfer requests yet.' : 'No withdrawals yet.'}
           </p>
         ) : (
-          <div className="divide-y divide-[#E2E8F0] dark:divide-[#293C51]">
+          <div className="divide-y divide-[#E6DEC9] dark:divide-[#352C1D]">
             {myRequests.map((r) => {
               const canCancel = r.status === 'pending_approval' || r.status === 'approved';
               return (
                 <div key={r.id} className="py-3.5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-xs font-semibold text-[#10243A] dark:text-white">{r.requestRef}</span>
+                      <span className="font-mono text-xs font-semibold text-[#21190B] dark:text-white">{r.requestRef}</span>
                       <StatusBadge status={r.status} />
-                      <span className="text-[11px] text-[#66788A]">{formatDateTime(r.createdAt)}</span>
+                      <span className="text-[11px] text-[#6B5F4B]">{formatDateTime(r.createdAt)}</span>
                     </div>
-                    <p className="text-sm font-medium text-[#172B40] dark:text-white tabular-nums">
+                    <p className="text-sm font-medium text-[#1C160C] dark:text-white tabular-nums">
                       {r.amounts.money ? formatMoney(r.amounts.money, false) : '$0'}
                       {summarizeResources(r.amounts) !== '—' && (
-                        <span className="text-xs font-normal text-[#66788A] dark:text-[#9AABBE]"> · {summarizeResources(r.amounts)}</span>
+                        <span className="text-xs font-normal text-[#6B5F4B] dark:text-[#B0A38A]"> · {summarizeResources(r.amounts)}</span>
                       )}
                     </p>
-                    <p className="text-xs text-[#66788A] dark:text-[#9AABBE]">
+                    <p className="text-xs text-[#6B5F4B] dark:text-[#B0A38A]">
                       {r.transferType === 'grant_payment' ? 'Grant' : 'Withdrawal'} · {r.reason}
                       {r.gameRecordRef ? ` · Bankrec #${r.gameRecordRef}` : ''}
                     </p>
@@ -871,30 +871,30 @@ export function TransfersPage({
         }
       >
         <div className="space-y-4 text-xs">
-          <div className="p-4 rounded-xl bg-[#F5F7FB] dark:bg-[#1A2C41] space-y-2">
+          <div className="p-4 rounded-xl bg-[#FAF7F0] dark:bg-[#201B12] space-y-2">
             <div className="flex justify-between gap-2">
-              <span className="text-[#66788A]">Recipient</span>
-              <strong className="text-[#172B40] dark:text-white text-right">
+              <span className="text-[#6B5F4B]">Recipient</span>
+              <strong className="text-[#1C160C] dark:text-white text-right">
                 {recipientEntity?.name ?? user.displayName} (#{resolvedRecipientGameId})
               </strong>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-[#66788A]">Cash</span>
-              <strong className="font-mono text-[#172B40] dark:text-white">{formatMoney(amounts.money ?? 0)}</strong>
+              <span className="text-[#6B5F4B]">Cash</span>
+              <strong className="font-mono text-[#1C160C] dark:text-white">{formatMoney(amounts.money ?? 0)}</strong>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-[#66788A]">Resources</span>
-              <strong className="text-[#172B40] dark:text-white text-right">{summarizeResources(amounts, 6)}</strong>
+              <span className="text-[#6B5F4B]">Resources</span>
+              <strong className="text-[#1C160C] dark:text-white text-right">{summarizeResources(amounts, 6)}</strong>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-[#66788A]">Approval Path</span>
-              <strong className={autoApprovalPreview.eligible ? 'text-[#087F5B] dark:text-emerald-400' : 'text-[#172B40] dark:text-white'}>
+              <span className="text-[#6B5F4B]">Approval Path</span>
+              <strong className={autoApprovalPreview.eligible ? 'text-[#9A6B0A] dark:text-[#E5BE4E]' : 'text-[#1C160C] dark:text-white'}>
                 {autoApprovalPreview.eligible ? 'Auto-Approved (Instant)' : `${requiredApprovals} manual approval(s)`}
               </strong>
             </div>
             <div className="flex justify-between gap-2">
-              <span className="text-[#66788A]">Reason</span>
-              <strong className="text-[#172B40] dark:text-white text-right">
+              <span className="text-[#6B5F4B]">Reason</span>
+              <strong className="text-[#1C160C] dark:text-white text-right">
                 {reason.trim() || (isMemberGrantRequest ? 'Member grant request' : canStaffTransfer ? 'Authorized alliance transfer' : 'Member withdrawal')}
               </strong>
             </div>
@@ -903,7 +903,7 @@ export function TransfersPage({
             <button
               type="button"
               onClick={() => setReviewOpen(false)}
-              className="min-h-[44px] sm:min-h-[38px] px-4 py-2 text-xs font-medium rounded-lg border border-[#E2E8F0] dark:border-[#293C51] cursor-pointer"
+              className="min-h-[44px] sm:min-h-[38px] px-4 py-2 text-xs font-medium rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] cursor-pointer"
             >
               Back
             </button>
@@ -911,7 +911,7 @@ export function TransfersPage({
               type="button"
               disabled={busy}
               onClick={handleSubmit}
-              className="min-h-[44px] sm:min-h-[38px] px-5 py-2 text-xs font-semibold text-white bg-[#087F5B] hover:bg-[#06694b] rounded-lg disabled:opacity-60 cursor-pointer"
+              className="min-h-[44px] sm:min-h-[38px] px-5 py-2 text-xs font-semibold text-white bg-[#9A6B0A] hover:bg-[#7E5606] rounded-lg disabled:opacity-60 cursor-pointer"
             >
               {busy
                 ? 'Submitting...'
@@ -1016,8 +1016,8 @@ export function TransferQueuePage({
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-xl sm:text-2xl font-display font-bold text-[#10243A] dark:text-white">Transfer, Withdrawal &amp; Grant Queue</h2>
-        <p className="text-xs sm:text-sm text-[#66788A] dark:text-[#9AABBE] mt-0.5">
+        <h2 className="text-xl sm:text-2xl font-display font-bold text-[#21190B] dark:text-white">Transfer, Withdrawal &amp; Grant Queue</h2>
+        <p className="text-xs sm:text-sm text-[#6B5F4B] dark:text-[#B0A38A] mt-0.5">
           {botKeyReady
             ? 'P&W Bot Key is connected: send approved payouts through the API or use the prefilled link.'
             : 'API payouts need a P&W Bot Key configured in Game Integration. Otherwise, use the prefilled link and match its bank record ID.'}
@@ -1042,8 +1042,8 @@ export function TransferQueuePage({
             onClick={() => setFilter(k)}
             className={`min-h-[40px] sm:min-h-[34px] px-3.5 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap shrink-0 cursor-pointer ${
               filter === k
-                ? 'bg-[#10243A] text-white dark:bg-[#087F5B]'
-                : 'bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] text-[#66788A]'
+                ? 'bg-[#21190B] text-white dark:bg-[#9A6B0A]'
+                : 'bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] text-[#6B5F4B]'
             }`}
           >
             {label}
@@ -1053,7 +1053,7 @@ export function TransferQueuePage({
 
       <div className="space-y-3">
         {list.length === 0 ? (
-          <div className="bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-8 text-center text-xs text-[#66788A]">
+          <div className="bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl p-8 text-center text-xs text-[#6B5F4B]">
             No requests in this queue filter.
           </div>
         ) : (
@@ -1071,17 +1071,17 @@ export function TransferQueuePage({
             return (
               <div
                 key={r.id}
-                className="bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl p-4 sm:p-5 flex flex-col gap-4"
+                className="bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl p-4 sm:p-5 flex flex-col gap-4"
               >
                 <div className="space-y-1.5 min-w-0">
                   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                    <span className="font-mono text-sm font-bold text-[#10243A] dark:text-white">{r.requestRef}</span>
+                    <span className="font-mono text-sm font-bold text-[#21190B] dark:text-white">{r.requestRef}</span>
                     <StatusBadge status={r.status} />
-                    <span className="text-[11px] text-[#66788A]">
+                    <span className="text-[11px] text-[#6B5F4B]">
                       {r.approvals.length}/{r.requiredApprovals} approvals · {formatDateTime(r.createdAt)}
                     </span>
                   </div>
-                  <p className="text-sm font-medium text-[#172B40] dark:text-white">
+                  <p className="text-sm font-medium text-[#1C160C] dark:text-white">
                     {r.recipientType === 'nation' && r.recipientGameId > 0 ? (
                       <a
                         href={buildPnwNationUrl(r.recipientGameId)}
@@ -1099,10 +1099,10 @@ export function TransferQueuePage({
                       {r.amounts.money ? formatMoney(r.amounts.money, false) : '$0'}
                     </span>
                     {summarizeResources(r.amounts) !== '—' && (
-                      <span className="text-[#66788A] dark:text-[#9AABBE]"> · {summarizeResources(r.amounts)}</span>
+                      <span className="text-[#6B5F4B] dark:text-[#B0A38A]"> · {summarizeResources(r.amounts)}</span>
                     )}
                   </p>
-                  <p className="text-xs text-[#66788A] dark:text-[#9AABBE]">
+                  <p className="text-xs text-[#6B5F4B] dark:text-[#B0A38A]">
                     {r.transferType === 'grant_payment' ? 'Grant · ' : ''}{r.reason} · From {r.fundingAccountLabel}
                     {r.gameRecordRef ? ` · Bankrec #${r.gameRecordRef}` : ''}
                   </p>
@@ -1116,7 +1116,7 @@ export function TransferQueuePage({
                         type="button"
                         disabled={isBusy}
                         onClick={() => handleApprove(r.id)}
-                        className="min-h-[44px] sm:min-h-[36px] px-4 py-2 text-xs font-semibold text-white bg-[#087F5B] hover:bg-[#06694b] rounded-lg disabled:opacity-50 cursor-pointer"
+                        className="min-h-[44px] sm:min-h-[36px] px-4 py-2 text-xs font-semibold text-white bg-[#9A6B0A] hover:bg-[#7E5606] rounded-lg disabled:opacity-50 cursor-pointer"
                       >
                         Approve
                       </button>
@@ -1138,7 +1138,7 @@ export function TransferQueuePage({
                           type="button"
                           disabled={isBusy}
                           onClick={() => handleExecuteBotPayout(r)}
-                          className="min-h-[44px] sm:min-h-[36px] px-4 py-2 text-xs font-semibold text-white bg-[#087F5B] hover:bg-[#06694b] rounded-lg inline-flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                          className="min-h-[44px] sm:min-h-[36px] px-4 py-2 text-xs font-semibold text-white bg-[#9A6B0A] hover:bg-[#7E5606] rounded-lg inline-flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer"
                         >
                           <Send className="w-3.5 h-3.5" />
                           <span>{isBusy ? 'Sending...' : 'Send via Bot Key'}</span>
@@ -1149,7 +1149,7 @@ export function TransferQueuePage({
                           href={prefilledUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="min-h-[44px] sm:min-h-[36px] px-4 py-2 text-xs font-semibold text-white bg-[#10243A] hover:bg-[#091827] dark:bg-[#1E3A5F] rounded-lg inline-flex items-center justify-center gap-1.5"
+                          className="min-h-[44px] sm:min-h-[36px] px-4 py-2 text-xs font-semibold text-white bg-[#21190B] hover:bg-[#140F06] dark:bg-[#33250E] rounded-lg inline-flex items-center justify-center gap-1.5"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                           <span>Open Prefilled P&amp;W Payout</span>
@@ -1162,9 +1162,9 @@ export function TransferQueuePage({
                           setConfirmTarget(r);
                           setGameRefInput('');
                         }}
-                        className="min-h-[44px] sm:min-h-[36px] px-4 py-2 text-xs font-medium text-[#172B40] dark:text-white border border-[#E2E8F0] dark:border-[#293C51] hover:bg-[#F5F7FB] dark:hover:bg-[#1A2C41] rounded-lg inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="min-h-[44px] sm:min-h-[36px] px-4 py-2 text-xs font-medium text-[#1C160C] dark:text-white border border-[#E6DEC9] dark:border-[#352C1D] hover:bg-[#FAF7F0] dark:hover:bg-[#201B12] rounded-lg inline-flex items-center justify-center gap-1.5 cursor-pointer"
                       >
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#087F5B]" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#9A6B0A]" />
                         <span>Match Bankrec ID</span>
                       </button>
                     </>
@@ -1183,13 +1183,13 @@ export function TransferQueuePage({
         subtitle="Paste the Politics & War bank record ID to finalize this withdrawal."
       >
         <div className="space-y-4 text-xs">
-          <div className="p-3.5 rounded-xl bg-[#F5F7FB] dark:bg-[#1A2C41] leading-relaxed">
+          <div className="p-3.5 rounded-xl bg-[#FAF7F0] dark:bg-[#201B12] leading-relaxed">
             Sending <strong>{confirmTarget?.amounts.money ? formatMoney(confirmTarget.amounts.money) : '$0'}</strong>
             {confirmTarget && summarizeResources(confirmTarget.amounts) !== '—' && ` and ${summarizeResources(confirmTarget.amounts)}`}{' '}
             to <strong>{confirmTarget?.recipientName} (#{confirmTarget?.recipientGameId})</strong>.
           </div>
           <div>
-            <label htmlFor="game-ref-input" className="block font-medium text-[#172B40] dark:text-white mb-1.5">
+            <label htmlFor="game-ref-input" className="block font-medium text-[#1C160C] dark:text-white mb-1.5">
               Politics &amp; War Bank Record ID
             </label>
             <input
@@ -1199,9 +1199,9 @@ export function TransferQueuePage({
               value={gameRefInput}
               onChange={(e) => setGameRefInput(e.target.value)}
               placeholder="e.g. 12345678"
-              className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 font-mono text-base sm:text-sm rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-white dark:bg-[#0B1420] text-[#172B40] dark:text-white"
+              className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 font-mono text-base sm:text-sm rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-white dark:bg-[#0C0A07] text-[#1C160C] dark:text-white"
             />
-            <p className="mt-1 text-[11px] text-[#66788A] dark:text-[#9AABBE]">
+            <p className="mt-1 text-[11px] text-[#6B5F4B] dark:text-[#B0A38A]">
               This is the transfer record ID shown in your Politics &amp; War bank activity. It identifies the payout; it is not an amount or fee.
             </p>
           </div>
@@ -1209,14 +1209,14 @@ export function TransferQueuePage({
             <button
               type="button"
               onClick={() => setConfirmTarget(null)}
-              className="min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-lg border border-[#E2E8F0] dark:border-[#293C51] cursor-pointer"
+              className="min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleConfirm}
-              className="min-h-[44px] sm:min-h-[38px] px-5 py-2 font-semibold text-white bg-[#087F5B] hover:bg-[#06694B] rounded-lg cursor-pointer"
+              className="min-h-[44px] sm:min-h-[38px] px-5 py-2 font-semibold text-white bg-[#9A6B0A] hover:bg-[#7E5606] rounded-lg cursor-pointer"
             >
               Finalize Transfer
             </button>

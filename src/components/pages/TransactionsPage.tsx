@@ -127,15 +127,15 @@ export function TransactionsPage({
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-display font-bold text-[#10243A] dark:text-white">Transaction History</h2>
-          <p className="text-xs text-[#66788A] dark:text-[#9AABBE] mt-0.5">
+          <h2 className="text-2xl font-display font-bold text-[#21190B] dark:text-white">Transaction History</h2>
+          <p className="text-xs text-[#6B5F4B] dark:text-[#B0A38A] mt-0.5">
             {filtered.length} matching records · Click any hashtag to filter
           </p>
         </div>
         <button
           type="button"
           onClick={handleExport}
-          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#172B40] dark:text-white bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] hover:border-[#087F5B] rounded-lg cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#1C160C] dark:text-white bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] hover:border-[#9A6B0A] rounded-lg cursor-pointer"
         >
           <Download className="w-3.5 h-3.5" />
           <span>Export CSV</span>
@@ -154,8 +154,8 @@ export function TransactionsPage({
             }}
             className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
               quickCat === f.value
-                ? 'bg-[#10243A] text-white dark:bg-[#087F5B]'
-                : 'bg-white dark:bg-[#132235] text-[#66788A] dark:text-[#9AABBE] border border-[#E2E8F0] dark:border-[#293C51] hover:text-[#10243A] dark:hover:text-white'
+                ? 'bg-[#21190B] text-white dark:bg-[#9A6B0A]'
+                : 'bg-white dark:bg-[#15120C] text-[#6B5F4B] dark:text-[#B0A38A] border border-[#E6DEC9] dark:border-[#352C1D] hover:text-[#21190B] dark:hover:text-white'
             }`}
           >
             {f.label}
@@ -164,9 +164,9 @@ export function TransactionsPage({
       </div>
 
       {/* Search & Multi-filter bar */}
-      <div className="bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-xl p-4 grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      <div className="bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-xl p-4 grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
         <div className="relative lg:col-span-2">
-          <Search className="w-4 h-4 text-[#66788A] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#6B5F4B] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
@@ -175,7 +175,7 @@ export function TransactionsPage({
               setPage(1);
             }}
             placeholder="Search ID, nation, note, or #tag..."
-            className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+            className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#9A6B0A]"
           />
         </div>
 
@@ -186,7 +186,7 @@ export function TransactionsPage({
             setResourceFilter(e.target.value);
             setPage(1);
           }}
-          className="px-3 py-2 text-xs rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white"
+          className="px-3 py-2 text-xs rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white"
         >
           <option value="">All Resources</option>
           {RESOURCE_REGISTRY.map((r) => (
@@ -201,7 +201,7 @@ export function TransactionsPage({
             setStatusFilter(e.target.value);
             setPage(1);
           }}
-          className="px-3 py-2 text-xs rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white"
+          className="px-3 py-2 text-xs rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white"
         >
           <option value="">All Statuses</option>
           <option value="completed">Completed</option>
@@ -218,13 +218,13 @@ export function TransactionsPage({
             setPage(1);
           }}
           placeholder="Min cash ($)"
-          className="px-3 py-2 text-xs rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white"
+          className="px-3 py-2 text-xs rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white"
         />
       </div>
 
       {tagFilter && (
         <div className="flex items-center gap-2 text-xs">
-          <span className="text-[#66788A] dark:text-[#9AABBE]">Active hashtag filter:</span>
+          <span className="text-[#6B5F4B] dark:text-[#B0A38A]">Active hashtag filter:</span>
           <TagPill tag={tagFilter} tagDefs={store.tags} active />
           <button
             type="button"
@@ -232,7 +232,7 @@ export function TransactionsPage({
               setTagFilter('');
               onClearInitialTag?.();
             }}
-            className="inline-flex items-center gap-1 text-[#66788A] hover:text-[#172B40] dark:hover:text-white cursor-pointer"
+            className="inline-flex items-center gap-1 text-[#6B5F4B] hover:text-[#1C160C] dark:hover:text-white cursor-pointer"
           >
             <X className="w-3.5 h-3.5" /> Clear
           </button>
@@ -240,7 +240,7 @@ export function TransactionsPage({
       )}
 
       {/* Table */}
-      <div className="bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] rounded-2xl overflow-hidden">
+      <div className="bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] rounded-2xl overflow-hidden">
         {rows.length === 0 ? (
           <div className="p-6">
             <EmptyState
@@ -257,7 +257,7 @@ export function TransactionsPage({
                     setStatusFilter('');
                     setMinCash('');
                   }}
-                  className="px-4 py-2 text-xs font-semibold bg-[#10243A] text-white rounded-lg cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold bg-[#21190B] text-white rounded-lg cursor-pointer"
                 >
                   Reset Filters
                 </button>
@@ -269,56 +269,56 @@ export function TransactionsPage({
             <div className="overflow-x-auto">
               <table className="w-full text-xs">
                 <thead>
-                  <tr className="text-left text-[#66788A] dark:text-[#9AABBE] bg-[#F5F7FB] dark:bg-[#0B1420]/60 border-b border-[#E2E8F0] dark:border-[#293C51]">
+                  <tr className="text-left text-[#6B5F4B] dark:text-[#B0A38A] bg-[#FAF7F0] dark:bg-[#0C0A07]/60 border-b border-[#E6DEC9] dark:border-[#352C1D]">
                     <th className="py-3 pl-5 pr-3 font-medium">ID</th>
                     <th className="py-3 px-3 font-medium">
-                      <button type="button" onClick={() => handleSort('date')} className="hover:text-[#10243A] dark:hover:text-white cursor-pointer">
+                      <button type="button" onClick={() => handleSort('date')} className="hover:text-[#21190B] dark:hover:text-white cursor-pointer">
                         Date {sortBy === 'date' ? (sortDir === 'desc' ? '↓' : '↑') : ''}
                       </button>
                     </th>
                     <th className="py-3 px-3 font-medium">
-                      <button type="button" onClick={() => handleSort('type')} className="hover:text-[#10243A] dark:hover:text-white cursor-pointer">
+                      <button type="button" onClick={() => handleSort('type')} className="hover:text-[#21190B] dark:hover:text-white cursor-pointer">
                         Type {sortBy === 'type' ? (sortDir === 'desc' ? '↓' : '↑') : ''}
                       </button>
                     </th>
                     <th className="py-3 px-3 font-medium">Sender</th>
                     <th className="py-3 px-3 font-medium">Receiver</th>
                     <th className="py-3 px-3 font-medium text-right">
-                      <button type="button" onClick={() => handleSort('cash')} className="hover:text-[#10243A] dark:hover:text-white cursor-pointer">
+                      <button type="button" onClick={() => handleSort('cash')} className="hover:text-[#21190B] dark:hover:text-white cursor-pointer">
                         Cash {sortBy === 'cash' ? (sortDir === 'desc' ? '↓' : '↑') : ''}
                       </button>
                     </th>
                     <th className="py-3 px-3 font-medium">Resources</th>
                     <th className="py-3 px-3 font-medium">Tags</th>
                     <th className="py-3 pl-3 pr-5 font-medium">
-                      <button type="button" onClick={() => handleSort('status')} className="hover:text-[#10243A] dark:hover:text-white cursor-pointer">
+                      <button type="button" onClick={() => handleSort('status')} className="hover:text-[#21190B] dark:hover:text-white cursor-pointer">
                         Status {sortBy === 'status' ? (sortDir === 'desc' ? '↓' : '↑') : ''}
                       </button>
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#293C51]">
+                <tbody className="divide-y divide-[#E6DEC9] dark:divide-[#352C1D]">
                   {rows.map((tx) => (
                     <tr
                       key={tx.id}
                       onClick={() => onSelectTransaction(tx)}
-                      className="hover:bg-[#F5F7FB] dark:hover:bg-[#1A2C41]/60 transition-colors cursor-pointer"
+                      className="hover:bg-[#FAF7F0] dark:hover:bg-[#201B12]/60 transition-colors cursor-pointer"
                     >
-                      <td className="py-3 pl-5 pr-3 font-mono text-[#66788A] dark:text-[#9AABBE] whitespace-nowrap">
+                      <td className="py-3 pl-5 pr-3 font-mono text-[#6B5F4B] dark:text-[#B0A38A] whitespace-nowrap">
                         {tx.transactionRef}
                       </td>
-                      <td className="py-3 px-3 text-[#66788A] dark:text-[#9AABBE] whitespace-nowrap">
+                      <td className="py-3 px-3 text-[#6B5F4B] dark:text-[#B0A38A] whitespace-nowrap">
                         {formatDateTime(tx.gameTimestamp)}
                       </td>
-                      <td className="py-3 px-3 font-medium text-[#172B40] dark:text-white capitalize whitespace-nowrap">
+                      <td className="py-3 px-3 font-medium text-[#1C160C] dark:text-white capitalize whitespace-nowrap">
                         {tx.category.replace('_', ' ')}
                       </td>
-                      <td className="py-3 px-3 text-[#172B40] dark:text-white whitespace-nowrap">{tx.senderName}</td>
-                      <td className="py-3 px-3 text-[#172B40] dark:text-white whitespace-nowrap">{tx.receiverName}</td>
-                      <td className="py-3 px-3 text-right font-mono font-semibold tabular-nums whitespace-nowrap text-[#172B40] dark:text-white">
+                      <td className="py-3 px-3 text-[#1C160C] dark:text-white whitespace-nowrap">{tx.senderName}</td>
+                      <td className="py-3 px-3 text-[#1C160C] dark:text-white whitespace-nowrap">{tx.receiverName}</td>
+                      <td className="py-3 px-3 text-right font-mono font-semibold tabular-nums whitespace-nowrap text-[#1C160C] dark:text-white">
                         {tx.amounts.money ? formatMoney(tx.amounts.money, false) : '—'}
                       </td>
-                      <td className="py-3 px-3 text-[#66788A] dark:text-[#9AABBE] whitespace-nowrap">
+                      <td className="py-3 px-3 text-[#6B5F4B] dark:text-[#B0A38A] whitespace-nowrap">
                         {summarizeResources(tx.amounts, 2)}
                       </td>
                       <td className="py-3 px-3">
@@ -346,14 +346,14 @@ export function TransactionsPage({
               </table>
             </div>
 
-            <div className="px-5 py-3 border-t border-[#E2E8F0] dark:border-[#293C51] flex items-center justify-between text-xs text-[#66788A] dark:text-[#9AABBE]">
+            <div className="px-5 py-3 border-t border-[#E6DEC9] dark:border-[#352C1D] flex items-center justify-between text-xs text-[#6B5F4B] dark:text-[#B0A38A]">
               <span>Page {currentPage} of {totalPages}</span>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   disabled={currentPage <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="px-3 py-1 rounded-md border border-[#E2E8F0] dark:border-[#293C51] disabled:opacity-40 cursor-pointer"
+                  className="px-3 py-1 rounded-md border border-[#E6DEC9] dark:border-[#352C1D] disabled:opacity-40 cursor-pointer"
                 >
                   Previous
                 </button>
@@ -361,7 +361,7 @@ export function TransactionsPage({
                   type="button"
                   disabled={currentPage >= totalPages}
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  className="px-3 py-1 rounded-md border border-[#E2E8F0] dark:border-[#293C51] disabled:opacity-40 cursor-pointer"
+                  className="px-3 py-1 rounded-md border border-[#E6DEC9] dark:border-[#352C1D] disabled:opacity-40 cursor-pointer"
                 >
                   Next
                 </button>

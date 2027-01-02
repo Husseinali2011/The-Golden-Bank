@@ -154,7 +154,7 @@ export function Sidebar({
     if (items.length === 0) return null;
     return (
       <div className="mb-5">
-        <p className="px-3 mb-1.5 text-[11px] font-semibold tracking-wide text-[#66788A] dark:text-[#9AABBE]">
+        <p className="px-3 mb-1.5 text-[11px] font-semibold tracking-wide text-[#6B5F4B] dark:text-[#B0A38A]">
           {title}
         </p>
         <div className="space-y-0.5">
@@ -171,19 +171,19 @@ export function Sidebar({
                 }}
                 className={`w-full flex items-center justify-between gap-2 px-3 py-2 text-[13px] font-medium rounded-lg transition-all duration-150 whitespace-nowrap cursor-pointer active:scale-[0.99] ${
                   active
-                    ? 'bg-[#10243A] text-white dark:bg-[#087F5B] dark:text-white shadow-sm'
-                    : 'text-[#172B40]/80 dark:text-[#E8EFF7]/80 hover:bg-[#F5F7FB] dark:hover:bg-[#1A2C41] hover:text-[#10243A] dark:hover:text-white'
+                    ? 'nav-item-active font-semibold'
+                    : 'text-[#1C160C]/80 dark:text-[#F5EFE1]/80 hover:bg-[#FAF7F0] dark:hover:bg-[#201B12] hover:text-[#21190B] dark:hover:text-[#F5EFE1]'
                 }`}
               >
                 <span className="flex items-center gap-2.5 min-w-0">
-                  <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-[#66788A] dark:text-[#9AABBE]'}`} />
+                  <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white dark:text-[#161005]' : 'text-[#6B5F4B] dark:text-[#B0A38A]'}`} />
                   <span className="truncate">{item.label}</span>
                 </span>
                 {item.badge !== undefined && (
                   <span
                     className={`text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-full ${
                       active
-                        ? 'bg-white/20 text-white'
+                        ? 'bg-white/25 text-white dark:bg-[#161005]/20 dark:text-[#161005]'
                         : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
                     }`}
                   >
@@ -199,8 +199,8 @@ export function Sidebar({
   };
 
   const sidebarContent = (
-    <div className="h-full flex flex-col bg-white dark:bg-[#132235] border-r border-[#E2E8F0] dark:border-[#293C51]">
-      <div className="h-16 px-4 flex items-center justify-between gap-2 border-b border-[#E2E8F0] dark:border-[#293C51] shrink-0">
+    <div className="h-full flex flex-col bg-white dark:bg-[#15120C] border-r border-[#E6DEC9] dark:border-[#352C1D]">
+      <div className="h-16 px-4 flex items-center justify-between gap-2 border-b border-[#E6DEC9] dark:border-[#352C1D] shrink-0">
         <button
           type="button"
           onClick={() => {
@@ -216,10 +216,10 @@ export function Sidebar({
             size="sm"
           />
           <div className="text-left min-w-0">
-            <p className="text-sm font-display font-bold text-[#10243A] dark:text-white truncate">
+            <p className="text-sm font-display font-bold text-[#21190B] dark:text-white truncate">
               {store.branding.bankName}
             </p>
-            <p className="text-[11px] text-[#66788A] dark:text-[#9AABBE] truncate">
+            <p className="text-[11px] text-[#6B5F4B] dark:text-[#B0A38A] truncate">
               {store.branding.allianceName}
             </p>
           </div>
@@ -228,7 +228,7 @@ export function Sidebar({
           type="button"
           onClick={onCloseMobile}
           aria-label="Close navigation"
-          className="lg:hidden p-1.5 rounded-lg text-[#66788A] hover:bg-slate-100 dark:hover:bg-[#1A2C41]"
+          className="lg:hidden p-1.5 rounded-lg text-[#6B5F4B] hover:bg-slate-100 dark:hover:bg-[#201B12]"
         >
           <X className="w-4 h-4" />
         </button>
@@ -240,7 +240,7 @@ export function Sidebar({
         {renderGroup('Admin & Cloud DB', adminItems)}
       </nav>
 
-      <div className="p-3 border-t border-[#E2E8F0] dark:border-[#293C51] space-y-2 text-[11px] text-[#66788A] dark:text-[#9AABBE]">
+      <div className="p-3 border-t border-[#E6DEC9] dark:border-[#352C1D] space-y-2 text-[11px] text-[#6B5F4B] dark:text-[#B0A38A]">
         {onOpenGuide && (
           <button
             type="button"
@@ -248,16 +248,16 @@ export function Sidebar({
               onOpenGuide();
               onCloseMobile();
             }}
-            className="w-full min-h-[40px] sm:min-h-[34px] flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#293C51] text-[#172B40] dark:text-white hover:bg-[#F5F7FB] dark:hover:bg-[#1A2C41] text-xs font-medium cursor-pointer"
+            className="w-full min-h-[40px] sm:min-h-[34px] flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] text-[#1C160C] dark:text-white hover:bg-[#FAF7F0] dark:hover:bg-[#201B12] text-xs font-medium cursor-pointer"
           >
-            <Compass className="w-3.5 h-3.5 text-[#087F5B]" />
+            <Compass className="w-3.5 h-3.5 text-[#9A6B0A] dark:text-[#E5BE4E]" />
             <span>Setup &amp; Banking Guide</span>
           </button>
         )}
-        <div className="flex items-center justify-between px-2 py-1.5 rounded-lg bg-[#F5F7FB] dark:bg-[#1A2C41]">
+        <div className="flex items-center justify-between px-2 py-1.5 rounded-lg bg-[#FAF7F0] dark:bg-[#201B12]">
           <span className="inline-flex items-center gap-1.5 truncate">
             <FileText className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate font-medium text-[#172B40] dark:text-white">{sideLabel}</span>
+            <span className="truncate font-medium text-[#1C160C] dark:text-white">{sideLabel}</span>
           </span>
           {!isOwner && (
             <span className="font-mono shrink-0 ml-2">
@@ -277,7 +277,7 @@ export function Sidebar({
 
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div className="modal-backdrop-enter fixed inset-0 bg-slate-950/65 backdrop-blur-[1px]" onClick={onCloseMobile} />
+          <div className="modal-backdrop-enter fixed inset-0 bg-[#090704]/75 backdrop-blur-[1px]" onClick={onCloseMobile} />
           <div className="modal-panel-enter relative w-72 max-w-[85vw] h-full z-10">{sidebarContent}</div>
         </div>
       )}

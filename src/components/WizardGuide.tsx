@@ -260,8 +260,8 @@ export function WizardGuide({
       <div className="space-y-5">
         {/* Progress bar */}
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs text-[#66788A] dark:text-[#9AABBE]">
-            <span className="font-medium text-[#172B40] dark:text-white">
+          <div className="flex items-center justify-between text-xs text-[#6B5F4B] dark:text-[#B0A38A]">
+            <span className="font-medium text-[#1C160C] dark:text-white">
               Step {stepIndex + 1} of {steps.length}
             </span>
             <span className="font-mono">{Math.round(((stepIndex + 1) / steps.length) * 100)}%</span>
@@ -274,8 +274,8 @@ export function WizardGuide({
                 onClick={() => setStepIndex(idx)}
                 className={`h-1.5 rounded-full transition-colors cursor-pointer ${
                   idx <= stepIndex
-                    ? 'bg-[#087F5B]'
-                    : 'bg-[#E2E8F0] dark:bg-[#293C51]'
+                    ? 'bg-[#9A6B0A]'
+                    : 'bg-[#E6DEC9] dark:bg-[#352C1D]'
                 }`}
               />
             ))}
@@ -283,29 +283,29 @@ export function WizardGuide({
         </div>
 
         {/* Active Step Card */}
-        <div className="rounded-xl border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB]/70 dark:bg-[#0B1420] p-4 sm:p-5 space-y-4">
+        <div className="rounded-xl border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0]/70 dark:bg-[#0C0A07] p-4 sm:p-5 space-y-4">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#10243A] dark:bg-[#087F5B] text-white flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#21190B] dark:bg-[#9A6B0A] text-white flex items-center justify-center shrink-0">
               <Icon className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-medium text-[#087F5B] dark:text-emerald-400">
+              <p className="text-[11px] font-medium text-[#9A6B0A] dark:text-[#E5BE4E]">
                 {current.subtitle}
               </p>
-              <h3 className="text-base sm:text-lg font-display font-semibold text-[#172B40] dark:text-white leading-snug">
+              <h3 className="text-base sm:text-lg font-display font-semibold text-[#1C160C] dark:text-white leading-snug">
                 {current.title}
               </h3>
             </div>
           </div>
 
-          <p className="text-sm text-[#172B40]/85 dark:text-[#E8EFF7]/85 leading-relaxed">
+          <p className="text-sm text-[#1C160C]/85 dark:text-[#F5EFE1]/85 leading-relaxed">
             {current.description}
           </p>
 
           <ul className="space-y-2">
             {current.bullets.map((bullet) => (
               <li key={bullet} className="flex items-start gap-2 text-xs sm:text-sm text-[#425466] dark:text-[#C5D2E0]">
-                <CheckCircle2 className="w-4 h-4 text-[#087F5B] dark:text-emerald-400 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#9A6B0A] dark:text-[#E5BE4E] shrink-0 mt-0.5" />
                 <span>{bullet}</span>
               </li>
             ))}
@@ -317,7 +317,7 @@ export function WizardGuide({
                 <button
                   type="button"
                   onClick={() => finish(current.actionPage)}
-                  className="min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-lg bg-[#10243A] dark:bg-[#087F5B] text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 hover:opacity-95 cursor-pointer"
+                  className="min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-lg bg-[#21190B] dark:bg-[#9A6B0A] text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 hover:opacity-95 cursor-pointer"
                 >
                   <span>{current.actionLabel}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -328,7 +328,7 @@ export function WizardGuide({
                   href={current.externalHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-white dark:bg-[#132235] text-[#172B40] dark:text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 hover:bg-[#F5F7FB] dark:hover:bg-[#1A2C41]"
+                  className="min-h-[44px] sm:min-h-[38px] px-4 py-2 rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-white dark:bg-[#15120C] text-[#1C160C] dark:text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 hover:bg-[#FAF7F0] dark:hover:bg-[#201B12]"
                 >
                   <span>Open P&W Bank</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -340,12 +340,12 @@ export function WizardGuide({
 
         {/* Footer controls */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-          <label className="inline-flex items-center gap-2 text-xs text-[#66788A] dark:text-[#9AABBE] cursor-pointer select-none min-h-[36px]">
+          <label className="inline-flex items-center gap-2 text-xs text-[#6B5F4B] dark:text-[#B0A38A] cursor-pointer select-none min-h-[36px]">
             <input
               type="checkbox"
               checked={dontShowAgain}
               onChange={(e) => setDontShowAgain(e.target.checked)}
-              className="rounded border-[#CBD5E1] text-[#087F5B] focus:ring-[#087F5B]"
+              className="rounded border-[#CBD5E1] text-[#9A6B0A] focus:ring-[#9A6B0A]"
             />
             <span>Don’t open automatically next time</span>
           </label>
@@ -355,7 +355,7 @@ export function WizardGuide({
               type="button"
               disabled={stepIndex === 0}
               onClick={() => setStepIndex((i) => Math.max(0, i - 1))}
-              className="min-h-[44px] sm:min-h-[38px] px-3.5 py-2 rounded-lg border border-[#E2E8F0] dark:border-[#293C51] text-xs font-medium text-[#172B40] dark:text-white disabled:opacity-40 inline-flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
+              className="min-h-[44px] sm:min-h-[38px] px-3.5 py-2 rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] text-xs font-medium text-[#1C160C] dark:text-white disabled:opacity-40 inline-flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               <span>Back</span>
@@ -364,7 +364,7 @@ export function WizardGuide({
               <button
                 type="button"
                 onClick={() => finish()}
-                className="min-h-[44px] sm:min-h-[38px] px-5 py-2 rounded-lg bg-[#087F5B] text-white text-xs sm:text-sm font-semibold hover:bg-[#06694B] cursor-pointer"
+                className="min-h-[44px] sm:min-h-[38px] px-5 py-2 rounded-lg bg-[#9A6B0A] text-white text-xs sm:text-sm font-semibold hover:bg-[#7E5606] cursor-pointer"
               >
                 Finish Guide
               </button>
@@ -372,7 +372,7 @@ export function WizardGuide({
               <button
                 type="button"
                 onClick={() => setStepIndex((i) => Math.min(steps.length - 1, i + 1))}
-                className="min-h-[44px] sm:min-h-[38px] px-5 py-2 rounded-lg bg-[#087F5B] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 hover:bg-[#06694B] cursor-pointer"
+                className="min-h-[44px] sm:min-h-[38px] px-5 py-2 rounded-lg bg-[#9A6B0A] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 hover:bg-[#7E5606] cursor-pointer"
               >
                 <span>Next</span>
                 <ArrowRight className="w-3.5 h-3.5" />

@@ -69,21 +69,21 @@ export function AdminEmailGate({
       aria-labelledby="admin-email-title"
       className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-[#07111C]/80 backdrop-blur-sm modal-backdrop-enter"
     >
-      <div className="modal-panel-enter w-full max-w-md rounded-2xl bg-white dark:bg-[#132235] border border-[#E2E8F0] dark:border-[#293C51] shadow-2xl p-6 space-y-5">
+      <div className="modal-panel-enter w-full max-w-md rounded-2xl bg-white dark:bg-[#15120C] border border-[#E6DEC9] dark:border-[#352C1D] shadow-2xl p-6 space-y-5">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#087F5B]/15 text-[#087F5B] dark:text-emerald-400 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#9A6B0A]/15 text-[#9A6B0A] dark:text-[#E5BE4E] flex items-center justify-center shrink-0">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div className="min-w-0">
             <h2
               id="admin-email-title"
-              className="text-base font-display font-bold text-[#10243A] dark:text-white"
+              className="text-base font-display font-bold text-[#21190B] dark:text-white"
             >
               {hasRegisteredEmail ? 'Confirm Admin Email' : 'Admin Email Required'}
             </h2>
-            <p className="text-xs text-[#66788A] dark:text-[#9AABBE] mt-1 leading-relaxed">
+            <p className="text-xs text-[#6B5F4B] dark:text-[#B0A38A] mt-1 leading-relaxed">
               Signed in as{' '}
-              <strong className="text-[#172B40] dark:text-white">
+              <strong className="text-[#1C160C] dark:text-white">
                 {user.displayName} ({isOwner ? 'Owner #640402' : 'Admin'})
               </strong>
               .{' '}
@@ -98,12 +98,12 @@ export function AdminEmailGate({
           <div>
             <label
               htmlFor="admin-email-input"
-              className="block text-xs font-medium text-[#172B40] dark:text-white mb-1.5"
+              className="block text-xs font-medium text-[#1C160C] dark:text-white mb-1.5"
             >
               Email Address
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-[#66788A] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Mail className="w-4 h-4 text-[#6B5F4B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 id="admin-email-input"
                 type="email"
@@ -113,11 +113,11 @@ export function AdminEmailGate({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full min-h-[44px] pl-9 pr-3 py-2 text-sm rounded-lg border border-[#E2E8F0] dark:border-[#293C51] bg-[#F5F7FB] dark:bg-[#0B1420] text-[#172B40] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#087F5B]"
+                className="w-full min-h-[44px] pl-9 pr-3 py-2 text-sm rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] bg-[#FAF7F0] dark:bg-[#0C0A07] text-[#1C160C] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#9A6B0A]"
               />
             </div>
             {error && <p className="mt-1.5 text-xs text-rose-600 dark:text-rose-400">{error}</p>}
-            <p className="mt-1.5 text-[11px] text-[#66788A] dark:text-[#9AABBE]">
+            <p className="mt-1.5 text-[11px] text-[#6B5F4B] dark:text-[#B0A38A]">
               No email code is sent. You can change your registered email anytime in <strong>Profile / Preferences</strong> once signed in.
             </p>
           </div>
@@ -126,7 +126,7 @@ export function AdminEmailGate({
             <button
               type="button"
               onClick={() => void onSignOut()}
-              className="min-h-[42px] px-4 py-2 rounded-lg border border-[#E2E8F0] dark:border-[#293C51] text-xs font-medium text-[#66788A] hover:text-[#172B40] dark:hover:text-white inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              className="min-h-[42px] px-4 py-2 rounded-lg border border-[#E6DEC9] dark:border-[#352C1D] text-xs font-medium text-[#6B5F4B] hover:text-[#1C160C] dark:hover:text-white inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Sign Out</span>
@@ -134,7 +134,7 @@ export function AdminEmailGate({
             <button
               type="submit"
               disabled={busy}
-              className="min-h-[42px] px-5 py-2 rounded-lg bg-[#087F5B] hover:bg-[#06694B] disabled:opacity-60 text-xs font-semibold text-white cursor-pointer"
+              className="min-h-[42px] px-5 py-2 rounded-lg bg-[#9A6B0A] hover:bg-[#7E5606] disabled:opacity-60 text-xs font-semibold text-white cursor-pointer"
             >
               {busy ? 'Checking...' : hasRegisteredEmail ? 'Confirm & Continue' : 'Save & Continue'}
             </button>
